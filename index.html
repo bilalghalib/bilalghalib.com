@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bilal Ghalib: data protection courses and AI workshops in Lille</title>
-<meta name="description" content="Bilal Ghalib teaches data protection and runs people-first AI workshops for schools and organisations in Lille and Paris, and builds Cursive and Sourced at Adab Studio.">
+<meta name="description" content="Bilal Ghalib teaches data protection and runs people-first AI workshops for schools and organisations in Lille and Paris, and builds Versed, Cursive, Sourced and Ropeback at Adab Studio.">
 <meta name="robots" content="index, follow, noai, noimageai">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bilal Ghalib: data protection courses and AI workshops in Lille">
@@ -42,8 +42,13 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
 <style>
+  /* apps as rows: name and address on one line, the line under it */
+  .apps > li { grid-template-columns: minmax(0,1fr) auto; }
+  .apps > li > p { grid-column: 1 / -1; color: var(--muted); margin: 0; }
+  .museum-card { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-6); border-radius: var(--radius, 16px); background: var(--surface); color: var(--ink); text-decoration: none; transition: transform var(--dur) var(--ease); }
+  .museum-card:hover { transform: translateY(-2px); }
+  .museum-card__title { font-size: var(--t-h3, 1.5rem); line-height: 1.2; letter-spacing: var(--display-tracking); }
   /* the Arabic signature: the one word in colour on the page (the old site's tile green, kept from the client) */
   .sig { text-align: left; font-family: "Aref Ruqaa", serif; font-size: 32px; line-height: 1.4; color: #5cc6ad; margin: 0; }
   .ask { display: grid; gap: var(--s-4); }
@@ -57,7 +62,7 @@
      deal: hero split, nav nav-mega, close close-word (dealt close-photo; no photograph left that is not already on the page),
            footer footer-columns (dealt footer-visit; no door to visit), rhythm dark-band, buttons solid, mark ring, grounds none
      palette: the client's own (start.mjs brand): the old site's pale sage ground and ink, the orange he chose for the call button as the accent
-     moments: pinned-chapters in #work (Cursive and Sourced, one picture each) -->
+     moments: none in #work (apps as rows, museum card) -->
 
 <header class="nav">
   <div class="wrap nav__bar">
@@ -76,8 +81,8 @@
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Tools</p>
-              <a href="#work">Cursive<span>A writing companion</span></a>
-              <a href="#work">Sourced<span>What an AI assumes about you</span></a>
+              <a href="#work">Apps<span>Versed, Cursive, Sourced, Ropeback</span></a>
+              <a href="museum/">Museum<span>Everything I built more than once</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="#about">
               <div class="panel"><img class="frame__img" src="img/headshot.jpg" alt="Bilal Ghalib in a grey blazer" loading="lazy"></div>
@@ -87,7 +92,8 @@
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#work">Work</a></div>
+      <div class="nav__item"><a class="nav__link" href="#work">Apps</a></div>
+      <div class="nav__item"><a class="nav__link" href="museum/">Museum</a></div>
       <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
       <div class="nav__item"><a class="nav__link" href="#ask">Ask an AI</a></div>
     </nav>
@@ -140,24 +146,27 @@
     </div>
   </section>
 
-  <section class="section" id="work" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="work-h">
-    <div class="wrap mo-pc__grid">
-      <div class="mo-pc__text">
-        <h2 id="work-h">Cursive and Sourced, from Adab Studio</h2>
-        <ol class="mo-pc__steps">
-          <li class="mo-pc__step">
-            <h3>Cursive strengthens your writing</h3>
-            <p>A writing companion that sharpens your thinking, then steps aside.</p>
-            <figure class="mo-pc__visual"><img src="img/cursive.jpg" alt="The Cursive editor with a journal page and its history panel" width="1600" height="939"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>Sourced shows what an AI assumes</h3>
-            <p>See what an AI assumes about you, and correct it.</p>
-            <figure class="mo-pc__visual"><img src="img/sourced.jpg" alt="The Sourced home page" width="1200" height="687"></figure>
-          </li>
-        </ol>
+  <section class="section" id="work" style="--hm: 2" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-h">Apps I'm building at Adab Studio</h2>
+        <p>Each one keeps a person's own words beside what a machine made of them, and leaves the yes to the person.</p>
       </div>
-      <div class="mo-pc__visuals frame"></div>
+      <div class="grid grid--top fill">
+        <ul class="rows apps span-7">
+          <li><span class="rows__name">Versed</span><a class="link" href="https://versed.page" rel="noopener">versed.page</a><p>Read and listen to a book in two languages, word by word.</p></li>
+          <li><span class="rows__name">Cursive</span><a class="link" href="https://cursivegpt.com" rel="noopener">cursivegpt.com</a><p>Think with AI, write in your own words, and keep the record of which is which.</p></li>
+          <li><span class="rows__name">Sourced</span><a class="link" href="https://sourced.adab.studio" rel="noopener">sourced.adab.studio</a><p>See what an AI assumes about you, and correct it.</p></li>
+          <li><span class="rows__name">Ropeback</span><a class="link" href="https://ropeback.com" rel="noopener">ropeback.com</a><p>Machines may write the code. A person always has your back.</p></li>
+          <li><span class="rows__name">Find Your People</span><span class="muted t-small">In a school pilot</span><p>Ask a question of the people around you, and choose what leaves your device.</p></li>
+        </ul>
+        <a class="museum-card span-5 start-8" href="museum/">
+          <span class="t-label muted">The museum</span>
+          <span class="museum-card__title">Everything I built more than once</span>
+          <span class="t-small">Knowledge gardens, parliaments of AIs, slide makers, a synth for babies and a 2017 French audiobook. What each build tried, and which app carries it forward.</span>
+          <span class="link">Walk through the museum</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -218,7 +227,7 @@
           <p class="footer__lede">Data protection courses and AI workshops, Lille.</p>
         </div>
         <div class="span-2 footer__col"><h3>Courses</h3><ul><li><a href="#teach">For students</a></li><li><a href="#teach">For staff</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="https://cursivegpt.com" rel="noopener">Cursive</a></li><li><a href="https://sourced.adab.studio" rel="noopener">Sourced</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Apps</h3><ul><li><a href="https://versed.page" rel="noopener">Versed</a></li><li><a href="https://cursivegpt.com" rel="noopener">Cursive</a></li><li><a href="https://sourced.adab.studio" rel="noopener">Sourced</a></li><li><a href="https://ropeback.com" rel="noopener">Ropeback</a></li><li><a href="museum/">Museum</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Blog</h3><ul><li><a href="https://blog.bilalghalib.com/talks/">Talks</a></li><li><a href="https://blog.bilalghalib.com/portfolio/">Past projects</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="https://www.linkedin.com/in/bilalghalib" rel="noopener">LinkedIn</a></li><li><a id="mail" href="#contact">Email me</a></li></ul></div>
       </div>

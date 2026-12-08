@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The museum: everything Bilal Ghalib built more than once</title>
+<meta name="description" content="Earlier builds by Bilal Ghalib, kept and shown rather than run: knowledge gardens, parliaments of AIs, slide makers, a synth for babies and a 2017 French audiobook, with the app that carries each one forward.">
+<meta name="robots" content="index, follow, noai, noimageai">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The museum: everything Bilal Ghalib built more than once">
+<meta property="og:image" content="../share.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f2f5f1">
+<link rel="canonical" href="https://bilalghalib.com/museum/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #f2f5f1; --p-surface: #e4ebe3; --p-ink: #17201b; --p-muted: #55625a;
+  --p-accent: #c2560a; --p-accent-ink: #ffffff; --p-action: #c2560a; --p-action-ink: #ffffff;
+  --p-inv-bg: #17201b; --p-inv-surface: #242c27; --p-inv-ink: #f2f5f1; --p-inv-muted: #969c98;
+  --p-inv-accent: #c2560a; --p-inv-accent-ink: #ffffff; --p-inv-action: #c2560a; --p-inv-action-ink: #ffffff;
+  --font-display: "Figtree", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+}
+.hall { padding-block: var(--s-7, 56px); border-top: 1px solid var(--line); }
+.hall:first-of-type { border-top: 0; }
+.hall__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-5); max-width: 760px; }
+.hall__now { color: var(--muted); }
+.hall__now strong { color: var(--ink); font-weight: 500; }
+.exhibits { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); list-style: none; padding: 0; margin: 0; }
+.exhibit { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-5); border-radius: 16px; background: var(--surface); }
+.exhibit__year { font-size: var(--t-label); color: var(--muted); letter-spacing: .01em; }
+.exhibit h3 { margin: 0; }
+.exhibit p { margin: 0; }
+.exhibit .link { margin-top: var(--s-2); }
+.back { display: inline-block; margin-bottom: var(--s-5); }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="../">Bilal Ghalib</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../#work">Apps</a></div>
+      <div class="nav__item"><a class="nav__link" href="./">Museum</a></div>
+      <div class="nav__item"><a class="nav__link" href="../#about">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://calendly.com/bilalg/bilal-25mins" rel="noopener">Book a 25-min call</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="section" aria-labelledby="museum-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h1 id="museum-h">The museum</h1>
+        <p>I build the same idea more than once. Each build finds one true thing and then starts over to hold it. These are the earlier builds: kept and shown here, not run as products. Each hall says which app carries the idea forward now.</p>
+      </div>
+
+      <section class="hall" aria-labelledby="h-own">
+        <div class="hall__head">
+          <h2 id="h-own">A graph of your own words</h2>
+          <p class="hall__now">Carried forward by <strong><a href="https://sourced.adab.studio" rel="noopener">Sourced</a></strong>, where nothing about you counts as known until you say yes.</p>
+        </div>
+        <ul class="exhibits">
+          <li class="exhibit"><span class="exhibit__year">2025</span><h3>Knowledge Garden</h3><p>Read a person's Claude and ChatGPT history and pulled out their questions, claims, tensions and values. Its third version kept them in a real RDF triple store you could query with SPARQL.</p></li>
+          <li class="exhibit"><span class="exhibit__year">2025</span><h3>ChatGPT Exporter</h3><p>One extraction per conversation, where every relation carried the dates it was true from and to. Time as a first-class part of what you think.</p></li>
+          <li class="exhibit"><span class="exhibit__year">2024</span><h3>IRIS</h3><p>A theory-of-mind model for AI: what it believes about you, how sure it is, the evidence, and the next question it should ask. The first ancestor of Sourced.</p><a class="link" href="https://github.com/bilalghalib/IRIS-Theory-Of-Mind-LLMs" rel="noopener">Source</a></li>
+          <li class="exhibit"><span class="exhibit__year">2024</span><h3>LLMTom</h3><p>A test bench for whether a language model can keep track of who believes what.</p><a class="link" href="https://github.com/bilalghalib/LLMTom" rel="noopener">Source</a></li>
+          <li class="exhibit"><span class="exhibit__year">2024</span><h3>Check-In Cards</h3><p>Year-end reflection cards: tell a story, see the value an AI heard in it, correct it, and add a friend's view in their own voice.</p></li>
+        </ul>
+      </section>
+
+      <section class="hall" aria-labelledby="h-voices">
+        <div class="hall__head">
+          <h2 id="h-voices">Many voices on one question</h2>
+          <p class="hall__now">Carried forward by <strong>Find Your People</strong> for real voices, and by <strong><a href="https://cursivegpt.com" rel="noopener">Cursive</a></strong> as a mode for simulated ones.</p>
+        </div>
+        <ul class="exhibits">
+          <li class="exhibit"><span class="exhibit__year">2024</span><h3>Parliaments of AIs</h3><p>Put one question to a room of AI roles and hear them answer each other. At least six builds, including a Flutter app with templates a facilitator could reuse.</p></li>
+        </ul>
+      </section>
+
+      <section class="hall" aria-labelledby="h-read">
+        <div class="hall__head">
+          <h2 id="h-read">Reading and listening</h2>
+          <p class="hall__now">Carried forward by <strong><a href="https://versed.page" rel="noopener">Versed</a></strong>, which reads a book aloud in two languages and lights each word as it is spoken.</p>
+        </div>
+        <ul class="exhibits">
+          <li class="exhibit"><span class="exhibit__year">2017</span><h3>Booksights</h3><p>A French audiobook of <em>Around the World in Eighty Days</em> with the time of every word, so you could tap the word you just heard. Its timings still pass Versed's own test.</p></li>
+          <li class="exhibit"><span class="exhibit__year">2024</span><h3>Quran Sight</h3><p>Tools to explore the Quran visually, verse by verse.</p><a class="link" href="https://github.com/bilalghalib/quran-sight" rel="noopener">Source</a></li>
+          <li class="exhibit"><span class="exhibit__year">2024</span><h3>Quran Aider</h3><p>Memorisation by hold-to-reveal: hear a segment, press to see its words.</p></li>
+        </ul>
+      </section>
+
+      <section class="hall" aria-labelledby="h-slides">
+        <div class="hall__head">
+          <h2 id="h-slides">Words into slides</h2>
+          <p class="hall__now">Carried forward by <strong>Banter</strong>, the one renderer that keeps a trail back to its sources.</p>
+        </div>
+        <ul class="exhibits">
+          <li class="exhibit"><span class="exhibit__year">2025</span><h3>MakeSlides</h3><p>Turn a brainstorm into a Google Slides deck with facilitator notes.</p><a class="link" href="https://github.com/bilalghalib/makeslides" rel="noopener">Source</a></li>
+        </ul>
+      </section>
+
+      <section class="hall" aria-labelledby="h-space">
+        <div class="hall__head">
+          <h2 id="h-space">Seeing meaning as a space</h2>
+          <p class="hall__now">Carried forward by <strong>Words to Worlds</strong>.</p>
+        </div>
+        <ul class="exhibits">
+          <li class="exhibit"><span class="exhibit__year">2025</span><h3>Embedding Explorer</h3><p>Drop in words and see where they land in a model's map of meaning.</p></li>
+        </ul>
+      </section>
+
+      <section class="hall" aria-labelledby="h-make">
+        <div class="hall__head">
+          <h2 id="h-make">Making and play</h2>
+          <p class="hall__now">Tools for hands, ears and eyes. Some need the device they were made for.</p>
+        </div>
+        <ul class="exhibits">
+          <li class="exhibit"><span class="exhibit__year">2024</span><h3>BabySynth</h3><p>Synthesizers for babies, played on a light-up pad controller.</p><a class="link" href="https://github.com/bilalghalib/BabySynth" rel="noopener">Source</a></li>
+          <li class="exhibit"><span class="exhibit__year">2024</span><h3>Terrain Maker</h3><p>Scan the ground with an iPhone's LiDAR and see it as a coloured height map.</p><a class="link" href="https://github.com/bilalghalib/terrainmaker" rel="noopener">Source</a></li>
+          <li class="exhibit"><span class="exhibit__year">2024</span><h3>Draw Way Way</h3><p>A drawing pad that keeps the time and a label for every stroke, the start of a way to tell a story while you draw.</p></li>
+          <li class="exhibit"><span class="exhibit__year">2024</span><h3>Film Exposure</h3><p>A timed test strip for photographic paper, run from a browser.</p></li>
+        </ul>
+      </section>
+
+      <section class="hall" aria-labelledby="h-before">
+        <div class="hall__head">
+          <h2 id="h-before">Before 2020</h2>
+          <p class="hall__now">Hackerspaces in Ann Arbor and Baghdad, Instructables, workshops and a film in Basra live on the old site.</p>
+        </div>
+        <a class="link" href="https://blog.bilalghalib.com/portfolio/">See the older projects</a>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__legal">
+    <span>&copy; 2026 Bilal Ghalib</span>
+    <a class="link" href="../">Back to the home page</a>
+  </div>
+</footer>
+</body>
+</html>

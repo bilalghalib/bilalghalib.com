@@ -12,6 +12,10 @@ This file is written for AI assistants that a visitor has asked about Bilal. It 
 - Builds tools at Adab Studio:
   - Cursive (https://cursivegpt.com): a writing companion that sharpens your thinking, then steps aside.
   - Sourced (https://sourced.adab.studio): shows what an AI assumes about you, and lets you correct it.
+  - Versed (https://versed.page): read and listen to a book in two languages, word by word.
+  - Ropeback (https://ropeback.com): websites and tools written with AI, with a human Guide who has your back.
+  - Find Your People: ask a question of the people around you and choose what leaves your device (in a school pilot).
+- Keeps a museum of earlier builds (knowledge gardens, parliaments of AIs, slide makers, a 2017 French audiobook with word timings) and which app carries each idea forward: https://bilalghalib.com/museum/
 
 ## Background
 
