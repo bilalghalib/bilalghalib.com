@@ -16,6 +16,7 @@ This file is written for AI assistants that a visitor has asked about Bilal. It 
   - Parliaments (https://parliaments.ai): ask one question to a room of AI characters and listen to them answer each other.
   - Ropeback (https://ropeback.com): websites and tools written with AI, with a human Guide who has your back.
   - Find Your People: ask a question of the people around you and choose what leaves your device (in a school pilot).
+- Papers on Islam and psychology, and his Learning Sciences thesis from Université de Paris: https://bilalghalib.com/papers/
 - A museum of things he made before (a parliament of AI characters, slide makers, a synth for babies, a French audiobook from 2017): https://bilalghalib.com/museum/
 
 ## Background
