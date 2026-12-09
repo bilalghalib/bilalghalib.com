@@ -37,7 +37,7 @@
   };
   // kind: [button label, needs the reader's own words first, prompt for those words]
   var KINDS = {
-    confused: ['Confused here', false, 'What lost you? (optional)'],
+    confused: ['Confused', false, 'What lost you? (optional)'],
     interesting: ['Interesting', false, 'What caught you? (optional)'],
     idea: ['I have an idea', true, 'Your idea, in a line or two'],
     pushback: ['I disagree', true, 'What do you think instead?']
@@ -81,7 +81,7 @@
     'button:focus-visible,a.b:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:2px}',
     'button.play{background:var(--a);border-color:var(--a);color:#fff;min-width:84px;justify-content:center;font-weight:600}',
     'button[aria-pressed="true"]{background:var(--bar-ink);color:var(--bar);border-color:var(--bar-ink)}',
-    'button.sq{padding:7px 10px}',
+    'button.sq{padding:7px 10px}','button.link{border-color:transparent;text-decoration:underline;opacity:.8;padding-inline:6px}',
     'button.k::before{content:"";width:.7em;height:.7em;border-radius:50%;background:var(--c);margin-inline-end:.5em}',
     '.panel{margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--bar-ink) 18%,transparent);display:grid;gap:8px}',
     '.panel[hidden],[hidden]{display:none!important}',
@@ -237,9 +237,9 @@
     var fwd = btn('sq', '›'); fwd.setAttribute('aria-label', 'Next sentence');
     var speed = btn('sq hide-s', '1×'); speed.setAttribute('aria-label', 'Reading speed');
     var grow = btn('sq', ''); grow.setAttribute('aria-label', 'Show more or less of the text');
-    var askBtn = two(btn(), 'Ask about this', 'Ask'); askBtn.setAttribute('aria-expanded', 'false');
-    var markBtn = two(btn(), 'Mark this', 'Mark'); markBtn.setAttribute('aria-expanded', 'false');
-    var open = two(el('a', 'b'), 'Continue in Versed', 'Versed ↗'); open.target = '_blank'; open.rel = 'noopener';
+    var askBtn = two(btn(), 'Ask an AI', 'Ask'); askBtn.setAttribute('aria-expanded', 'false');
+    var markBtn = btn(null, 'Mark'); markBtn.setAttribute('aria-label', 'Mark this sentence'); markBtn.setAttribute('aria-expanded', 'false');
+    var open = el('a', 'b', 'Versed ↗'); open.target = '_blank'; open.rel = 'noopener'; open.setAttribute('aria-label', 'Continue in Versed'); open.title = 'Continue in Versed';
     [play, back, fwd, speed, grow, el('span', 'grow'), askBtn, markBtn, open].forEach(function (n) { row.appendChild(n); });
     dock.appendChild(row);
 
@@ -253,7 +253,11 @@
     });
     var aiRow = el('div', 'row');
     Object.keys(AIS).forEach(function (id) { var b = btn(id === 'claude' ? 'play' : null, 'Ask ' + AIS[id][0]); b.dataset.ai = id; aiRow.appendChild(b); });
-    var askPanel = panel([quote, modeRow, aiRow, el('p', 'small-t', 'This opens your own AI in a new tab with this sentence. The reader waits here until you come back. This site never sees what you type there.')]);
+    var ways = btn('link', 'Other ways to ask'); ways.setAttribute('aria-expanded', 'false');
+    aiRow.appendChild(ways);
+    modeRow.hidden = true;
+    ways.addEventListener('click', function () { modeRow.hidden = !modeRow.hidden; ways.setAttribute('aria-expanded', modeRow.hidden ? 'false' : 'true'); });
+    var askPanel = panel([aiRow, modeRow, el('p', 'small-t', 'Opens your own AI on this sentence, in a new tab. The reader waits for you here.')]);
 
     var note = el('textarea'); note.setAttribute('aria-label', 'What did you find?'); note.placeholder = 'A line for yourself, if you like';
     var carry = btn('play', 'Carry on');
@@ -278,8 +282,8 @@
     var write = el('div'); write.style.display = 'grid'; write.style.gap = '8px'; write.hidden = true;
     [say2, who, markRow].forEach(function (n) { write.appendChild(n); });
     var markInfo = el('p', 'small-t', data.versedInbox
-      ? 'Your mark goes to the author and shows on the map for other readers, with your name only if you give one.'
-      : 'Marks stay in this browser for now; they are not sent to the author yet.');
+      ? 'Marks go to the author and show on the map, with your name only if you give one.'
+      : 'Marks stay in this browser for now.');
     var speakInfo = el('p', 'small-t', 'Speaking uses your browser’s own dictation. In Chrome and Safari the audio goes to Google or Apple to be turned into text.'); speakInfo.hidden = true;
     var markPanel = panel([markQuote, kindRow, write, speakInfo, markInfo]);
 
@@ -531,7 +535,8 @@
       kind = b.dataset.kind;
       Array.prototype.forEach.call(kindRow.children, function (n) { n.setAttribute('aria-pressed', n === b ? 'true' : 'false'); });
       say('');
-      say2.hidden = who.hidden = saveMark.hidden = false; speak.hidden = !Speech;
+      if (!KINDS[kind][1]) { commit(); return; }
+      say2.hidden = who.hidden = saveMark.hidden = false; speak.hidden = !Speech; unmark.hidden = true;
       write.hidden = false;
       say2.placeholder = KINDS[kind][2];
       if (KINDS[kind][1]) say2.focus();
