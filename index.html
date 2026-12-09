@@ -44,8 +44,11 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <style>
   /* apps as rows: name and address on one line, the line under it */
-  .apps > li { grid-template-columns: minmax(0,1fr) auto; }
-  .apps > li > p { grid-column: 1 / -1; color: var(--muted); margin: 0; }
+  .apps > li { grid-template-columns: 168px minmax(0,1fr) auto; align-items: start; column-gap: var(--s-5); }
+  .apps > li > p { grid-column: 2 / -1; color: var(--muted); margin: 0; }
+  .apps__shot { grid-row: span 2; width: 168px; height: 126px; object-fit: cover; object-position: top left; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  .apps__shot--none { background: var(--surface); }
+  @media (max-width: 600px) { .apps > li { grid-template-columns: 104px minmax(0,1fr); } .apps__shot { width: 104px; height: 78px; } .apps > li > .link, .apps > li > .muted { grid-column: 2; } }
   .museum-card { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-6); border-radius: var(--radius, 16px); background: var(--surface); color: var(--ink); text-decoration: none; transition: transform var(--dur) var(--ease); }
   .museum-card:hover { transform: translateY(-2px); }
   .museum-card__title { font-size: var(--t-h3, 1.5rem); line-height: 1.2; letter-spacing: var(--display-tracking); }
@@ -131,14 +134,14 @@
       </div>
       <div class="grid grid--top fill">
         <ul class="rows apps span-7">
-          <li><span class="rows__name">Versed</span><a class="link" href="https://versed.page" rel="noopener">versed.page</a><p>Read a book and hear it read aloud in two languages, with each word lit up as it's spoken.</p></li>
-          <li><span class="rows__name">Cursive</span><a class="link" href="https://cursivegpt.com" rel="noopener">cursivegpt.com</a><p>A place to write with AI where you can always see which words are yours.</p></li>
-          <li><span class="rows__name">Sourced</span><a class="link" href="https://sourced.adab.studio" rel="noopener">sourced.adab.studio</a><p>Shows you what an AI thinks it knows about you, so you can fix it.</p></li>
-          <li><span class="rows__name">Parliaments</span><a class="link" href="https://parliaments.ai" rel="noopener">parliaments.ai</a><p>Ask one question to a room of AI characters and listen to them answer each other.</p></li>
-          <li><span class="rows__name">Quran Sight</span><a class="link" href="https://quran.77-216-175-84.sslip.io" rel="noopener">Open it</a><p>The whole Quran on one spiral. Type a word like qalb (heart) and see every place it falls.</p></li>
+          <li><img class="apps__shot" src="img/apps/versed.jpg" alt="The Versed home page" width="800" height="600" loading="lazy"><span class="rows__name">Versed</span><a class="link" href="https://versed.page" rel="noopener">versed.page</a><p>Read a book and hear it read aloud in two languages, with each word lit up as it's spoken.</p></li>
+          <li><img class="apps__shot" src="img/apps/cursive.jpg" alt="The Cursive home page" width="800" height="600" loading="lazy"><span class="rows__name">Cursive</span><a class="link" href="https://cursivegpt.com" rel="noopener">cursivegpt.com</a><p>A place to write with AI where you can always see which words are yours.</p></li>
+          <li><img class="apps__shot" src="img/apps/sourced.jpg" alt="The Sourced home page" width="800" height="600" loading="lazy"><span class="rows__name">Sourced</span><a class="link" href="https://sourced.adab.studio" rel="noopener">sourced.adab.studio</a><p>Shows you what an AI thinks it knows about you, so you can fix it.</p></li>
+          <li><img class="apps__shot" src="img/apps/parliaments.jpg" alt="The Parliaments home page" width="800" height="600" loading="lazy"><span class="rows__name">Parliaments</span><a class="link" href="https://parliaments.ai" rel="noopener">parliaments.ai</a><p>Ask one question to a room of AI characters and listen to them answer each other.</p></li>
+          <li><img class="apps__shot" src="img/apps/quran-sight.jpg" alt="The Quran Sight home page" width="800" height="600" loading="lazy"><span class="rows__name">Quran Sight</span><a class="link" href="https://quran.77-216-175-84.sslip.io" rel="noopener">Open it</a><p>The whole Quran on one spiral. Type a word like qalb (heart) and see every place it falls.</p></li>
           <!-- Composer (new name) goes here when its link lands -->
-          <li><span class="rows__name">Ropeback</span><a class="link" href="https://ropeback.com" rel="noopener">ropeback.com</a><p>A room where people make websites and small tools with AI together, and where someone always has your back if you get stuck or want to make it last.</p></li>
-          <li><span class="rows__name">Find Your People</span><span class="muted t-small">Trying it with a school</span><p>Ask the people around you a question, and you decide what leaves your phone.</p></li>
+          <li><img class="apps__shot" src="img/apps/ropeback.jpg" alt="The Ropeback home page" width="800" height="600" loading="lazy"><span class="rows__name">Ropeback</span><a class="link" href="https://ropeback.com" rel="noopener">ropeback.com</a><p>A room where people make websites and small tools with AI together, and where someone always has your back if you get stuck or want to make it last.</p></li>
+          <li><span class="apps__shot apps__shot--none" aria-hidden="true"></span><span class="rows__name">Find Your People</span><span class="muted t-small">Trying it with a school</span><p>Ask the people around you a question, and you decide what leaves your phone.</p></li>
         </ul>
         <a class="museum-card span-5 start-8" href="museum/">
           <span class="t-label muted">The museum</span>
