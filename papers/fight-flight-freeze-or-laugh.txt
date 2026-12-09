@@ -1,0 +1,1138 @@
+Full text of "Fight, Flight, Freeze... or Laugh? Character Strength Factors Supporting Post-Traumatic Growth for Social Entrepreneurs After a Traumatic Event" by Bilal Ghalib (MSc thesis, Learning Sciences, CRI, Université de Paris, June 2021).
+PDF: https://bilalghalib.com/papers/fight-flight-freeze-or-laugh.pdf
+Shared by the author for reading and discussion.
+
+Fight, Flight, Freeze … Or Laugh?
+Character Strength Factors Supporting Post Traumatic Growth for
+Social Entrepreneurs After a Traumatic Event
+
+Author :
+
+Supervisors:
+
+Bilal Ghalib
+
+Amélia LEGAVRE
+
+___________________________________________________________________________
+
+A thesis submitted in fulfillment of the requirements for the degree of Master of
+Science, AIRE (Interdisciplinary Approaches to Research and Education) Learning Sciences at the
+Center for Research and Interdisciplinarity (CRI)
+Université de Paris
+
+1
+
+June 10, 2021
+
+Thanks to: Hiba, Sarms, Tony, Amelia, Franck, Josephine, Pascal, Ed for your discussions and
+insights and all the researchers who share their data and papers publicly on their personal sites.
+
+2
+
+Abstract
+Background: During 2020, the world was challenged by a global pandemic. In Lebanon, the
+addition of an economic collapse and a major explosion in the capital city brought acute
+stressors, triggering migration ideation. This research analyzes motivation for migration and
+social entrepreneurial ideation as well overall wellbeing for social entrepreneurs.
+Purpose: In this study, we aim to extrapolate the factors that support social entrepreneurs
+wellbeing and motivation by analyzing the relationship between resilience, posttraumatic growth
+(PTG), and character strengths within a training program in Beirut.
+Methodology: After gathering a broad set of data (pre-post assessments of Character Strengths,
+Post Traumatic Growth Inventory, Rumination, Entrepreneurial Intent, Resilience, Impact of
+Event - Revised) we conducted a qualitative analysis to assess and tag responses. Correlations
+were identified with factors that support post traumatic growth, resilience and social
+entrepreneurial ideation.
+Findings/Conclusions: While each person’s life journey is unique, we have identified that social
+entrepreneurship ideation is promoted by prior traumatic experiences, followed by opportunities
+and support for growth. Traumatic experiences are inescapable in life, and the opportunity
+educators and trainers have is to understand how to shift the trauma response curve towards
+growth. Deliberate Rumination, thinking and reflecting about one’s life circumstances can be
+incorporated into group facilitations. Character Strengths are correlated with PTG and there are
+validated methods for reliably developing strengths of character. One highly leverable strength is
+humor, and one way humor can support growth is by preventing helplessness.
+Implications: The results of this study increases an understanding of the complex decision
+making individuals face in a crisis, and offers insights into the factors which support
+posttraumatic growth and contributing to society through social entrepreneurship. We hope the
+
+3
+
+results of this paper inspire facilitators to incorporate humor, positive structured conversation and
+to enliven their program with character development.
+
+Introduction
+Homo Sapiens and Neanderthals coexisted for thousands of years. Both species were tool users,
+sophisticated in their socialization, and both made seafaring vessels. Yet, there is one crucial
+difference : although Neanderthals had the physical technology to cross the seas and spread to
+new lands, only Homo Sapiens did. It appears that Homo Sapiens are successful as a species in
+part due to our appetite for risk, our ability to sail out into the endless sea with hope for a further,
+more profitable shore (Stringer 2012, see figure 1). It might be that our presence on every
+continent on Earth is a testimony to our entrepreneurial instinct.
+
+On the other hand, in the mathematical field of dynamical systems theory, the concept of an
+attractor is the set of states that draws a system together. Societies and people tend to stay in their
+steady states until an extreme situation is thrust upon them, creating an opportunity for creating a
+new steady-state system. In (Triplett, K. N., Tedeschi, R. G., Cann, A., Calhoun, L. G., & Reeve,
+C. L. 2011) the researchers described the nodes in the dynamical system of someone going
+through a traumatic experience as Core Beliefs.
+
+This research paper reviews 21 social entrepreneurs working in Lebanon precisely throughout
+such a destabilizing event. Over the year 2020, Lebanese entrepreneurs experienced a failed
+popular uprising, the spread of the coronavirus, a currency devaluation, and the Beirut Port
+Explosion, which killed over 200 people and injured thousands of others while leaving 300,000
+people homeless.
+
+Conducting qualitative and quantitative research to explore the impact of the explosion and
+potential for Post Traumatic Growth alongside other factors, this research paper attempts to
+analyse the decision making at an inflection point for social entrepreneurs.
+In an attempt to create scalable impact from limited dollars, iNGOs (international Non Profit
+
+4
+
+Organizations) are increasingly looking to support social businesses. Market prices track
+international events such as wars and famine to extreme weather events, and thus we can make
+an assumption about the general volatility of the world at large by reviewing the CBOE Volatility
+and the CBOE Volatility of Volatility indexes (see figure 2). Judging from the fact that 2020
+experienced the highest rate of volatility in March after the beginning of the coronavirus
+pandemic it is evident how market volatility can map to indirect market forces, chaos in the
+world. The VOV index shows a slight, yet clear trendline - the world is becoming more volatile.
+
+The US Army War College defined the concept of VUCA (Volatile, Uncertain, Complex,
+Ambiguous) during the cold war (UNHCR 2021), and recently announced a new peak in the
+number of international refugees, increasing the interconnection of people adding to the
+complexity and destabilizing societies. We find trends indicating increased political polarization,
+climate change, increasing pandemics and financial instability, and in the face of the lack of
+trusted political systems social entrepreneurship is seen as a counterbalancing force, especially
+where there already are systemic challenges, like Lebanon. To systematically address the many
+global challenges, recently framed by the SDGs (Sustainable Development Goals), many
+multinational NGOs and international development organizations are establishing funds and
+offering support for social entrepreneurial activities. The vision is to create a triple bottom line
+between people, the planet, and profits through social entrepreneurship.
+
+The question underpinning the research on a pool of 21 social entrepreneurs (with half in an
+entrepreneurial program and half outside of it) centers on the question: how do we nurture and
+motivate social entrepreneurs in a values oriented program? We attempt to answer this question
+by understanding the impact of the traumatic event (IES-R) for “fight”, their deliberate and
+intrusive rumination amongst social entrepreneurs in Lebanon for “flight” and their potential
+resulting growth (PTGI) for “freeze”. We will describe the reasoning for the mapping shortly.
+
+Previous research by Christopher Peterson has demonstrated that improvements in Character
+Strengths are correlated with improvements in the Post Traumatic Growth Index, for people that
+
+5
+
+experience major life difficulties (Peterson 2008). And, importantly, there’s a growing body of
+evidence that there are character strength interventions that support people in developing their
+strengths (Schutte, N. S., & Malouff, J. M. 2018).
+
+This inquiry eventually allowed us to identify factors which support social entrepreneurs along
+the three dimensions of responding to the blast: fighting, fleeing or freezing. We’ve mapped
+them to the Self Determination Theory (SDT) of Motivation (Deci & Ryan 2008) (Autonomy,
+Mastery and Relatedness). This helps us create a map of understanding about how a traumatic
+event might influence the motivation of entrepreneurs (SDT), and will give us measures to
+understand how to measure change on the relevant variables. Additionally, it gives us tools to
+support entrepreneurs in a deeper understanding of themselves and their situations, as well as
+tools to help develop the strengths of character that they value - and which will hopefully help
+them find flushing in life, no matter the external situations and no matter how they choose to
+respond to the crisis.
+
+Heading
+
+SDT
+
+Measures / Questions
+
+Support For
+
+Fighting
+
+Autonomy
+
+Resilience and social / revolutionary ideation.
+
+Engagement
+
+Who gets out on the streets/commits to their
+social business?
+Flight
+
+Relatedness
+
+Deliberate Rumination. How does how we talk
+
+Dialog
+
+about the situation affect growth and how does
+growth affect thoughts about leaving?
+Freeze
+
+Competency
+
+PTGI and Character strengths. How can we use
+
+Post
+
+humor to help break the ice?
+
+Traumatic
+Growth
+
+A subset of character strengths correlate to the above measures and can be interesting areas
+for further interventional research.
+
+6
+
+Interestingly, there is only one factor in our study that correlates with social entrepreneurial
+ideation, and that is if they have experienced a prior traumatic experience and were able to
+describe it articulately during the interview. It seems that trauma can open a door to increase
+compassion, reject the traditional narrative of fitting into the economy with a “real job”, and help
+people in connecting with a higher purpose. With this as our starting point, we explore the
+factors that support people in developing the self awareness and strength of character to grow
+after a traumatic experience.
+
+Table of Contents
+Abstract
+Introduction
+Table of Contents
+Methodology
+Qualitative Analysis:
+Quantitative Data:
+Challenges:
+Data Analysis and Insights:
+Flight
+Freeze… or Laugh
+Conclusion
+Figures:
+Citations:
+
+7
+
+Methodology
+We’ve used a qualitative analysis method for the exploration of our research, in an attempt to
+identify potentially unseen variables. These unseen variables support the exploration of those
+factors that contribute to, or detract from commitment, to social entrepreneurship. The author of
+this paper has been able to utilize their position as the head of Research And Development at
+Bloom, an organization which operates social enterprise acceleration and education programs.
+Prior to the Beirut Port Explosion in August 2020, the participants and applicants for the Bloom
+social entrepreneurship accelerator program had already taken the Values In Action Character
+Strengths Inventory (VIA-IS). At the conclusion of the four months long accelerator, and
+following the Beirut Explosion, the applicants who were not selected as well as the participants
+who were a part of the program requested to complete a post-test VIA-IS inventory. An analysis
+of the pre/post test data for the VIA-IS demonstrated a buffering effect experienced by
+individuals who were a part of the Bloom program, which led to in-program individuals
+maintaining their overall VIA average while individuals outside the program experienced a
+significant drop. To understand this phenomenon was the genesis of this research, and inspired
+the qualitative/quantitative research methodology described below.
+
+Qualitative Analysis:
+The qualitative analysis consisted of twenty one 1.5 hour long interviews, which were all
+conducted remotely and recorded digitally. The interviewees were split with 10 people coming
+from outside the training program and 11 people who had gone through the training program
+(marked as “In prog.”). The questions for the interview were segmented into the following
+themes:
+Topic
+
+Key Insight Explored
+
+Introduction and Background
+
+Work habits and family entrepreneurial background
+
+Ethnographic Questions
+
+What is their educational/ family's income level?
+
+8
+
+Entrepreneurial Intent (EI)
+
+What is their level of commitment to entrepreneurship?
+
+Impact of Event Scale (IES-R)
+
+What was the level of impact of the Beirut Explosion?
+
+Resilience (BRCS)
+
+What is their level of resilience?
+
+Post Traumatic Growth Index
+
+How much did people grow after the Beirut Explosion?
+
+(PTGI)
+Rumination Scales
+
+What is the ratio of deliberate and intrusive rumination?
+
+Concluding Statements
+
+What does entrepreneurship mean in places facing
+instability?
+
+The interview consisted of open ended questions as well as questions requesting a qualitative
+response. Both questions were answered live on the call, allowing the interviewee to offer deeper
+context into the numerical responses. The audio for the interviews were transcribed manually,
+and an inductive process was followed to derive codes. The interview corpus was then brought
+into a software supporting bi-directional links through which code clusters were identified.
+Quantitative Data:
+During the semi-structured interview process, alongside the open-ended questions, the
+interviewer also gathered quantitative answers for the following measures:
+1. Post Traumatic Growth Index (PTGI Tedeschi & Calhoun 1996)
+2. The Resilience Coping Scale (BRCS Sinclair and Wallson 2004)
+3. The Impact of Event Scale: Revised (IES-R DS Weiss 2007)
+4. The Intrusive - Event Related Rumination Inventory (EERI Cann et al., 2011)
+5. Entrepreneurial Intention (EI) scale derived from Luthje & Frank (2003); Duijn (2009) /
+Krueger et al. (2000)
+6. The VIA Inventory referenced above. Peterson, C., & Seligman, M. E. P. (2004)
+
+9
+
+A subset of the codes derived from the interview corpus were identified as meaningful
+segmentation markers, and each interview was then tagged in the database for analysis with the
+observed value.
+
+Segmentation Tags:
+Property
+
+Fields
+
+Description
+
+Has_Therepist
+
+True/False/Unsure
+
+Does the individual attend therapy?
+
+Injury_From_Blast
+
+True/False/Unsure
+
+Was the interviewee injured in the
+Beirut Port Explosion?
+
+Entrepreneurial_Family
+
+True/False/Unsure
+
+Does the interviewee come from an
+entrepreneurial family?
+
+Placebuilding_Ideation
+
+True/False/Unsure
+
+Is the interviewee committed to
+using their working life to
+contribute to society?
+
+Migration_Ideation
+
+True/False/Unsure
+
+Is the interviewee considering
+migrating out of Lebanon?
+
+Revolutionary_Ideation
+
+True/False/Unsure
+
+Does the interviewee politically
+active, engage in protests, view
+their work as activism?
+
+Income_Simplified
+
+Lower/Middle/Upper
+
+How does the participant view their
+families income bracket?
+
+Meditation
+
+True/False/Unsure
+
+Does the participant have an active
+meditation practice?
+
+10
+
+The reasoning behind having a qualitative and quantitative approach was to be able to identify
+unforeseen variables through the interviews, while simultaneously having validated measures for
+important features like the Impact of The Event Scale (IES-R). This allows us to have a
+qualitative comparison point with which to compare interviews and derive insights.
+
+Challenges:
+Following an inductive tagging methodology, in which novel categories were derived from
+interviews, led to a challenge in which not all participants were asked relevant questions. For
+example, it became clear that prior experience with violence - such as living through the 2006
+war - may have potential relevance on the responses people had to the current time of tumult.
+This observation led some of the data in our table to be segmented to three categories: True,
+False and Unsure.
+
+Another challenge came up in regards to perceived social expectations of the interviewer during
+the interview, sometimes referred to as Demand Characteristics, a theory expounded on by Orne,
+Martin T. (2009). Some participants qualified their responses with statements like: “I only put a
+four because I didn’t experience it directly myself.” This happened on repeated occasions with
+individuals who seemed to be embarrassed by the fact that they were feeling high levels of
+negative impact from the effects of the Beirut Port Explosion, without actually witnessing it
+directly, being injured or knowing people who have been injured or killed.
+
+The process of going wide with the qualitative interview and going deep with the quantitative
+measures has exposed variables and areas of study that would not have been obvious at the start
+of the research process. To add a final note, the VIA-IS assessment was done as an online
+questionnaire outside the interview structure allowing us to compare pre-post tests, and with the
+entire set of VIA Inventories conducted with 260+ entrepreneurs.
+
+11
+
+Data Analysis and Insights:
+Overview of Data and Background Knowledge
+After a threatening situation, animals and humans respond in a variety of ways. Initially
+described by Walter Cannon (Cannon, W. B. 1915) as the Fight or Flight response, the theory
+has since then been adapted by Dr. Stephen Porges into Polyvagal theory (Porges 2009). This
+model now includes freezing as an alternative response, and attempts to correlate stress responses
+to neurohormonal responses. In the face of a situation in which no options seem viable, an
+individual can either choose to fight, flee (flight) or freeze. We will be using these three types of
+responses as a framing for potential ways our interviewees responded to the Beirut Blast.
+
+In 2011, Martin Seligman (Seligman 2011) made the hypothesis that PERMA (Positive Emotion,
+Engagement, Relationships, Meaning, and Accomplishment) comprises well-being, and argues
+that the model is helpful for measurement as well as for application (Seligman 2018).
+Before we get into the analysis of the data, please review the prior description of the data and
+data gathering phase. If you would like to explore the data yourself, you can find a public dataset
+available to review here: http://bit.ly/cs-data-21
+
+The Character Strengths data was gathered as part of the application process for a social
+entrepreneurship program before the August 4th, 2020 explosion. After the explosion, to
+understand deeper changes in entrepreneurial ideation we conducted a second VIA-IS as well as
+a new questionnaire using the new measures described above. To start the exploration as to the
+factors which support social entrepreneurs we keep in mind the question: who grows as a social
+entrepreneur in times of adversity and who reprioritizes the notion of their career trajectory to
+focus more on self preservation. In 2008 Christopher Peterson (Peterson et al. 2008)
+demonstrated a positive correlation between the VIA-IS Character Strengths Inventory and the
+Post-Traumatic Growth Inventory (PTGI; Tedeschi & Calhoun, 1996). The PTGI measures
+growth on the dimensions of Appreciation, New Possibilities, Relating to Others, Spiritual
+
+12
+
+Enhancement and Personal Strength; interestingly, all of these dimensions are relevant for social
+entrepreneurial ideation. Comparing PTGI with the Character Strengths assessment we identify
+that Humor, Teamwork, Spirituality, Prudence and Judgement have a significant correlation for
+PTGI across the five sub-dimensions, see figures below.
+
+Data validity questions.
+We initially hypothesized that there would be a correlation between CS prepost (Character
+Strengths Difference in average scores assessed before/after the blast) and Post Traumatic
+Growth. While there seems to be a slight correlation between CS prepost and PTGI Appreciation (.33 p-val .14) we cannot at this time with our limited data make any strong
+statements about Character Strength changes before/after an explosion and PTGI. One factor
+could be that the time frame for the post test was taken over a 3 month period (December March 2020) and it might be interesting to study a progression of changes rather than comparing
+pre and post. Growth takes time and measuring over an extended period confuses the data. Also,
+assessing people earlier, and therefore closer to the period of the traumatic event may not have
+left time to metabolize the experience while people who filled in the assessment later have had
+more opportunities. Another bias that may be influencing the data is potentially the types of
+people who submit forms early compared to those who wait may also capture proactive people
+early in the recovery process and procrastinators later in their process. Rather than adding
+another factor to control for procrastination, I propose future assessments to include deadlines for
+inclusion into the dataset, or to include time of receipt as an influencing factor.
+
+And now, we begin to explore motivation and wellbeing for entrepreneurs following the Fight,
+Flight and Freeze framework.
+
+Fight
+After the Beirut Explosion, many of the interviewees were feeling anger. Although anger may be seen as a
+negative state, we found that many of the participants used their anger towards a factor we called
+
+13
+
+Revolutionary Ideation, clicking this link will take you to see sections of the interview tagged with this
+concept.
+
+“Angry at the government, of course. Angry that the city I love was destroyed. The nice things
+about our city were destroyed in a second because of the irresponsibility of the people governing.
+Of course I went to the protest that happened immediately after” - Interview 006
+
+Some people went to the streets to protest, while others viewed their entrepreneurial activity as
+their “action” in response:
+
+“With the revolution came many different revolutions... one of the revolutions we're making is in
+education. And I say that I'm an activist and not on the ground - it's our revolution in education.
+I don't think the revolution is only about going down and doing it violently. It's about rethinking,
+unlearning, recreating. Putting aside everything traditional / forced upon us / trying to make a
+difference. not just to make money. Money is not the aim, it's the reward. It's not the reward I'm
+aiming for. The impact is the aim I want. There's lots, revolutions in media, education, revolution
+in feminism/sexuality. This awareness is coming out and has been a social revolution not only
+(taboo). Not just a gov /political revolution, it's everything. This is my revolution.”
+-Interview 019
+
+14
+
+As you can see from the chart above, the majority of participants with revolutionary ideation
+came from people who were not intending to leave Lebanon, even after the blast. While
+revolutionary thinking and political engagement is not the primary focus of this paper, it is worth
+being included here since many of the inspiration for social entrepreneurs comes from areas the
+public sector is lacking in, and can be seen as a form of direct action. Most of the social
+entrepreneurs interviewed for this paper were operating businesses solving problems in the
+domain of education.
+
+Another important reason to consider the idea of “Fighting” and using the feeling of Anger is
+that it is a fact bound to happen, especially when paired with major traumatic events. So rather
+than avoiding the feeling, we can sublimate anger to increase the critical factor of engagement to
+prevent freezing, complacency, and inaction. While the language of fighting is not necessarily
+positive, it does imply a high degree of activation and purpose, something important to maintain
+in the face of conflict and insurmountable odds.
+
+15
+
+The measure we’ve selected for “Fight” is resilience, labeled BRCS (Sinclair and Walston
+2004), it measures the following questions on a 5 point scale:
+1. I look for creative ways to alter difficult situations.
+2. Regardless of what happens to me, I believe I can control my reaction to it.
+3. I believe I can grow in positive ways by dealing with difficult situations.
+4. I actively look for ways to replace the losses I encounter in life.
+
+Acting as an antidote to the potential freezing reflex, resilience inspires action and engagement.
+While focusing on character strengths development has been shown to support wellbeing factors
+described by PERMA (Goodman & Kauffman 2017), there appears to be a subset that stands out
+in our set of interviews. The components of this subset are the following : Hope, Humor,
+Self-Regulation, Social-Intelligence and Teamwork. We can see that these are especially
+correlated with resilience, and may be interesting to explore as in future studies.
+
+What might not support direct engagement? The following table presents negative correlations
+between Revolutionary Ideation that we can find identified in the data, there are no strong
+positive correlations to present.
+
+16
+
+The relationships that stand out to me are the relationship between Prudence, having a child and
+Revolutionary Ideation. Prudent parents are less likely to be engaged in protests and other types
+of activism. Another strong correlation is with Spirituality. Diving into how one mother
+responded to the explosion we can see both features at play:
+
+“No, nothing changed. God's will will still happen as it should. Nothing has changed. I worked
+as a mother to prevent the impact from impacting my children much so they don't stay home
+alone. I didn't have much capacity to go to the site to volunteer. Fadi my brother was there and
+saw the fire that became the blast and was more present. I personally focused on making sure
+my children would cross this situation without harm. Fadi worked on support.”
+-013 Interview Spirituality rank 7/24 & Has_Child True
+
+While the strength of Spirituality contributes positively to Post Traumatic Growth through the
+“Spiritual Enhancement” facet, there is a concern that over-focusing on the strength of
+spirituality could lead to spiritual bypassing, which is a coping strategy where people use
+spiritual ideas to avoid facing unresolved emotional issues and development tasks. Spiritual
+
+17
+
+bypassing was coined by John Welwood and developed in (Cashwell, C. S., Glosoff, H. L., &
+Hammond, C. 2010).
+
+Interviewee number 18 expressed the balance between trusting in the “Will of God” and
+developing and engaging in acts of control like this:
+“We do have control over that, if it's going to happen it's going to happen. If maybe we knew
+about it, maybe it's going to happen anyway. We're destined to have this. There's a saying in the
+(The Islamic Spiritual Tradition), aqqqalal (Arabic for use your brain/do something rational)
+watawakal (Arabic for rely on God) - before submitting (to the will of God) do what you have to
+do. DO what we should do and at the end of the day what's going to happen is going to
+happen.”
+-018 Interview
+
+Figure 6 in the figures section below displays an interesting chart exposing some relationships
+between meditation, spirituality, revolutionary / social ideation. Spirituality is correlated with not
+having a therapist perhaps indicating that people with a stronger spiritual practice don’t identify
+with the need to find a therapist. This is interesting because it seems that having a therapist
+correlates with deliberate rumination and meditation. Reviewing age seems to indicate that the
+younger generations are more open to therapy and meditation alongside their religious and
+spiritual beliefs.
+
+One takeaway from the above analysis is that creating mixed communities of practice where
+various spiritual, religious, therapeutic ideas are shared openly might create an opportunity for
+alternative perspectives to be displayed and their results seen, either amplifying or dampening
+the ideas that the group selects as valuable. This might be an important task for course designers
+and facilitators to navigate carefully. 013 expressed a value in action by nurturing their child,
+while 019 demonstrated Bravery and a rallying cry to contribute socially in a time of
+revolutionary change. In relation to the theme of this section, both of them are putting up a good
+fight and are engaged in a values informed course of action.
+
+18
+
+Flight
+Traumatic events are destabilizing to the individual since it can shatter mental models, self image
+and worldviews, and while possibility of rebuilding these offer a potential avenue for change and
+positive growth for the individual given the right context, environment and support (Roepke, A.
+M., & Seligman, M. E. P. 2014) how people choose to respond is highly variable. In the previous
+section we described people who engage (flight), this time, let’s discuss migration (flight).
+Flight is an inevitable response that many people have when something tragic happens. Prior to
+the blast, Lebanon had a migration challenge where the World Bank data indicates that about 40
+percent of male and 30 percent of female university graduates leave Lebanon upon graduation
+(WorldBank 2014). While it is still too early to tell what the migration impact of the explosion
+will be, the total population of Lebanon has dropped .44% last year and (Ibrahim 2020) reports
+that the number of people leaving Lebanon increased by about 30% in the first month after the
+blast. Understanding the decision making process of social entrepreneurs is critical since they are
+an important part of the population working on creating stability and creating positive reasons for
+people to stay, either through their services, as employees or customers.
+
+This snippet of dialog from an interview demonstrates in real time holding multiple perspectives
+and ends with a contradiction, to desire to want to stay.
+
+“For instance if I had kids. If I was in Beirut/ lost a close family member I may have thought I
+would leave. Fortunately for me I don't’, it’s related to how much they can take. My brother is
+leaving for France in September, I can't leave everyone/my family. We have the family business,
+my father is relatively old. And I want to stay here willingly.”
+-004 Interview
+
+The research strategy was initially going to divide the population into “those who stay and build”
+and “those who leave and protect themselves and their families” - during the coding process we
+
+19
+
+found that the decision is emotional some people want to leave and contribute, and some want to
+stay and contribute, and many others have competing commitments that are unclear. Sometimes
+the interviewee demonstrates deep self knowledge and desires to leave for strategic reasons, to
+continue to be able to offer their work life as a service to their community they need to stay safe,
+sane and alive:
+
+“I won't lie, sometimes I feel like leaving too. Why do I think about it? To keep this
+engine/enthusiasm/giving to people I have to feel secure. Not that I will die at any instant. So
+much is online so I can do so much of my work online. I can be effective even if I’m not
+physically in the country. I think of my safety, my family… and my earnings. Now I’m fine.
+After a while will I still be fine? I’m investing from my income, will I still be able to invest in
+my team? That’s the one thing I’m thinking about. I’m investing in the base, raising this “child”
+so that one day the company will come and pay me back and take care of me when I’m older.
+Thank goodness God has given me a salary. I see tangible results. We’re going to print the book
+and sell it and make money from it. I can see it all. It's not like we’re playing and not doing
+anything.
+-002 Interview
+
+This powerful snippet from the interview shows the strategic process 002 has taken to rationalize
+her potential departure from Lebanon. Some questions arise as to how much the combination of
+the massive spread of the coronavirus and the subsequent lockdown supports people in their
+migration ideation. It could be that as people have spent much of 2020 indoors people now, like
+002, have taken their social entrepreneurship programs online and have less of a physical
+investment in their physical environments.
+
+Other interviewees have a clearer commitment to leaving and do not seem conflicted in any way:
+“I live with my mom/brother. And we are all affected by the situation of course. Because before
+that - the port - we already had the economic situation and we were feeling safe since a long time
+nothing happened security wise. we heard it could happen again. We don't feel safe anymore.
+
+20
+
+I don't have foreign nationality, so I decided not to take a French one. It's complicated to find a
+job, it's a safe thing to do to have a possibility if one has to go outside Lebanon. I would be
+interested in leaving if I had an opportunity. Someone said for Canada. Someone said it's very far
+and they don't take Lebanese for my age. For security reasons I could go to France for example.
+It's a sure avenue, I need a challenge in my life. I don't like routine.”
+-Interview 017
+
+“Participants who maintain calm and develop adaptive self-regulating practices Actually my
+thinking is everyone is thinking about leaving. Something inside me that doesn't want to leave
+despite everything. I don't know why I'm still calm. I see the craziness all around us. The best
+thing you can do is focus with what you have, and how you can help others with what you have.
+If you focus on all the bad things around us you can't work. What I decided is to help and doing
+what I can do and keeping my mental health and family health and that's how to survive
+everything. Of course we felt very bad and it was very stressful for us and all these feelings. I
+just wanted to stay calm.”
+-014 Interview
+
+Albert Bandura’s Social Cognition Theory (Bandura 1989) proposes that a portion of knowledge
+acquisition comes from social evaluation, from our data we see that people modulate their
+migration ideation based on many factors, one of which is how and who they speak to about it.
+Traumatic events disrupt the standard narrative model needing new stories to support meaning,
+suggests Neimeyer in (Neimeyer, R. A. (2004), how are those narratives reconstructed? In a
+paper developing a model of Post Traumatic Growth for cancer patients (Morris, B. A., &
+Shakespeare-Finch, J. 2011) identified Deliberate Rumination as a strong influencing factor for
+PTG. Further research demonstrated the relationship between PTG and life satisfaction through
+the factor of meaning:
+
+21
+
+In the paper (Triplett et al. - 2012), they demonstrated that the disruption of core beliefs (CBIs)
+triggers both intrusive and deliberate rumination and that the destabilizing aspects of a traumatic
+event either supports a more meaningful life of satisfaction through deliberately contemplating
+the experience, or can negatively affect meaning and life satisfaction through intrusive
+rumination.
+
+Deliberate Rumination is the process of choosing the questions and thoughts one has around a
+traumatic event, for instance “what is the lesson I am learning through this” in contrast with
+Intrusive Rumination and Brooding which may take the tone of “why is this always happening to
+me”. We can see both examples in our interview data set. Observe as 018 reflects on discussions
+had during a group dialog with other social entrepreneurs in the entrepreneurial training
+program:
+“...First I was thinking if we stay in this country, I can do anything in this country. Nothing
+limiting me, why would I leave this country.... Why ... maybe I should have a backup country if
+something unexpected happens. Just having this backup country in mind can help me (with my
+project). … Then(the start of the program) (projectName) (personName) starting asking which
+country do you want to go to? And I started thinking, first that ... I have friends, good nature,
+why leave? Then after the blast I have a different perspective of the country and started thinking
+of where I can go when/if something unexpected happens.”
+
+22
+
+--018 Interview
+Other examples of social cognition supporting someone positively through social media and
+describing the importance of having a community of positive social support to help create a
+sense of control and meaning as he adjusts his worldview through the development of spiritual
+and meditative practices:
+“A lot lot lot lot. After the blast I was majorly helped - writing affirmations. It helped me so
+much. I was in complete loss, not knowing what's happening, what the point of anything is. Self
+existence questions that you ask yourself. One of the major affirmations, I am control of my
+reality even in times of uncertainty.
+There's a beautiful instagram, called affirmation addict. Girl in California, I don't have the
+application. I have a journal. I have a routine. Every two weeks. I cleanse my home with spiritual
+music. I started yoga. More meditation. I did a retreat for 5 days [...]
+I always have curiosity to learn more about these. They came at the right time. I have friends
+who are more spiritual bess (but) i'm doing it alone. At my own pace. I have a collective of
+friends around me that I'm inspired by.”
+-020 Interview
+
+Including moments of Deliberate Rumination in a social setting where trust is first established
+can potentially support PTG. Including a focus on Strengths which support individuals' sense of
+
+23
+
+life satisfaction and overall wellbeing is hypothesized to set a state of mind conducive to positive
+Deliberate Rumination.
+The set of character strengths associated with our Deliberate Rumination dimension is
+Judgement, Social Intelligence and Teamwork. These traits do intuitively make sense as critical
+factors for deliberate rumination and working together as a community to make difficult
+collective decisions about traveling, building and relationships. We hope that by bringing a
+greater awareness to these strengths of character people and programs will benefit from clearer
+thinking and more open discussion on what to do after difficulties arise.
+
+Freeze… or Laugh
+The third response individuals have in the face of an overwhelmingly negative situation is to
+freeze. In our interviews, we identify initial stages after the blast where many people felt stuck
+through expressing feelings of exasperation and frustration at the situation. Indicating they sense
+a loss of control. These aspects connect to Post Traumatic Growth (PTG) through negating the
+opposite, post traumatic stress. Some of the symptoms of PTS are freezing, feeling numbness, an
+inability to act or care, holding one’s breath, a sense of dread…
+
+While it’s important not to overstate the case of PTS, in fact, most people respond quite
+resiliently as proposed by (Bonanno, G. A. 2004), also in order for people to experience the
+positive effects of PTG even the challenges and stressors of ordinary life can be enough of a
+trigger to stimulate benefits (Ewert, A., & Tessneer, S. 2019). Before exploring people’s stress
+let’s explore the positive correlations between PTGI and Character Strengths:
+
+24
+
+The majority of the connection comes through the facet of PTGI-Appreciation.
+
+“...It's useless, they are not serving us by doing this. (Sharing news about the situation) They are
+producing anger that can't turn into anything. The people are already angry from the economic
+issue. They don't have proof. One can sit and do theories for hours.”
+017 Interview
+
+“Khalas(exasperated form of “enough” in Arabic). I can't control anything… I need to control
+my feelings thoughts rage.
+-020 Interview
+
+25
+
+After a month, yeah. In the first month I was consuming a lot of news about it and then I decided
+to stop. I was just depressing myself and I couldn't do anything about it and I disconnected
+completely and living my life as if nothing was going on. [[Code: Response-Self Protection]] I
+wasn't in Beirut, It wasn't as traumatic I was in Sawfar
+006 Interview
+
+“I didn't force myself to deal, when I wanted to cry. I was crying, when I didn't feel willing to do
+anything I didn't do anything.”
+010 Interview
+
+Rather than freezing in response, some of the interviewees exhibited avoidant behaviors, which
+parallel freezing:
+
+“After the blast I didn't go to Beirut until just now. It was too heartbreaking, I didn't want to see
+it. We were impacted from the protests and the views. I was in a state of denial I didn't want to
+believe that this has happened. I only went yesterday because I //HAD// to get a vaccine. In some
+buildings you see the effects of the blast, in other buildings it's been cleaned up.”
+010 Interview
+
+Contrast the preceding statements with following statements which demonstrate interviewees
+engaging in highly motivated activities following the explosion:
+
+“When the blast happened, most businesses closed and people were cleaning up... When I was in
+gbeili - company, not antwork. I was looking at the employees and was thinking, don't you want
+to be in beirut helping other people? You could just go there and do something, this
+paperwork could be done another day.”
+019 Interview
+
+26
+
+“I still have nightmares, I have PTSD. Do you really want to know what it's like? I had some
+calls with people from projectName. And suddenly the glass office I was in all collapsed and the
+couch I was sitting on was full of glass. Allah itlatuf (God intervened with mercy) it was a matter
+of minutes. I was caught up on my way down to the floor below with my manager having a silly
+discussion when the blast happened. And the whole lower floor was full of blood, everyone had
+to be taken to the hospital. We were so scared to move. Because there were two we expected a
+third. We all thought we were being blasted. Because of this we created a (product in response),
+it was a determination for us that (curseword) it we're staying. We're doing this for the country
+despite all the (curse) we're living through. It was created after the blast as a demonstration
+that we want to manufacture here, we want to create jobs, we want to build something for the
+kids that are deprived of toys, their childhood even.”
+https://roamresearch.com/#/app/EntrepreneurialResearch/page/ISYEjUAMD
+
+Aggregating the pre-post tests from all the assessments we have before and after the blast, we
+found that by segmenting our assessments by individuals in the entrepreneurial training program,
+they have - on average - a one point increase in the measure of Humor in the VIA-IS inventory,
+over the course of the program. While Humor may be under-studied in academia, it correlates
+with the CS prepost variable in our dataset.
+
+“CS Prepost” is a measure of the overall change in Character Strength before and after the Beirut
+Port Explosion. In the following table, we observe that humor and creativity both are factors
+affecting the preservation of Character Strengths. We used JASP and a classical regression
+matrix since the variables are all continuous variables.
+
+So what is a theory behind humor and this buffering effect? Humor has been linked to adaptive
+coping and keeping a “light attitude” in the face of adversity (Ruch and Hofmann 2017). Humor
+is also an active response to take when other options are unavailable: people “break” the silence
+with laughter, for example. This may be preventing the processes which lead to Learned
+Helplessness. Learned helplessness is one way to view the opposite of post traumatic growth for
+
+27
+
+people living in highly chaotic and destabilized situations. Initially Learned Helplessness theory
+implied that dogs experiencing inescapable shocks learned helplessness and persisted in helpless
+behavior even when the situation became escapable later.
+
+Recent research has shed light on the neurological underpinnings of learned helplessness which
+has application in uncertain times (Maier, S. F., & Seligman, M. E. P. 2016). Previously Learned
+Helplessness, as the name suggests, theorized that higher level mammals learn helpless behaviors
+when they are given inescapable negative experiences. Passivity in the face of a changed
+situation, a situation where it behooves the animal to take action, is the hallmark of learned
+helplessness. And while that behavior doesn’t change, our understanding of how it comes to be
+has. Mammals, when confronted with prolonged adverse situations, develop an unlearned
+response of passivity. It is possible to overcome this bias towards passivity by learning and
+exerting control. What behaviors are available to act on?
+
+One additional mechanism could have explanatory strength is the Broaden and Build theory
+(Fredrickson B. L. 2004) which espouses that positive emotions support people in expansive
+activities, and taking action builds new capacity for further positive emotion, expansive activities
+and capacities. Humor combines the psychological insight and research from Fredrickson with
+the neurological understandings of modern Learned Helplessness theory from (Maier, S. F., &
+Seligman, M. E. P. 2016). We can see that Humor is correlated with an overall growth of
+character strengths from before and after the blast(CS prepost). Humor stands out as one of the
+only factors that is directly connected to growth and stands out as a unique lens to look at both
+PTG(PTGI) and Resilience(BRCS) as it ties them all together as can be seen in the following
+
+28
+
+chart:
+
+The court jester is the only person able to speak the truth when there is a crippling fear gripping
+the court. Humor breaks the ice and we propose that it may also help sustain the neurological
+basis for control. Humor is one of the factors we are exploring in this paper along the dimension
+of growth, the other is self reflection and emotional reappraisal through Deliberate Rumination
+and the third is Engagement as manifested in anger/political action as well as social
+entrepreneurial ideation.
+Humor, Engagement & Deliberate Rumination
+
+Conclusion
+In conclusion, we investigated the Character Strength correlations with Resilience, Post
+Traumatic Growth and Deliberate Rumination. Since Character Strengths are correlated with
+Post Traumatic Growth and Wellbeing, and since there is a collection of applied interventions
+with scientific validity, we hope this analysis helps educators working inside and outside
+conflict. The idea of “pre-silience” (pre+resilience) applies here with the recommendations for
+actions being more helpful in situations before there is a traumatic event.
+Let’s review the frame and identify the correlated character strengths:
+
+29
+
+Heading
+
+SDT
+
+Measure ->
+
+Correlated Character Strengths
+
+Support
+Fight
+
+Engagement
+
+Autonomy
+
+Resilience ->
+
+Hope, Humor, Self-Regulation,
+
+Engagement
+
+Social-Intelligence and Teamwork.
+
+Deliberate
+
+Judgement, Social Intelligence and
+
+Rumination
+
+Rumination ->
+
+Teamwork.
+
+self reflection
+
+Dialog
+
+anger/political
+social
+entrepreneurial
+ideation.
+
+Flight
+
+Deliberate
+
+Relatedness
+
+and emotional
+reappraisal
+Freeze
+
+Growth
+
+Competency
+
+PTGI -> Growth
+
+Humor
+
+Appreciation of Beauty, Fairness,
+Humor, Judgement, Leadership,
+Modesty/Humility, Perspective,
+Prudence, Social Intelligence,
+Spirituality and Teamwork
+
+The strengths that correlate with motivation and wellbeing with the highest correlations are
+Teamwork, Social Intelligence and Judgement.
+
+The total list of strengths which emerged from our analysis is:
+1. Appreciation of Beauty
+2. Fairness
+3. Hope
+4. Humor
+5. Judgement
+6. Leadership
+7. Modesty/Humility
+
+30
+
+8. Prudence
+9. Perspective
+10. Self-Regulation
+11. Social Intelligence
+12. Spirituality
+13. Teamwork
+
+Everyone makes different decisions after a traumatic event, one size does not fit all in terms of
+how best to design a pedagogy for social entrepreneurs. We hope this paper inspires more
+exploration around increasing motivation and wellbeing before the traumatic event, generating
+“presilience” so that when challenges come the psychological and social support are already in
+place.
+
+One thing is becoming more clear, it’s important to create spaces for truth speaking in the social
+entrepreneurship community, we must talk about our failures and fears as well as our successes.
+These spaces can be where people explore ways of being and inspire each other through positive
+open discussion around Character Strengths. These spaces could be a counter to the negativity
+bias seen on both social and traditional media. They offer a facilitated space to practice
+deliberate rumination with the positive guidance of facilitators. It also supports the spread of
+value-laden idioms, aphorisms, and other easily digestible ideas, which become heuristics for
+decision making.
+
+The Character Strengths above come from a small sample study and the correlations do not
+imply causation. I hope this paper inspires others to take an applied approach to character
+strengths explorations and also publish their data openly to build up a stronger evidence base for
+Character Strengths interventions.
+
+31
+
+I hope these findings make their way into communities of practice where social entrepreneurs
+can collectively support each other to create the next viable steady-state system wherever they
+are.
+I want to end with two insights, one from one of the participants of the study and one from a
+famous author:
+
+“...Values are the base of every human reaction and really, there's courage and motivation in
+every person that's hidden and this very sad event created or awakened values in people. Those
+of compassion and courage, of motivation of solidarity and nationalism. Inspire nationalism even
+as people as they leaving the country. The people that are leaving the country, they still say my
+dream is to come back one day to Lebanon.
+Maybe they will go and come back.”
+--Interview 017
+
+“If you want to build a ship, don't drum up people to collect wood and don't assign them tasks
+and work, but rather teach them to long for the endless immensity of the sea.”
+-Antoine de Saint-Exupéry
+
+32
+
+Citations:
+Peterson, C., & Seligman, M. E. P. (2004). Character strengths and virtues: A handbook and
+classification. New York: Oxford University Press and Washington, DC: American
+Psychological Association.
+Maier, S. F., & Seligman, M. E. P. (2016). Learned helplessness at fifty: Insights from
+neuroscience. Psychological Review, 123(4), 349–367. https://doi.org/10.1037/rev0000033
+
+Fredrickson B. L. (2004). The broaden-and-build theory of positive emotions. Philosophical
+transactions of the Royal Society of London. Series B, Biological sciences, 359(1449),
+1367–1378. https://doi.org/10.1098/rstb.2004.1512
+
+Peterson, C., Park, N., Pole, N., D’Andrea, W., & Seligman, M. E. P. (2008). Strengths of
+character and posttraumatic growth. Journal of Traumatic Stress, 21(2), 214–217.
+https://doi.org/10.1002/jts.20332
+
+“Lebanon: Developing an Internet Ecosystem to Keep Young Talent at Home.” World Bank, 23
+Dec. 2014,
+www.worldbank.org/en/news/feature/2014/12/23/lebanon-developing-an-internet-ecosystem-to-k
+eep-young-talent-at-home.
+
+Freidlin, P., Littman-Ovadia, H., & Niemiec, R. M. (2017). Positive psychology: Social anxiety
+via character strengths underuse and overuse. Personality and Individual Differences, 108, 50-54.
+
+Frederickson, B. L. (2013). Positive Emotions Broaden and Build. Advances in Experimental
+Social Psychology, 47, 1-53.
+
+Schwartz, B., & Sharpe, K. (2006). Practical wisdom: Aristotle meets positive psychology.
+Journal of Happiness Studies, 7(3), 377-395. doi:10.1007/s10902-005-3651-y
+33
+
+Arpawong, T. E., Rohrbach, L. A., Milam, J. E., Unger, J. B., Land, H., Sun, P., Spruijt-Metz, D.,
+& Sussman, S. (2016). Stressful life events and predictors of post-traumatic growth among
+highrisk early emerging adults. The Journal of Positive Psychology, 11(1), 1-14.
+doi:10.1080/17439760.2014.994223
+
+Triplett, K. N., Tedeschi, R. G., Cann, A., Calhoun, L. G., & Reeve, C. L. (2012). Posttraumatic
+growth, meaning in life, and life satisfaction in response to trauma. Psychological Trauma:
+Theory, Research, Practice, and Policy, 4(4), 400-410.
+
+Tedeschi, R. G., Cann, A., Taku, K., Senol-Durak, E., & Calhoun, L. G. (2017). The
+Posttraumatic Growth Inventory: A revision integrating existential and spiritual change. Journal
+of Traumatic Stress, 30(1), 11-18
+
+Morris, B. A., & Shakespeare-Finch, J. (2011). Rumination, post-traumatic growth, and distress:
+Structural equation modelling with cancer survivors. Psycho-Oncology, 20(11), 1176–1183.
+https://doi.org/10.1002/pon.1827
+
+Bandura, Albert (1989). Human agency in social cognitive theory.. American Psychologist,
+44(9), 1175–1184. doi:10.1037/0003-066x.44.9.1175
+
+Neimeyer, R. A. (2004). Fostering posttraumatic growth: A narrative elaboration. Psychological
+inquiry, 15(1), 53-59.
+
+Schutte, N. S., & Malouff, J. M. (2018). The Impact of Signature Character Strengths
+Interventions: A Meta-analysis. Journal of Happiness Studies, 20(4), 1179–1196.
+https://doi.org/10.1007/s10902-018-9990-2
+
+34
+
+Cannon, W. B. (1915). Bodily Changes in Pain, Hunger, Fear and Rage: An Account of Recent
+Researches into the Function of Emotional Excitement. New York, NY: D Appleton & Company.
+
+Porges S. W. (2009). The polyvagal theory: new insights into adaptive reactions of the autonomic
+nervous system. Cleveland Clinic journal of medicine, 76 Suppl 2(Suppl 2), S86–S90.
+
+Peterson, C., Ruch, W., Beerman, U., Park, N., & Seligman, M. E. P. (2007). Strengths of
+character, orientations to happiness, and life satisfaction. Journal of Positive Psychology, 2,
+149-156.
+
+Martin Seligman (2018): PERMA and the building blocks of well-being, The Journal of Positive
+Psychology
+
+Seligman, M. (2011). Flourish. New York, NY: Free Press
+
+Cashwell, C. S., Glosoff, H. L., & Hammond, C. (2010). Spiritual Bypass: A Preliminary
+Investigation. Counseling and Values, 54(2), 162–174.
+
+Kolbert, E. (2017, June 19). Sleeping with the Enemy. The New Yorker.
+https://www.newyorker.com/magazine/2011/08/15/sleeping-with-the-enemy
+Stringer, C. What makes a modern human. Nature 485, 33–35 (2012).
+The CBOE Volatility Index® has reached its highest level in history: BMO Global Asset
+Management. US EN ADVISORS. (2020, March 31).
+https://www.bmogam.com/us-en/advisors/market-charts/the-cboe-volatility-index-has-reached-it
+s-highest-level-in-history/
+
+Ibrahim, A. (2020, August 22). A new exodus from Lebanon after deadly Beirut blast. Beirut
+Explosion News | Al Jazeera.
+
+35
+
+https://www.aljazeera.com/news/2020/8/22/a-new-exodus-from-lebanon-after-deadly-beirut-blas
+t
+Schutte, N. S., & Malouff, J. M. (2018). The Impact of Signature Character Strengths
+Interventions: A Meta-analysis. Journal of Happiness Studies, 20(4), 1179–1196.
+https://doi.org/10.1007/s10902-018-9990-2
+
+Deci, E., & Ryan, R. (2008). Self-determination theory: A macrotheory of human motivation,
+development, and health. Canadian Psychology, 49, 182-185.
+
+“UNHCR Announces Figures on Refugees and Displaced Persons – All-Time High.” German
+Federal Foreign Office,
+www.auswaertiges-amt.de/en/aussenpolitik/themen/migration/unhcr-figures-refugees-displacedpersons/2354468.
+
+Sinclair, Vaughn G., and Kenneth A. Wallston. “The Development and Psychometric Evaluation
+of the Brief Resilient Coping Scale.” Assessment, vol. 11, no. 1, 2004, pp. 94–101. Crossref,
+doi:10.1177/1073191103258144.
+Goodman, F. R., Disabato, D. J., Kashdan, T. B., & Kauffman, S. B. (2017). Measuring
+well-being: A comparison of subjective well-being and PERMA. The Journal of Positive
+Psychology, 13(4), 321–332.
+
+Bonanno, G. A. (2004). Loss, Trauma, and Human Resilience: Have We Underestimated the
+Human Capacity to Thrive After Extremely Aversive Events? American Psychologist, 59(1),
+20–28. https://doi.org/10.1037/0003-066x.59.1.20
+
+36
+
+Ewert, A., & Tessneer, S. (2019). Psychological Resilience and Posttraumatic Growth: An
+Exploratory Analysis. Journal of Experiential Education, 42(3), 280–296.
+https://doi.org/10.1177/1053825919859027
+
+Figures:
+
+Figure 1. Visual representation of human ancestry alongside their geographic spread.
+
+37
+
+Figure 2.a Volatility of the volatility of the markets as available on www.cboe.com
+
+Figure 2.b
+As equities have sold off, the CBOE Volatility Index® (VIX®) reached its highest level in
+history on March 16, 2020, even surpassing its previous peak reached during the 2008-2009
+financial crisis. (CBOE 2020)
+
+38
+
+Figure 3. Relationship between Post Traumatic Growth and Character Strengths
+
+39
+
+Figure 4. A correlation matrix between PTGI and five correlated factors of VIA-IS
+
+40
+
+Figure 6. Comparing PTGI, BRCS (Resilience), and EERI (Deliberate Rumination) and
+Character Strengths Differences between Pre-Post tests and the CS Norm average Character
+Strengths score
+
+41
+
+Figures 7 and 8 visualizing aggregate for all Character Strength Scores in the program database
+for participants in Lebanon split into assessments taken before the blast (avg 19.75) and after the
+blast(avg 20.89).
+
+42
+
+Figure 9. Visualizing the relationships between spirituality, therapy, rumination and mediation
+
+43
+
+44
+
+Figure 10. The Big Correlation Map of all the correlations found in the data. View it publicly
+here:
+Qualitative data: https://roamresearch.com/#/app/EntrepreneurialResearch/page/-cUTh1UCz
+Quantitative + qualitative data: http://bit.ly/cs-data-21
+
+45
+
+
