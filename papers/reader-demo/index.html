@@ -30,11 +30,21 @@
         <h1>Reader demo</h1>
         <p class="demo-note">Demo of the embedded Versed reader, styled like the papers page. It reads a book that is already public in Versed (three pages of Alice) until the essays are public books.</p>
       </div>
+      <p class="demo-note">The marks from "other readers" here are made-up samples, to show how the map looks. Drag across a sentence or two to highlight and mark it yourself.</p>
       <article class="paper">
-        <span class="paper__meta">Stand-in text &middot; Lewis Carroll &middot; 3 pages</span>
+        <span class="paper__meta">Small &middot; fits in a list of papers</span>
         <h3>Alice's Adventures in Wonderland</h3>
-        <p>Press Listen, or tap any sentence to start there.</p>
-        <div data-versed-src="alice.versed.json" data-versed-slug="alice-s-adventures-in-wonderland-11"></div>
+        <div data-versed-src="alice.versed.json" data-versed-size="small" data-versed-marks="sample-marks.json" data-versed-slug="alice-s-adventures-in-wonderland-11" data-versed-summary="Alice follows a rabbit down a hole and falls for a very long time, wondering aloud where she will land."></div>
+      </article>
+      <article class="paper" style="margin-top:24px">
+        <span class="paper__meta">Medium &middot; a window of text that follows the voice</span>
+        <h3>Alice's Adventures in Wonderland</h3>
+        <div data-versed-src="alice.versed.json" data-versed-size="medium" data-versed-marks="sample-marks.json" data-versed-slug="alice-s-adventures-in-wonderland-11" data-versed-summary="Alice follows a rabbit down a hole and falls for a very long time, wondering aloud where she will land."></div>
+      </article>
+      <article class="paper" style="margin-top:24px">
+        <span class="paper__meta">Big &middot; the whole text on the page</span>
+        <h3>Alice's Adventures in Wonderland</h3>
+        <div data-versed-src="alice.versed.json" data-versed-size="big" data-versed-marks="sample-marks.json" data-versed-slug="alice-s-adventures-in-wonderland-11"></div>
       </article>
       <p class="page-log" id="log" aria-live="polite">The page around the reader can hear it: nothing playing yet.</p>
     </div>
@@ -43,7 +53,7 @@
 <script src="../../assets/versed-embed.js" defer></script>
 <script>
   // The host page reacting to the reader: this line sits outside the embed.
-  ['sentence', 'ask', 'return', 'confused'].forEach(function (name) {
+  ['sentence', 'ask', 'return', 'mark'].forEach(function (name) {
     document.addEventListener('versed:' + name, function (e) {
       document.getElementById('log').textContent = 'The page around the reader can hear it: ' + name + ', page ' + e.detail.page + ', paragraph ' + e.detail.passage + '.';
     });

@@ -1,0 +1,37 @@
+[
+ {
+  "kind": "confused",
+  "sentence": 5,
+  "sentence_end": 5,
+  "note": "Why marmalade?"
+ },
+ {
+  "kind": "confused",
+  "sentence": 5,
+  "sentence_end": 5
+ },
+ {
+  "kind": "interesting",
+  "sentence": 2,
+  "sentence_end": 2,
+  "name": "Sample reader"
+ },
+ {
+  "kind": "pushback",
+  "sentence": 12,
+  "sentence_end": 13,
+  "note": "She is braver than this makes her sound.",
+  "name": "Sample reader"
+ },
+ {
+  "kind": "idea",
+  "sentence": 20,
+  "sentence_end": 20,
+  "note": "A map of the fall would help here."
+ },
+ {
+  "kind": "confused",
+  "sentence": 30,
+  "sentence_end": 30
+ }
+]
