@@ -50,6 +50,11 @@
   .museum-card:hover { transform: translateY(-2px); }
   .museum-card__title { font-size: var(--t-h3, 1.5rem); line-height: 1.2; letter-spacing: var(--display-tracking); }
   .care p { font-size: var(--t-lead); line-height: 1.55; }
+  .hero__media--small { align-self: center; height: auto !important; min-height: 0 !important; aspect-ratio: 4 / 5; }
+  .hero__media--small img { width: 100%; height: 100% !important; object-fit: cover; }
+  .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+  .timeline li { display: grid; grid-template-columns: 4.5em 1fr; gap: var(--s-4); padding-bottom: var(--s-4); border-bottom: 1px solid var(--line); }
+  .timeline span { color: var(--p-inv-accent); font-weight: 500; }
   /* the Arabic signature: the one word in colour on the page (the old site's tile green, kept from the client) */
   .sig { text-align: left; font-family: "Aref Ruqaa", serif; font-size: 32px; line-height: 1.4; color: #5cc6ad; margin: 0; }
   .ask { display: grid; gap: var(--s-4); }
@@ -70,34 +75,11 @@
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Bilal Ghalib</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item">
-        <a class="nav__link" href="#teach">Courses <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-3">
-              <p class="t-label">Courses</p>
-              <a href="#teach">For students<span>An elective, module or session</span></a>
-              <a href="#teach">For staff<span>A half-day AI workshop</span></a>
-              <a href="#teach">For events<span>Talks on education and technology</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Tools</p>
-              <a href="#work">Apps<span>Versed, Cursive, Sourced, Parliaments, Ropeback</span></a>
-              <a href="museum/">Museum<span>Things I made before</span></a>
-            </div>
-            <a class="menu-card span-3 start-10" href="#about">
-              <div class="panel"><img class="frame__img" src="img/headshot.jpg" alt="Bilal Ghalib in a grey blazer" loading="lazy"></div>
-              <span class="t-card">About me</span>
-              <span class="t-small muted">Twenty years of teaching by doing</span>
-            </a>
-          </div>
-        </div>
-      </div>
+      <div class="nav__item"><a class="nav__link" href="now/">Now</a></div>
       <div class="nav__item"><a class="nav__link" href="#work">Apps</a></div>
       <div class="nav__item"><a class="nav__link" href="museum/">Museum</a></div>
       <div class="nav__item"><a class="nav__link" href="papers/">Papers</a></div>
       <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
-      <div class="nav__item"><a class="nav__link" href="#ask">Ask an AI</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="https://calendly.com/bilalg/bilal-25mins" rel="noopener">Book a 25-min call</a>
@@ -119,12 +101,8 @@
           <a class="btn btn--secondary" href="#work">See what I'm making</a>
         </div>
       </div>
-      <div class="hero__media span-6 start-7">
+      <div class="hero__media hero__media--small span-4 start-9">
         <img src="bilal.jpg" alt="Bilal Ghalib smiling, in a grey blazer and white shirt" style="--ly-pos: 50% 30%" fetchpriority="high" data-source="client" data-subject="the teacher">
-        <div class="ly-float">
-          <div class="ly-float__row"><span>Now</span><span>Adab Studio</span></div>
-          <div class="ly-float__title">Teaching and building in Lille</div>
-        </div>
       </div>
     </div></div>
   </section>
@@ -198,13 +176,18 @@
       <div class="grid grid--top fill">
         <div class="span-6 stack-4">
           <p>I'm an Iraqi American living in Lille with my family. In 2009 I co-founded All Hands Active, Ann Arbor's first hackerspace, and two years later Fikra Space, the first in Baghdad.</p>
-          <p>I then co-founded <a class="link" href="https://bloom.pm" rel="noopener">Bloom</a>, an accelerator that has worked with more than a thousand social entrepreneurs in sixteen countries, and wrote my Learning Sciences thesis at Université de Paris.</p>
+          <p>I then co-founded <a class="link" href="https://bloom.pm" rel="noopener">Bloom</a>, an accelerator that has worked with more than a thousand social entrepreneurs in sixteen countries, and wrote my <a class="link" href="papers/#h-paris">Learning Sciences thesis</a> at Université de Paris.</p>
           <p>I don't think I'm special, and I think you can do this too, so I try to teach while I build. Adab Studio is just me for now. It could use a few more people and some funding, so if that's you, I'd love to talk.</p>
           <p class="sig" lang="ar" dir="rtl" title="Salam from Abu Suleiman">سلام من أبي سليمان</p>
         </div>
-        <div class="frame frame--photo frame--fill span-6 start-7">
-          <img class="frame__img" src="img/headshot.jpg" alt="Bilal Ghalib in a grey blazer, smiling" loading="lazy" data-source="client" data-subject="the teacher">
-        </div>
+        <ol class="timeline span-5 start-8">
+          <li><span>2009</span>All Hands Active, Ann Arbor's first hackerspace</li>
+          <li><span>2011</span>Fikra Space, the first hackerspace in Baghdad</li>
+          <li><span>Bloom</span>An accelerator for more than a thousand social entrepreneurs in sixteen countries</li>
+          <li><span>Paris</span>A Learning Sciences thesis at Université de Paris</li>
+          <li><span>Lille</span>Teaching data protection at the Université Catholique</li>
+          <li><span>Now</span>Apps at Adab Studio</li>
+        </ol>
       </div>
     </div>
   </section>
@@ -248,7 +231,7 @@
           <p class="footer__lede">Teaching and making, in Lille.</p>
         </div>
         <div class="span-2 footer__col"><h3>Courses</h3><ul><li><a href="#teach">For students</a></li><li><a href="#teach">For staff</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Apps</h3><ul><li><a href="https://versed.page" rel="noopener">Versed</a></li><li><a href="https://cursivegpt.com" rel="noopener">Cursive</a></li><li><a href="https://sourced.adab.studio" rel="noopener">Sourced</a></li><li><a href="https://parliaments.ai" rel="noopener">Parliaments</a></li><li><a href="https://ropeback.com" rel="noopener">Ropeback</a></li><li><a href="museum/">Museum</a></li><li><a href="papers/">Papers</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Apps</h3><ul><li><a href="https://versed.page" rel="noopener">Versed</a></li><li><a href="https://cursivegpt.com" rel="noopener">Cursive</a></li><li><a href="https://sourced.adab.studio" rel="noopener">Sourced</a></li><li><a href="https://parliaments.ai" rel="noopener">Parliaments</a></li><li><a href="https://ropeback.com" rel="noopener">Ropeback</a></li><li><a href="now/">Now</a></li><li><a href="museum/">Museum</a></li><li><a href="papers/">Papers</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Blog</h3><ul><li><a href="https://blog.bilalghalib.com/talks/">Talks</a></li><li><a href="https://blog.bilalghalib.com/portfolio/">Past projects</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="https://www.linkedin.com/in/bilalghalib" rel="noopener">LinkedIn</a></li><li><a id="mail" href="#contact">Email me</a></li></ul></div>
       </div>
