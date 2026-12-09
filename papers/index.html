@@ -49,6 +49,16 @@
 .paper__sub { margin: 0; color: var(--muted); }
 .paper p { margin: 0; }
 .paper .link { margin-top: var(--s-2); }
+
+.ask { display: grid; gap: var(--s-3); margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.ask__label { margin: 0; font-weight: 500; }
+.ask__modes { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.ask__mode { font: inherit; font-size: var(--t-small, .9rem); padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.ask__mode[aria-pressed="true"] { background: var(--ink); color: var(--bg, #f2f5f1); border-color: var(--ink); }
+.ask textarea { font: inherit; width: 100%; min-height: 3.2em; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg, #fff); color: var(--ink); resize: vertical; }
+.ask__ais { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.ask__note { color: var(--muted); margin: 0; font-size: var(--t-small, .9rem); }
+@media (max-width: 479px) { .ask__ais .btn { flex: 1 1 100%; } }
 </style>
 </head>
 <body>
@@ -72,7 +82,7 @@
     <div class="wrap">
       <div class="section-head">
         <h1 id="papers-h">Papers</h1>
-        <p>These are papers I wrote while studying Islam and psychology. Two are essays from the PGCert in Islam and Psychology at Cambridge Muslim College, where I was in the second cohort, and one is my master's thesis from Université de Paris on how people grow after a disaster. They're shared here as I handed them in.</p>
+        <p>These are papers I wrote while studying Islam and psychology. Two are essays from the PGCert in Islam and Psychology at Cambridge Muslim College, where I was in the second cohort, and one is my master's thesis from Université de Paris on how people grow after a disaster. They're shared here as I handed them in. Under each one you can ask an AI to talk it through with you, quiz you, push back on it or explain it plainly, and it will read the full text first.</p>
       </div>
 
       <section class="hall" aria-labelledby="h-cmc">
@@ -87,6 +97,23 @@
             <p class="paper__sub">On the impossibility of indigenising a sealed psychology</p>
             <p>When I applied to this programme I wanted to map the 24 character strengths onto the 99 Names of God, and this essay is about why I let that go. Charles Taylor calls the modern Western self the "buffered self", a mind sealed off from anything beyond it. I argue that adding Qur'anic content to Western psychology leaves that self in place, and that an Islamic psychology has to be built from its own ground: fi&#7789;rah, &#703;ub&#363;diyyah and the nafs.</p>
             <a class="link" href="water-from-a-stone.pdf">Read the essay (PDF)</a>
+            <form class="ask" data-paper="water-from-a-stone" novalidate>
+              <p class="ask__label">Ask an AI about it</p>
+              <div class="ask__modes" role="group" aria-label="How do you want to read it?">
+                <button type="button" class="ask__mode" data-mode="talk" aria-pressed="true">Talk it through with me</button>
+                <button type="button" class="ask__mode" data-mode="quiz" aria-pressed="false">Quiz me</button>
+                <button type="button" class="ask__mode" data-mode="push" aria-pressed="false">Push back on it</button>
+                <button type="button" class="ask__mode" data-mode="plain" aria-pressed="false">Explain it plainly</button>
+              </div>
+              <label class="ask__note" for="me-water-from-a-stone">Anything about you, or what you're curious about (optional)</label>
+              <textarea id="me-water-from-a-stone" maxlength="500" placeholder="e.g. I'm a therapist and I wonder how this would change my practice."></textarea>
+              <div class="ask__ais">
+                <button class="btn btn--primary" type="submit" data-ai="claude">Ask Claude</button>
+                <button class="btn btn--secondary" type="submit" data-ai="chatgpt">Ask ChatGPT</button>
+                <button class="btn btn--secondary" type="submit" data-ai="perplexity">Ask Perplexity</button>
+              </div>
+              <p class="ask__note">The AI reads the <a class="link" href="water-from-a-stone.txt">full text of the essay</a>. What you type goes only to the AI you pick, in a new tab, and this site never sees it.</p>
+            </form>
           </li>
           <li class="paper">
             <span class="paper__meta">December 2025 &middot; Module 1 &middot; 10 pages</span>
@@ -94,6 +121,23 @@
             <p class="paper__sub">Islamic psychology and the design of values experience</p>
             <p>Facebook promised connection and Google promised useful information, and we got loneliness and disinformation. I think that happened because we design for the nafs, the conditioned self, and not for the qalb, the heart that perceives what is real. I bring Joe Edelman's work on designing around values together with al-Ghaz&#257;l&#299;'s model of the soul, and suggest that good design can be part of tazkiya, the purification of the self.</p>
             <a class="link" href="re-enchanting-the-world.pdf">Read the essay (PDF)</a>
+            <form class="ask" data-paper="re-enchanting-the-world" novalidate>
+              <p class="ask__label">Ask an AI about it</p>
+              <div class="ask__modes" role="group" aria-label="How do you want to read it?">
+                <button type="button" class="ask__mode" data-mode="talk" aria-pressed="true">Talk it through with me</button>
+                <button type="button" class="ask__mode" data-mode="quiz" aria-pressed="false">Quiz me</button>
+                <button type="button" class="ask__mode" data-mode="push" aria-pressed="false">Push back on it</button>
+                <button type="button" class="ask__mode" data-mode="plain" aria-pressed="false">Explain it plainly</button>
+              </div>
+              <label class="ask__note" for="me-re-enchanting-the-world">Anything about you, or what you're curious about (optional)</label>
+              <textarea id="me-re-enchanting-the-world" maxlength="500" placeholder="e.g. I'm a therapist and I wonder how this would change my practice."></textarea>
+              <div class="ask__ais">
+                <button class="btn btn--primary" type="submit" data-ai="claude">Ask Claude</button>
+                <button class="btn btn--secondary" type="submit" data-ai="chatgpt">Ask ChatGPT</button>
+                <button class="btn btn--secondary" type="submit" data-ai="perplexity">Ask Perplexity</button>
+              </div>
+              <p class="ask__note">The AI reads the <a class="link" href="re-enchanting-the-world.txt">full text of the essay</a>. What you type goes only to the AI you pick, in a new tab, and this site never sees it.</p>
+            </form>
           </li>
         </ul>
       </section>
@@ -110,6 +154,23 @@
             <p class="paper__sub">Character strengths that support post-traumatic growth for social entrepreneurs after a traumatic event</p>
             <p>After the Beirut port explosion in August 2020, I interviewed 21 social entrepreneurs in Lebanon and looked at which character strengths went along with growth afterwards. Deliberate rumination, choosing to think through what happened, was the strongest sign of growth, and humour went with resilience. My supervisor was Am&eacute;lia Legavre.</p>
             <a class="link" href="fight-flight-freeze-or-laugh.pdf">Read the thesis (PDF)</a>
+            <form class="ask" data-paper="fight-flight-freeze-or-laugh" novalidate>
+              <p class="ask__label">Ask an AI about it</p>
+              <div class="ask__modes" role="group" aria-label="How do you want to read it?">
+                <button type="button" class="ask__mode" data-mode="talk" aria-pressed="true">Talk it through with me</button>
+                <button type="button" class="ask__mode" data-mode="quiz" aria-pressed="false">Quiz me</button>
+                <button type="button" class="ask__mode" data-mode="push" aria-pressed="false">Push back on it</button>
+                <button type="button" class="ask__mode" data-mode="plain" aria-pressed="false">Explain it plainly</button>
+              </div>
+              <label class="ask__note" for="me-fight-flight-freeze-or-laugh">Anything about you, or what you're curious about (optional)</label>
+              <textarea id="me-fight-flight-freeze-or-laugh" maxlength="500" placeholder="e.g. I'm a therapist and I wonder how this would change my practice."></textarea>
+              <div class="ask__ais">
+                <button class="btn btn--primary" type="submit" data-ai="claude">Ask Claude</button>
+                <button class="btn btn--secondary" type="submit" data-ai="chatgpt">Ask ChatGPT</button>
+                <button class="btn btn--secondary" type="submit" data-ai="perplexity">Ask Perplexity</button>
+              </div>
+              <p class="ask__note">The AI reads the <a class="link" href="fight-flight-freeze-or-laugh.txt">full text of the thesis</a>. What you type goes only to the AI you pick, in a new tab, and this site never sees it.</p>
+            </form>
           </li>
         </ul>
       </section>
@@ -123,5 +184,42 @@
     <a class="link" href="../">Back to the home page</a>
   </div>
 </footer>
+<script>
+  // "Ask an AI about it": the prompt is built here and opened in the visitor's chosen AI. Nothing is sent to this server.
+  (function(){
+    var papers={
+      'water-from-a-stone':{t:'Water from a Stone: On the Impossibility of Indigenising a Sealed Psychology (Cambridge Muslim College, PGCert in Islam and Psychology, March 2026)',
+        s:'Western psychology carries the "buffered self" (Charles Taylor), a self sealed off from transcendence, which goes back through the Reformation to Augustine. Adding Quranic content to Western psychology leaves that self in place. An Islamic psychology has to be built from its own ground: fitrah, ubudiyyah and the nafs. The essay opens with the author letting go of an earlier project mapping the 24 character strengths onto the 99 Names of God, and has an appendix on Ibn Sina and the soul looking upward or downward.'},
+      're-enchanting-the-world':{t:'Re-enchanting the World: Islamic Psychology and the Design of Values Experience (Cambridge Muslim College, PGCert in Islam and Psychology, December 2025)',
+        s:'Modern technology promised connection and information and brought loneliness and disinformation, because it is designed for the nafs (the conditioned self) and not the qalb (the heart that perceives what is real). It brings Joe Edelman\'s values-based design together with al-Ghazali\'s model of the soul, argues that some friction is good (qabd and bast), and proposes design as part of tazkiya, the purification of the self.'},
+      'fight-flight-freeze-or-laugh':{t:'Fight, Flight, Freeze... or Laugh? Character strengths supporting post-traumatic growth for social entrepreneurs after a traumatic event (MSc thesis, Learning Sciences, Universite de Paris, June 2021)',
+        s:'After the August 2020 Beirut port explosion, 21 social entrepreneurs in Lebanon were surveyed and interviewed about character strengths, resilience and post-traumatic growth. Deliberate rumination was the strongest growth signal, humour went with resilience, and the interviews are read through fight (anger turned into "revolutionary ideation"), flight (thinking about leaving Lebanon) and freeze. Small sample, so the findings are exploratory.'}
+    };
+    var modes={
+      talk:'Before you tell me anything about it, ask me what I already think about its main question, and wait for my answer. Then go through the argument with me one question at a time, quoting the text where it helps. Keep each turn short.',
+      quiz:'Quiz me on it with five questions, one at a time. Wait for my answer before the next one, tell me what I got right and what I missed, and point me to the part of the text that answers it.',
+      push:'First ask me what I find most convincing in it. Then give me the strongest objections to it, one from a psychologist and one from a classical Islamic scholar, and ask what I think before you give your own view.',
+      plain:'Explain its argument in plain words, in about five sentences, as if to a curious friend. Then ask me one question to see what I make of it.'
+    };
+    var urls={claude:'https://claude.ai/new?q=',chatgpt:'https://chatgpt.com/?q=',perplexity:'https://www.perplexity.ai/search?q='};
+    document.querySelectorAll('form.ask').forEach(function(form){
+      var slug=form.dataset.paper, p=papers[slug], mode='talk', ai='claude';
+      form.addEventListener('click',function(e){
+        var m=e.target.closest('[data-mode]');
+        if(m){ mode=m.dataset.mode; form.querySelectorAll('[data-mode]').forEach(function(b){b.setAttribute('aria-pressed', b===m?'true':'false');}); }
+        var b=e.target.closest('[data-ai]'); if(b) ai=b.dataset.ai;
+      });
+      form.addEventListener('submit',function(e){
+        e.preventDefault();
+        var me=form.querySelector('textarea').value.trim().slice(0,500);
+        var q='I want to read "'+p.t+'" by Bilal Ghalib. The full text is at https://bilalghalib.com/papers/'+slug+'.txt, please read it first. If you can\'t open it, tell me, and work only from this summary: '+p.s
+          +'\n\n'+(me?'About me: '+me+'\n\n':'')
+          +modes[mode]
+          +'\n\nBe honest about where the argument is weak, and never make up quotes.';
+        window.open(urls[ai]+encodeURIComponent(q),'_blank','noopener');
+      });
+    });
+  })();
+</script>
 </body>
 </html>

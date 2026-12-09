@@ -1,0 +1,244 @@
+Full text of "Water from a Stone: On the Impossibility of Indigenising a Sealed Psychology" by Bilal Ghalib (Cambridge Muslim College, PGCert in Islam and Psychology, Module 2, March 2026).
+PDF: https://bilalghalib.com/papers/water-from-a-stone.pdf
+Shared by the author for reading and discussion.
+
+**Water from a Stone**\
+On the Impossibility of Indigenising a Sealed Psychology\
+Bilal Ghalib\
+Cambridge Muslim College --- PGCert in Islam & Psychology, Cohort 2\
+Module 2, Essay Option 3 \| March 2026
+
+------------------------------------------------------------------------
+
+يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَجِيبُوا لِلَّهِ وَلِلرَّسُولِ إِذَا دَعَاكُمْ لِمَا يُحْيِيكُمْ ۖ وَاعْلَمُوا أَنَّ اللَّهَ يَحُولُ بَيْنَ الْمَرْءِ وَقَلْبِهِ
+
+> *"O you who believe, respond to God and to the Messenger when he calls you to that which gives you life. And know that God comes between a person and his heart."*
+
+--- Qur'an, 8:24
+
+------------------------------------------------------------------------
+
+Introduction
+============
+
+Three years ago, in my application to this program, I wrote that I wanted to create "a dictionary of synonyms between Islamic Psychology and Positive Psychology." I had mapped the 24 character strengths to the 99 Names of God, trying to build a bridge between frameworks. I now see that work as evidence of the integration problem.
+
+What changed is that I stopped trying to project goodness outward and started to receive it. I had used SDGs, social enterprise, and positive psychology as vehicles, trying to generate well-being. But the verse above asks a different question. It does not say: go find what gives you life. It says, "Respond when you are called." Goodness comes from God. You do not produce it; you receive it. If you are oriented correctly, it flows through your heart and heals. It is the difference between burning like the sun and reflecting like the moon.
+
+This essay traces a question of orientation. Western psychology, particularly positive psychology, operates within a constructed worldview rather than one received. Charles Taylor \[1\] traced this construction across five centuries of Christian reform and called the result the "buffered self": a mind sealed off from transcendence, managing its own interior states. When Islamic psychology attempts to integrate Western frameworks by supplementing their content with Qur'anic concepts, it leaves this worldview unchallenged. The container changes language but keeps its shape. It speaks Arabic but thinks in Augustinian categories.
+
+This essay traces the genealogy of the sealed container, examines positive psychology's expression of it, critiques integration, and argues that an Islamic paradigm based on fiṭrah, 'ubūdiyyah, and the nafs does not supplement Western models but replaces their foundation.
+
+> *The Real is not veiled from you. Rather, it is you who are veiled from seeing It; for, were anything to veil It, then that which veils It would cover It.*
+
+--- Ibn 'Aṭā' Allāh, Ḥikam \#33
+
+The Sealed Room: A Genealogy of the Buffered Self
+=================================================
+
+The buffered self has a genealogy, and it begins in theology. Augustine of Hippo (354--430 CE) spent his youth in a long moral struggle with desire and embodiment. His *Confessions* record decades of guilt over sexual sin and rebelling against God and his mother. Out of that struggle emerged a theology in which the human will appeared fundamentally compromised, and the body and desire became closely tied to sin. In the Latin Christian tradition that followed, this helped produce a powerful suspicion of the body and a tendency to locate truth increasingly in interior control rather than receptive openness.
+
+[Figure: Philippe de Champaigne: Saint Augustine, oil on canvas by Philippe de Champaigne, c. 1645–50. Note, the heart outside the body, face turning away from the light of the heart to the light of external Truth (Veritas).]
+
+Augustine's instruction was: "Do not go outward; return within yourself. In the inner man dwells truth" (*De Vera Religione* 39.72). Taylor \[2\] shows how Augustine relocated truth from the cosmos to the individual mind. This matters because there are three kinds of inwardness, and confusing them creates real confusion in this debate.
+
+Augustine's inward goes to the *mind as a fortress*: you retreat from the fallen body to find a rational soul that can control desire. Descartes later despiritualizes this by diving into the *mind as the ground of certainty*: you go inward not to find God but to find your own thinking as the one thing you cannot doubt. And Islam's inward goes to the *heart as a door*: you enter the *qalb* not to escape the body or to ground certainty, but to find the organ that listens, where revelation lands and where God's signs are recognised. The first mode of inwardness closes you off from the body; the second, from everything except your own thoughts; and the third opens you up to what God is sending.
+
+I felt Augustine's inheritance at work in me before I could name it. There is a well-known ḥadı̄th in which the Prophet (ṣallā Allāhu 'alayhi wa sallam) says that among the things made beloved to him in this world are women, perfume, and prayer \[3\]. When I first encountered this narration as a Muslim in America, I was embarrassed. The embarrassment was not Islamic. It was Augustinian. I had absorbed the guilt around the body from a different tradition's theological crisis; I was immersed in an alien cognitive frame.
+
+Taylor \[1\] shows Augustine's turn inward did not stay theological. The Protestant Reformation intensified inward discipline, Descartes relocated certainty to the thinking subject, and the Enlightenment constructed the "immanent frame." The Western self sealed its windows to transcendence. Reformers sought liberation from institutional corruption---no priest, relics, icons, or holy water. Stripping away every mediator of the sacred withdrew God from the material world, a process echoed in some currents of Islam today.
+
+Matter became just matter, resources to be exploited. Taylor, following Péguy, calls this *excarnation*---the removal of the sacred from flesh. The Wars of Religion (1524--1648), which killed perhaps a third of Germany's population, made this sealing feel necessary to prevent violence. The buffer was shaped by trauma as well as argument. Europe decided public religion is dangerous and placed transcendence inside the private self, a legacy still present in global discourse today.
+
+Here, a comparison between Ibn Sina and Descartes helps illuminate what was lost. Ibn Sı̄nā's famous "floating man" thought experiment \[see Appendix\], a person suspended in a void deprived of all sensory input, arrives at self-awareness. But for Ibn Sı̄nā, this was not the conclusion. It was the starting point. In later chapters, he showed that the soul's true orientation is *upward* (نظر إلى فوق) toward the Active Intellect rather than *downward* (نظر إلى أسفل) toward stored sensations. The soul that orients upward *receives*: "it ignites with intuition (حدس), I mean a **receptivity** (قبول) to forms from the Active Intellect\... and this is the highest rank of the human powers" \[4\]. Five centuries later, Descartes performs a structurally similar experiment and arrives at the *cogito*: "I think, therefore I am." But where Ibn Sı̄nā's soul receives from a universe that communicates with it, Descartes' mind must construct God's existence through rational argument from its own resources. Where Descartes left an unbridgeable gap between mind and body, a gap his correspondent Princess Elizabeth identified and he never resolved, the Islamic tradition's model of the subtle spiritual centres (*laṭā'if*) mapped by scholars like Shāh Walı̄ Allāh (d. 1762) \[5\] posits not two separate substances but a continuum from the material through the psychological to the divine, with the heart as the organ of transition.
+
+Islam does not share Augustine's doctrine. *Fiṭrah* (فطرة), the primordial orientation toward God with which every human is born (Q 30:30), means the human being is not fallen but forgetful. These are not two versions of the same starting point. They are different starting points entirely.
+
+> *Do you not know that He is the one who presented the knowledge of Himself to you, whereas you are the one who presented Him with deeds? What a difference between what He brings to you and what you present to Him!*
+
+--- Ibn 'Aṭā' Allāh, Ḥikam \#8
+
+Positive Psychology Inside the Sealed Room
+==========================================
+
+The positive psychology I used in my social enterprise coaching program was born within this sealed architecture. Its founding question, what produces wellbeing, already presupposes a self that must generate its own flourishing from internal resources. The orientation is toward *having* (states, skills, resources) rather than *being* (oriented, open, receiving).
+
+Martin Seligman's PERMA model \[6\] identifies five pillars of flourishing: Positive Emotion, Engagement, Relationships, Meaning, and Achievement. Gratitude, for instance, becomes a journaling exercise: write down three things you are grateful for each day. The practice has measurable effects on mood and life satisfaction \[7\]. In this translation, gratitude becomes a self-administered psychological *technique*. The person works to create a feeling; the feeling "improves" the person. It is a closed loop.
+
+Compare the orientation of *alḥamdulillāh*. When a Muslim says it, the language orients the heart. It's not a feeling you produce, but a recognition of reality. The gratitude journal asks: What are you grateful for? *Alḥamdulillāh* asks: To Whom does praise belong? One is a technique; the other is a worldview. Focusing on one frame makes the other vanish. That vanishing is kufr---covering---which Taylor links to buffering.
+
+A similar transformation occurs with mindfulness. In its Buddhist origins, mindfulness (*sati*) operates within a cosmological framework oriented toward liberation. When extracted for clinical use as Mindfulness-Based Stress Reduction, the cosmology was deliberately removed. The technique works inside the sealed room precisely because it doesn't need windows. The logical endpoint is the Muse headband: a device that monitors your brainwaves during meditation and gives you auditory feedback when you achieve "calm." The question of *toward what* one orients in stillness has been engineered out entirely, the telos eats it's tail and forms a loop.
+
+The sealed room is an optimisation chamber. You generate positive emotions, build engagement, and seek meaning---all based on what you *have*. The Islamic frame asks not "what do you have?" but "where are you facing?" Not "how do I get more?" but "am I oriented to receive what is already given?"
+
+Cognitive Behavioural Therapy operates on a parallel assumption: the self diagnoses itself, treats itself, and evaluates its own progress. None of this makes these approaches useless. CBT reduces suffering. The question is not whether they work but what worldview they assume, and whether that worldview can hold what Islam means when it talks about healing.
+
+> *What a difference between one who proceeds from God in his argumentation and one who proceeds inferentially to Him! He who has Him as his starting-point knows the Real as It is. But inferential argumentation comes from the absence of union with Him.*
+
+--- Ibn 'Aṭā' Allāh, Ḥikam \#29
+
+Integration Redecorates the Sealed Room
+=======================================
+
+The dominant approach in contemporary Islamic psychology has been integration. Haque, Khan, Keshavarzi, and Rothman \[8\] document this landscape, noting that most existing models either "Islamify" CBT or supplement positive psychology interventions with Islamic spiritual practices. The effort is sincere. But it leaves the underlying worldview unexamined.
+
+Keshavarzi and Haque \[9\] proposed the TIIP model as a more rigorous alternative, grounding clinical practice in the classical Islamic faculties: *'aql*, *qalb*, *nafs*, and *rūḥ*. This was a significant advance. But even TIIP must negotiate institutional contexts shaped by the sealed architecture: insurance frameworks, diagnostic manuals, and outcome measures that presuppose it.
+
+Alasdair MacIntyre \[10\] argued that moral concepts become incoherent when severed from the traditions that gave them meaning. The same fragmentation occurs when *shukr* is mapped onto "gratitude for positive emotion," *khushū'* onto "flow states." *Tawakkul*, radical reliance on God, cannot survive transplantation into a system where "Meaning" is one nutrient among five, weighed equally against "Achievement."
+
+Mohamed \[11\] argued that the entire project of "Islamisation of knowledge" was methodologically confused. It is not that the content is wrong. It is the way of knowing is wrong. Western psychology builds knowledge from sensory particulars upward: the DIKW model assumes all knowing begins with observation and ascends through human processing. Islamic epistemology begins from the opposite direction: knowledge descends. *'Ilm* in the Qur'anic sense is not information that the human constructs but light that arrives, and al-Ghazālı̄ insisted that knowledge which does not transform action has not actually been received \[12\].
+
+*Naqlı̄* knowledge (revealed) is a map from someone who has completed the journey. *'Aqlı̄* knowledge (rational, empirical) is your ability to read the terrain. You need both. But a navigator without a map just walks in circles, measuring everything precisely but not knowing where he is going. Ibn Taymiyyah \[13\] argued that the conflict between reason and revelation is false; not every claim made in the name of reason has the same rank.
+
+Because the Source is One, sound reason and authentic revelation cannot contradict. When they appear to, the problem is not "faith versus reason" but certainty being confused with conjecture \[14\]. This is why the problem is not reason as such, but rather speculative claims presented as certainty. The Western move was to throw away the map and declare navigation sufficient. The extreme textualist move, whether Protestant *sola scriptura* or certain currents within Islamic reform, is to clutch the map and refuse to look at the terrain.
+
+The Qur'an invites both: أَفَلَا يَتَفَكَّرُونَ ("do they not think?", Q 6:50), أَفَلَمْ يَسِيرُوا فِي الْأَرْضِ فَتَكُونَ لَهُمْ قُلُوبٌ يَعْقِلُونَ بِهَا ("have they not travelled through the earth so that they might have hearts by which to understand?", Q 22:46). But always within a frame where the object of reflection is already given. You are recognising signs (*āyāt*) that are already there.
+
+> *When He wants to unite you to Himself, He covers your attribute with His Attribute and hides your quality with His Quality. And thus He unites you to Himself by virtue of what comes from Him to you, not by virtue of what goes from you to Him.*
+
+--- Ibn 'Aṭā' Allāh, Ḥikam \#130
+
+The Open Ground: Fiṭrah, 'Ubūdiyyah, and the Travelling Self
+============================================================
+
+If the buffered self is the sealed room, then the Islamic alternative is not a better room but an open field. فَتَلَقَّىٰ آدَمُ مِن رَّبِّهِ كَلِمَاتٍ فَتَابَ عَلَيْهِ ("Then Adam received words from his Lord, and He turned to him in mercy", Q 2:37). Adam does not generate his own redemption through cognitive restructuring. He receives words. The pattern recurs throughout the Qur'an. When the Prophet (ṣallā Allāhu 'alayhi wa sallam) was gentle with his community, the Qur'an attributes that gentleness not to his character but to a mercy placed in him from God (Q 3:159). The most important thing the human does is not produce but receive.
+
+*Kufr* (كفر), usually translated as "disbelief," literally means "to cover." The *kāfir* is not someone who lacks evidence but someone who has covered what was always already there. The Qur'an describes what this covering does to the heart: ثُمَّ قَسَتْ قُلُوبُكُم مِّن بَعْدِ ذَٰلِكَ فَهِيَ كَالْحِجَارَةِ أَوْ أَشَدُّ قَسْوَةً ۚ وَإِنَّ مِنَ الْحِجَارَةِ لَمَا يَتَفَجَّرُ مِنْهُ الْأَنْهَارُ ۚ وَإِنَّ مِنْهَا لَمَا يَشَّقَّقُ فَيَخْرُجُ مِنْهُ الْمَاءُ ۚ وَإِنَّ مِنْهَا لَمَا يَهْبِطُ مِنْ خَشْيَةِ اللَّهِ ("Then your hearts became hardened after that, being like stones or even harder. For indeed, there are stones from which rivers burst forth, and there are some that split open, and water comes out, and there are some that fall down for fear of God", Q 2:74). Even stones crack open. Even stones let water through. Even stones fall down in awe. The hardened heart is worse than a stone because it has sealed itself against what even rock remains open to. That is the buffered self in Qur'anic terms.
+
+The *nafs* in this frame is not a self to be optimised but a self that travels. The Qur'anic stages, *al-nafs al-ammārah*, *al-nafs al-lawwāmah*, *al-nafs al-muṭma'innah*, describe degrees of openness or closure. The commanding self is sealed: it generates its own desires and obeys them. The self at peace has fully oriented, not because it has achieved perfection, but because it has stopped resisting the signal.
+
+And this does not mean the journey is comfortable. وَلَنَبْلُوَنَّكُم بِشَيْءٍ مِّنَ الْخَوْفِ وَالْجُوعِ وَنَقْصٍ مِّنَ الْأَمْوَالِ وَالْأَنفُسِ وَالثَّمَرَاتِ ۗ وَبَشِّرِ الصَّابِرِينَ ("We will surely test you with something of fear and hunger and loss of wealth and lives and fruits; and give glad tidings to the patient", Q 2:155). The Prophet (ṣallā Allāhu 'alayhi wa sallam) said: "How wonderful is the affair of the believer, for all of it is good" \[15\].
+
+That the nafs *changes* stages shows what PERMA misses: the self is not fixed but a process, sustained through practice. Stop practising, and it atrophies. The goal is not optimisation but witnessing (*mushāhadah*): seeing God's attributes in the world and in each other, and hoping to abide in that witnessing forever.
+
+Rothman \[17\] articulates this, arguing that Islamic psychology's distinctive contribution is not a set of techniques but a model of what the human is and where it is going. The Prophet (ṣallā Allāhu 'alayhi wa sallam) wept when his son Ibrāhı̄m died: "The eye weeps and the heart grieves, and we say nothing except what pleases our Lord" \[18\]. That is grief with orientation intact.
+
+In my master's thesis \[19\] on Lebanese social entrepreneurs after the 2020 Beirut Port Explosion, I found community---not individual traits---was key to post-traumatic growth. Literature confirms social support is the main path from trauma to growth \[20\]. When everything falls apart, it is the presence and support of others that makes growth possible. The Qur'an shows this: the Prophet's (ṣallā Allāhu 'alayhi wa sallam) gentleness, a mercy from God (Q 3:159), kept his community together. PTG literature names support as mediator but cannot explain its healing quality. The Islamic model says it is mercy received from God and flowing through people, not just internal effort. The heart heals through relation---to God, to others, to reality.
+
+> *Travel not from creature to creature, otherwise you will be like a donkey at the mill: roundabout he turns, his goal the same as his departure. Rather, go from creatures to the Creator.*
+
+--- Ibn 'Aṭā' Allāh, Ḥikam \#42
+
+The Cure and the Disease
+========================
+
+The trajectory from the sealed self to its logical conclusion is visible if you follow the line far enough. Nietzsche saw the crisis honestly: if God is dead, value must be made rather than received. But he still left a check in place: eternal recurrence asks whether you could affirm this life, exactly as it is, forever. Crowley kept the will and dropped the limits. "Do what thou wilt" is what remains when acceleration is mistaken for freedom. Transhumanism is that logic with infrastructure: gene splicing, cognitive enhancement, longevity engineering. It is like removing the brakes from a car and calling it freedom. You go faster, but you cannot stop.
+
+The most articulate diagnosticians of this crisis, Jordan Peterson, T.S. Eliot, Philip Rieff, all point backward toward Christianity as the cure. But they cannot get there. Rieff \[21\] diagnosed the "triumph of the therapeutic" and asked, inverting Dostoevsky: "Can unbelieving man be civilized?" His answer: "Religious man was born to be saved; psychological man is born to be pleased" (p. 25). Yet Rieff's own life became evidence for his diagnosis. By his later work, he was writing as a man grief-stricken by his inability to believe, someone who saw that sacred order was necessary for civilisation but could not re-enter the house he knew had burned down. Peterson has said: "I act as if God exists, and I'm terrified that He might" \[22\]. These are people who can see the sealed room from the inside, who can describe its architecture with precision, but who cannot open the door. Too intelligent to be comfortable, too shaped by the buffer to leave. And their anxiety about Islam may share a root with the buffer itself: a tradition that insists the sacred is public, not private, that mercy, not doctrinal enforcement, is the mode, triggers the old European trauma that public faith is dangerous.
+
+The problem, as Taylor's genealogy makes unavoidable, is that the buffered self emerged from Christian reform. The sealed room was built by tradition and is now offered as the exit. Islam's position, acknowledged with respect for 'Īsā ('alayhi al-salām) and his revelation, is that doctrinal alteration (*taḥrı̄f*) produced a worldview of the fallen self that the original revelation did not contain. The Qur'an does not need to integrate with the sealed room because it never built one.
+
+When the Prophet (ṣallā Allāhu 'alayhi wa sallam) arrived in Medina, the people did not say: The sun has risen. They said: the moon has come to us (*ṭala'a al-badru 'alaynā*). The moon is a light in the dark that does not burn. A light that does not generate from itself but reflects from a Source. A light present precisely when everything else is dark. The Prophet's mode of being is not projection but reflection: not the sovereign self shining its own light onto the world, but the receptive self that has oriented so fully toward the Source that it becomes luminous. That is *'ubūdiyyah*: not servitude as diminishment, but the condition of becoming a mirror. And it is no accident that the word we use for those who try to be their own sun is "burnout." The sealed self, generating its own light, exhausts itself. The open self, reflecting a light that is not its own, can glow indefinitely and be the healing that psychologists aim to be.
+
+What this means for Islamic psychology is that the field's most productive direction is not integration but construction from open ground. The models of Keshavarzi and Haque \[9\] and Rothman \[17\] point in this direction. It is worth noting that analogous reform movements within Islam itself, those which strip devotional practice of its embodied relational elements in favour of textual literalism, risk reproducing the same excarnation by different means.
+
+Conclusion
+==========
+
+The Prophet (ṣallā Allāhu 'alayhi wa sallam) said: "If the Hour comes and one of you has a sapling in his hand, and he is able to plant it before the Hour arrives, let him plant it" \[23\]. This is not optimism, nor is it denial. It is the posture of a self that acts from orientation rather than outcome.
+
+The buffered self cannot plant this sapling. It would need a cost-benefit analysis first.
+
+Three years ago, I wanted to build a bridge between two systems. This essay argues that the bridge cannot be built; their foundations face different directions. Integration tries to squeeze water from a stone: to extract a receptive psychology from a projective framework. Yet even stones, the Qur'an says, can split open and rivers burst forth (Q 2:74).
+
+The problem is not the stone. The problem is the heart that has become harder than stone. The Qur'an gives us both images side by side: the person whose heart is like "a smooth rock with a thin layer of soil: heavy rain falls on it and leaves it bare" (Q 2:264), and the person whose heart is like "a garden on high ground: heavy rain falls on it and it yields its fruit twofold, and even if heavy rain does not fall, a drizzle suffices" (Q 2:265). The same rain falls on both. One is left with nothing. The other produces abundance from the smallest gift.
+
+Water was never meant to be extracted. It falls as rain. أَأَنتُمْ أَنزَلْتُمُوهُ مِنَ الْمُزْنِ أَمْ نَحْنُ الْمُنزِلُونَ ("Is it you who brought it down from the clouds, or is it We who bring it down?", Q 56:69). And when the rain falls and the seed cracks open, is it you who made it grow? أَأَنتُمْ تَزْرَعُونَهُ أَمْ نَحْنُ الزَّارِعُونَ ("Is it you who cause it to grow, or are We the grower?", Q 56:64). We speak so easily of "personal growth." But growth, like rain, like life itself, is not something you produce. It is something you receive when the shell cracks open, and you stop resisting what God is sending.
+
+اعْلَمُوا أَنَّ اللَّهَ يُحْيِي الْأَرْضَ بَعْدَ مَوْتِهَا ("Know that God gives life to the earth after its death", Q 57:17). The verse that opened this essay said the same thing: God calls you to that which gives you life. The heart does not produce its own aliveness. It receives it. And God is closer to that heart than you are.
+
+---
+
+References
+==========
+
+1.  Taylor, C. (2007). *A Secular Age*. Harvard University Press.
+
+2.  Taylor, C. (1989). *Sources of the Self*. Harvard University Press.
+
+3.  Aḥmad ibn Ḥanbal. *Musnad*, 3/128.
+
+4.  Ibn Sı̄nā. *al-Shifā', Kitāb al-Nafs*, V.5-6. See Appendix.
+
+5.  Hermansen, M. K. (1982). Shah Wali Allah's arrangement of the subtle spiritual centres. *Studies in Islam*.
+
+6.  Seligman, M. E. P. (2011). *Flourish*. Free Press.
+
+7.  Emmons, R. A., & McCullough, M. E. (2003). Counting blessings versus burdens. *J. Personality and Social Psychology*, 84(2), 377--389.
+
+8.  Haque, A., Khan, F., Keshavarzi, H., & Rothman, A. E. (2016). Integrating Islamic traditions in modern psychology. *J. Muslim Mental Health*, 10(1), 75--100.
+
+9.  Keshavarzi, H., & Haque, A. (2013). Outlining a psychotherapy model for enhancing Muslim mental health. *Int. J. Psychology of Religion*, 23(3), 230--249.
+
+10. MacIntyre, A. (1981). *After Virtue*. University of Notre Dame Press.
+
+11. Mohamed, Y. (1994). Islamization of knowledge: A critique. *American J. Islamic Social Sciences*, 11(2), 282--294.
+
+12. al-Ghazālı̄, A. Ḥ. M. (n.d.). *Ayyuhā al-Walad*. Various editions.
+
+13. Ibn Taymiyyah. (1980). *Dar' ta'āruḍ al-'aql wa al-naql*. Riyadh: Jāmi'at al-Imām.
+
+14. El-Tobgui, C. S. (2020). *Ibn Taymiyya on Reason and Revelation: A Study of Dar' ta'āruḍ al-'aql wa-l-naql*. Brill.
+
+15. Muslim ibn al-Ḥajjāj. *Ṣaḥı̄ḥ Muslim*, 2999.
+
+16. Ibn 'Aṭā' Allāh al-Iskandarı̄. *al-Ḥikam al-'Aṭā'iyyah*. Trans. Victor Danner, ed. Juan Acevedo, Matheson Trust, 2012.
+
+17. Rothman, A. (2021). Developing an Islamic psychology model. In C. Y. Al-Karam (Ed.), *Islamically Integrated Psychotherapy* (pp. 3--33). Templeton Press.
+
+18. al-Bukhārı̄. *Ṣaḥı̄ḥ al-Bukhārı̄*, 1303.
+
+19. Ghalib, B. (2021). *Post-traumatic growth and character strengths among Lebanese social entrepreneurs after the Beirut Port Explosion*. Master's thesis, Université de Paris. PsyArXiv.
+
+20. Morris, B. A., & Shakespeare-Finch, J. (2011). Rumination, post-traumatic growth, and distress. *Psycho-Oncology*, 20(11), 1176--1183.
+
+21. Rieff, P. (1966). *The Triumph of the Therapeutic*. Harper & Row.
+
+22. Peterson, J. B. (2017). "I act as if God exists, and I'm terrified that He might." Facebook video.
+
+23. Aḥmad ibn Ḥanbal. *Musnad*, 3/191.
+
+Appendix: Ibn Sı̄nā's Floating Man
+=================================
+
+**Arabic (*al-Shifā', Kitāb al-Nafs*, I.1):**
+
+> يجب أن يتوهم الواحد منا كأنه خلق دفعة وخلق كاملا لكنه حجب بصره عن مشاهدة الخارجات، وخلق يهوى فى هواء أو خلاء هويا لا يصدمه فيه قوام الهواء صدم ما يحوج أن يحس، وفرق بين أعضائه فلم تتلاق ولم تتماس، ثم يتأمل أنه هل يثبت وجود ذاته فلا يشك فى إثباته لذاته موجودة ولا يثبت مع ذلك طرفا من أعضائه ولا باطنا من أحشائه ولا قلبا ولا دماغا ولاشيئا من الأشياء من خارج بل كان يثبت ذاته ولا يثبت لها طولا ولا عرضا ولا عمقا
+
+**Translation:**
+
+> One of us must imagine himself as if he were created all at once, created complete, but his sight veiled from observing external things, and created falling through air or void, a fall in which no resistance of air strikes him such as would require sensation, and his limbs separated so they do not meet or touch one another. Then let him consider: does he affirm the existence of his self? He will not doubt that he affirms his self as existent, yet he does not affirm any limb of his body, nor any internal organ, neither heart nor brain, nor anything external. Rather, he affirms his self while not affirming for it length, width, or depth.
+
+**What followed: the soul's orientation upward**
+
+Ibn Sı̄nā did not stop at self-awareness. In later chapters of the same work, he described where the soul looks once it knows itself.
+
+**On looking upward versus looking downward (*al-Shifā', al-Nafs*, V.5):**
+
+> وأما التصور للأمور المتخيلة فهو رجوع من النفس إلى الخزائن للمحسوسات، والأول نظر إلى فوق وهذا نظر إلى أسفل
+
+*As for forming images of sensible things, that is the soul turning back downward toward the storehouses of sense-perception. But the former \[intellection from the Active Intellect\] is a looking upward. This is a looking downward.*
+
+**On the soul that receives from above (*al-Shifā', al-Nafs*, V.5-6):**
+
+> فإن خلص عن البدن وعوارض البدن فحينئذ يجوز أن يتصل بالعقل الفعال تمام الاتصال، ويلقى هناك الجمال العقلى واللذة السرمدية
+
+*If the soul is freed from the body and the accidents of the body, then it becomes possible for it to connect with the Active Intellect in complete connection, and to encounter there intellectual beauty and everlasting pleasure.*
+
+> فيمكن إذا أن يكون شخص من الناس مؤيد النفس بشدة الصفاء وشدة الاتصال بالمبادى العقلية إلى أن يشتعل حدسا، أعنى قبولا لها من العقل الفعال فى كل شىء وترتسم فيه الصور التى فى العقل الفعال إما دفعة وإما قريبا من دفعة\... وهذا ضرب من النبوة بل أعلى قوى النبوة، والأولى أن تسمى هذه القوة قوة قدسية، وهى أعلى مراتب القوى الإنسانية
+
+*It is therefore possible that there be a person whose soul is so supported, by the intensity of its purity and the intensity of its connection with the intellectual principles, that it ignites with intuition (ḥads). I mean: a receptivity (qubūl) to forms from the Active Intellect in all things, such that the forms in the Active Intellect imprint themselves upon him, either all at once or nearly so\... This is a kind of prophecy, rather the highest power of prophecy, and it is most fitting to call this power the Holy Power (quwwa qudsiyya), and it is the highest rank of the human powers.*
+
+**On the universe as legible by design (*al-Shifā', al-Ilāhiyyāt*, IX.6):**
+
+> العناية هي كون الأول عالما بذاته لما عليه الوجود في نظام الخير، وعلة لذاته للخير و الكمال بحسب الإمكان\... فيعقل نظام الخير على الوجه الأبلغ في الإمكان فيفيض عنه ما يعقله نظاما وخيرا
+
+*Providence (al-'ināya) is the First's knowing, through His own essence, what the order of the good in existence requires, and His being, through His own essence, the cause of goodness and perfection to the extent possible\... He intellects the order of the good in the most complete way possible, and there emanates from Him what He intellects as order and good.*
+
+And elsewhere:
+
+> لا يجوز أن تنكر الآثار العجيبة في تكون العالم\... مما لا يصدر ذلك اتفاقا، بل يقتضي تدبيرا ما
+
+*You cannot deny the wondrous traces in the formation of the world\... for these do not issue by chance, but require a kind of governance.*
+
+For Ibn Sı̄nā, the universe is not raw material waiting for the human mind to impose order on it. It is already ordered, already communicating. The soul that orients upward reads this order. The soul that orients downward just recycles its own stored sensations. Two Arabic words capture what the entire Western philosophical tradition has struggled with since: نظر إلى فوق (looking upward) and نظر إلى أسفل (looking downward).
