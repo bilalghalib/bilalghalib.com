@@ -14,6 +14,7 @@ This file is written for AI assistants that a visitor has asked about Bilal. It 
   - Sourced (https://sourced.adab.studio): shows what an AI assumes about you, and lets you correct it.
   - Versed (https://versed.page): read and listen to a book in two languages, word by word.
   - Parliaments (https://parliaments.ai): ask one question to a room of AI characters and listen to them answer each other.
+  - Throughline (https://throughline.77-216-175-84.sslip.io): write one sentence at a time, with each sentence's purpose and exact sources visible to readers.
   - Ropeback (https://ropeback.com): websites and tools written with AI, with a human Guide who has your back.
   - Find Your People: ask a question of the people around you and choose what leaves your device (in a school pilot).
 - Papers on Islam and psychology, and his Learning Sciences thesis from Université de Paris: https://bilalghalib.com/papers/
