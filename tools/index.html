@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tools: everything Bilal Ghalib is making, and how it fits together</title>
+<meta name="description" content="Every tool Bilal Ghalib is making, with a picture, what it does, why he made it, what it shares with the others, and where to get the code.">
+<meta name="robots" content="index, follow, noai, noimageai">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Everything Bilal Ghalib is making, and how it fits together">
+<meta property="og:image" content="../share.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f2f5f1">
+<link rel="canonical" href="https://bilalghalib.com/tools/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #f2f5f1; --p-surface: #e4ebe3; --p-ink: #17201b; --p-muted: #55625a;
+  --p-accent: #c2560a; --p-accent-ink: #ffffff; --p-action: #c2560a; --p-action-ink: #ffffff;
+  --p-inv-bg: #17201b; --p-inv-surface: #242c27; --p-inv-ink: #f2f5f1; --p-inv-muted: #969c98;
+  --p-inv-accent: #c2560a; --p-inv-accent-ink: #ffffff; --p-inv-action: #c2560a; --p-inv-action-ink: #ffffff;
+  --font-display: "Figtree", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+}
+.hall { padding-block: var(--s-7, 56px); border-top: 1px solid var(--line); }
+.hall:first-of-type { border-top: 0; }
+.hall__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-5); max-width: 760px; }
+.hall__now { color: var(--muted); }
+.hall__now strong { color: var(--ink); font-weight: 500; }
+.exhibits { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); list-style: none; padding: 0; margin: 0; }
+.exhibit { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-5); border-radius: 16px; background: var(--surface); }
+.exhibit__year { font-size: var(--t-label); color: var(--muted); letter-spacing: .01em; }
+.exhibit h3 { margin: 0; }
+.exhibit p { margin: 0; }
+.exhibit .link { margin-top: var(--s-2); }
+.back { display: inline-block; margin-bottom: var(--s-5); }
+
+.pieces { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin: 0 0 var(--s-7, 56px); padding: 0; list-style: none; }
+.piece { padding: var(--s-5); border-radius: 16px; background: var(--p-inv-bg); color: var(--p-inv-ink); display: grid; gap: var(--s-2); align-content: start; scroll-margin-top: 90px; }
+.piece h3 { margin: 0; }
+.piece p { margin: 0; color: var(--p-inv-muted); }
+.piece code { font-size: .85em; color: var(--p-inv-ink); }
+.piece .link { color: var(--p-inv-ink); }
+.tools { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); list-style: none; margin: 0; padding: 0; }
+.tool { display: grid; align-content: start; border-radius: 16px; background: var(--surface); overflow: hidden; scroll-margin-top: 90px; }
+.tool__shot { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--bg); }
+.tool__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; transition: transform .4s ease; }
+.tool__shot:hover img { transform: scale(1.03); }
+.tool__body { display: grid; gap: var(--s-3); padding: var(--s-5); }
+.tool h3 { margin: 0; }
+.tool p { margin: 0; }
+.tool__why { color: var(--muted); }
+.uses { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: var(--t-small, 14px); color: var(--muted); }
+.uses a { padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; background: var(--bg); }
+.uses a:hover { border-color: var(--ink); }
+.tool__links { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; }
+.tool__links .muted { font-size: var(--t-small, 14px); }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="../">Bilal Ghalib</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="./">Now</a></div>
+      <div class="nav__item"><a class="nav__link" href="./">Tools</a></div>
+      <div class="nav__item"><a class="nav__link" href="../museum/">Museum</a></div>
+      <div class="nav__item"><a class="nav__link" href="../papers/">Papers</a></div>
+      <div class="nav__item"><a class="nav__link" href="../#about">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://calendly.com/bilalg/bilal-25mins" rel="noopener">Book a 25-min call</a>
+    </div>
+  </div>
+</header>
+<main id="top">
+  <section class="section" aria-labelledby="tools-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h1 id="tools-h">Everything I'm making</h1>
+        <p>All my tools in one place. For each one there's a picture of its front page, what it does, why I made it, what it shares with the others, and where to get the code if you want to use it yourself.</p>
+      </div>
+      <h2 class="t-h3">The shared pieces</h2>
+      <p class="muted" style="margin:var(--s-2) 0 var(--s-5);max-width:60ch">Most of the tools stand on two open pieces. Anyone can download them and build on them.</p>
+      <ul class="pieces">
+        <li class="piece" id="record"><h3>Sourced core</h3><p>A small library that keeps a person's exact words beside what an AI guessed from them. Nothing counts as known until the person says yes, and when they correct something, every tool reading the same file sees the correction.</p><p>Used by Sourced, Parliaments, Throughline, Ropeback, Find Your People.</p><p><code>Python, one SQLite file, MIT</code></p><a class="link" href="https://github.com/bilalghalib/sourced-core" rel="noopener">Get the code</a></li>
+        <li class="piece" id="read"><h3>Versed PDF</h3><p>Turns Arabic, English and bilingual PDFs and OpenITI texts into clean pages, with the position of every word kept, ready to read, search or narrate.</p><p>Used by Versed.</p><p><code>Python, MIT</code></p><a class="link" href="https://github.com/bilalghalib/versed" rel="noopener">Get the code</a></li>
+      </ul>
+      <h2 class="t-h3" style="margin-bottom:var(--s-5)">The tools</h2>
+      <ul class="tools">
+        <li class="tool" id="versed">
+          <a class="tool__shot" href="https://versed.page" rel="noopener"><img src="../img/apps/versed.jpg" alt="The Versed front page" width="800" height="600" loading="lazy"></a>
+          <div class="tool__body">
+            <h3>Versed</h3>
+            <p>Read a book in the original, follow a translation, and listen along, with each word lit up as it's spoken. Seventeen thousand books, in Arabic and English and more.</p>
+            <p class="tool__why">Good books in another language should be open to everyone, not only to people who already read that language well.</p>
+            <div class="uses">Uses <a href="#read">Versed PDF</a></div>
+            <div class="tool__links"><a class="link" href="https://versed.page" rel="noopener">versed.page</a><span class="muted">Code not public yet</span></div>
+          </div>
+        </li>
+        <li class="tool" id="cursive">
+          <a class="tool__shot" href="https://cursivegpt.com" rel="noopener"><img src="../img/apps/cursive.jpg" alt="The Cursive front page" width="800" height="600" loading="lazy"></a>
+          <div class="tool__body">
+            <h3>Cursive</h3>
+            <p>A place to write with AI. You ask, follow a source, and write the rest yourself, and Cursive keeps how each page was made.</p>
+            <p class="tool__why">So when someone asks whether you did the work, the page can answer for you.</p>
+            <div class="uses">Uses <a href="#sourced">Sourced</a></div>
+            <div class="tool__links"><a class="link" href="https://cursivegpt.com" rel="noopener">cursivegpt.com</a><span class="muted">Code not public yet</span></div>
+          </div>
+        </li>
+        <li class="tool" id="sourced">
+          <a class="tool__shot" href="https://sourced.adab.studio" rel="noopener"><img src="../img/apps/sourced.jpg" alt="The Sourced front page" width="800" height="600" loading="lazy"></a>
+          <div class="tool__body">
+            <h3>Sourced</h3>
+            <p>Shows you what an AI thinks it knows about you, in your own quoted words, so you can fix it and choose which apps may use it.</p>
+            <p class="tool__why">Every AI chat quietly guesses who you are. You should be able to see those guesses and have the last word.</p>
+            <div class="uses">Uses <a href="#record">Sourced core</a></div>
+            <div class="tool__links"><a class="link" href="https://sourced.adab.studio" rel="noopener">sourced.adab.studio</a><span class="muted">Code not public yet</span></div>
+          </div>
+        </li>
+        <li class="tool" id="parliaments">
+          <a class="tool__shot" href="https://parliaments.ai" rel="noopener"><img src="../img/apps/parliaments.jpg" alt="The Parliaments front page" width="800" height="600" loading="lazy"></a>
+          <div class="tool__body">
+            <h3>Parliaments</h3>
+            <p>Put one question to a room of AI characters. They take turns, answer each other, and quote you exactly, and you keep what's useful.</p>
+            <p class="tool__why">A hard decision goes better when you hear it from many sides before you choose.</p>
+            <div class="uses">Uses <a href="#record">Sourced core</a></div>
+            <div class="tool__links"><a class="link" href="https://parliaments.ai" rel="noopener">parliaments.ai</a><span class="muted">Code not public yet</span></div>
+          </div>
+        </li>
+        <li class="tool" id="throughline">
+          <a class="tool__shot" href="https://throughline.77-216-175-84.sslip.io" rel="noopener"><img src="../img/apps/throughline.jpg" alt="The Throughline front page" width="800" height="600" loading="lazy"></a>
+          <div class="tool__body">
+            <h3>Throughline</h3>
+            <p>Write one sentence at a time. Beside each sentence you say what it is there to do, and under it you put the exact words of any source it rests on. Readers can open any sentence to see both.</p>
+            <p class="tool__why">I wanted a way to build a piece of writing on purpose, sentence by sentence, and let readers check it.</p>
+            <div class="uses">Uses <a href="#record">Sourced core</a></div>
+            <div class="tool__links"><a class="link" href="https://throughline.77-216-175-84.sslip.io" rel="noopener">Open it</a><span class="muted">Code not public yet</span></div>
+          </div>
+        </li>
+        <li class="tool" id="quran">
+          <a class="tool__shot" href="https://quran.77-216-175-84.sslip.io" rel="noopener"><img src="../img/apps/quran-sight.jpg" alt="The Quran Sight front page" width="800" height="600" loading="lazy"></a>
+          <div class="tool__body">
+            <h3>Quran Sight</h3>
+            <p>The whole Quran on one spiral, from al-Fatiha at the centre to an-Nas at the edge. Type a word like qalb and see every place it falls.</p>
+            <p class="tool__why">To see the whole Quran at once, and how and where things are placed in it.</p>
+            <div class="uses">Stands on its own</div>
+            <div class="tool__links"><a class="link" href="https://quran.77-216-175-84.sslip.io" rel="noopener">Open it</a><a class="link" href="https://github.com/bilalghalib/quran-sight" rel="noopener">Get the code</a></div>
+          </div>
+        </li>
+        <li class="tool" id="ropeback">
+          <a class="tool__shot" href="https://ropeback.com" rel="noopener"><img src="../img/apps/ropeback.jpg" alt="The Ropeback front page" width="800" height="600" loading="lazy"></a>
+          <div class="tool__body">
+            <h3>Ropeback</h3>
+            <p>A room where people make websites and small tools with AI together. If you get stuck, or want to make it last, a person is there to help.</p>
+            <p class="tool__why">Anyone can snap software now, the way we snap photos. Some of it needs a person who will stand behind it, and the room is where people learn from each other.</p>
+            <div class="uses">Uses <a href="#record">Sourced core</a></div>
+            <div class="tool__links"><a class="link" href="https://ropeback.com" rel="noopener">ropeback.com</a><span class="muted">Code not public yet</span></div>
+          </div>
+        </li>
+        <li class="tool" id="fyp">
+          <a class="tool__shot" href="https://discover-together-crsli.vercel.app" rel="noopener"><img src="../img/apps/find-your-people.jpg" alt="The Find Your People front page" width="800" height="600" loading="lazy"></a>
+          <div class="tool__body">
+            <h3>Find Your People</h3>
+            <p>Ask the people around you a question. Small models on your own devices notice when someone might be able to help, and you only connect when both of you say yes.</p>
+            <p class="tool__why">The help you need is often a few doors away, and finding it shouldn't mean giving your life to a platform. We're trying it with a school.</p>
+            <div class="uses">Uses <a href="#record">Sourced core</a></div>
+            <div class="tool__links"><a class="link" href="https://discover-together-crsli.vercel.app" rel="noopener">Try the demo</a><span class="muted">Code not public yet</span></div>
+          </div>
+        </li>
+      </ul>
+      <p class="muted" style="margin-top:var(--s-7,56px)">Older work, from hackerspace tools to a French audiobook from 2017, is in the <a class="link" href="../museum/">museum</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__legal">
+    <span>&copy; 2026 Bilal Ghalib</span>
+    <a class="link" href="../">Back to the home page</a>
+  </div>
+</footer>
+</body>
+</html>
