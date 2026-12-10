@@ -42,9 +42,9 @@
         <div data-versed-src="alice.versed.json" data-versed-size="medium" data-versed-marks="sample-marks.json" data-versed-slug="alice-s-adventures-in-wonderland-11" data-versed-summary="Alice follows a rabbit down a hole and falls for a very long time, wondering aloud where she will land."></div>
       </article>
       <article class="paper" style="margin-top:24px">
-        <span class="paper__meta">Big &middot; the whole text on the page</span>
+        <span class="paper__meta">Big &middot; the whole text, with the companion on: it stops after a passage and asks you first</span>
         <h3>Alice's Adventures in Wonderland</h3>
-        <div data-versed-src="alice.versed.json" data-versed-size="big" data-versed-marks="sample-marks.json" data-versed-slug="alice-s-adventures-in-wonderland-11"></div>
+        <div data-versed-src="alice.versed.json" data-versed-size="big" data-versed-companion="alice.companion.json" data-versed-marks="sample-marks.json" data-versed-slug="alice-s-adventures-in-wonderland-11"></div>
       </article>
       <p class="page-log" id="log" aria-live="polite">The page around the reader can hear it: nothing playing yet.</p>
     </div>
@@ -53,7 +53,7 @@
 <script src="../../assets/versed-embed.js" defer></script>
 <script>
   // The host page reacting to the reader: this line sits outside the embed.
-  ['sentence', 'ask', 'return', 'mark'].forEach(function (name) {
+  ['sentence', 'ask', 'return', 'mark', 'attempt'].forEach(function (name) {
     document.addEventListener('versed:' + name, function (e) {
       document.getElementById('log').textContent = 'The page around the reader can hear it: ' + name + ', page ' + e.detail.page + ', paragraph ' + e.detail.passage + '.';
     });

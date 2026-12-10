@@ -8,6 +8,9 @@
  *   data-versed-src      a file baked by tools/versed_embed_bake.py (words, timings, audio addresses)
  *   data-versed-book     a public book id, read live from the Versed API when no file is given
  *                        (works only on sites the API allows; versed.page today)
+ *   data-versed-voice    with data-versed-book: the voice_model_id of the narration to play (default voice if absent)
+ *   data-versed-companion  a BookCompanion file (the shape in src/lib/companion/companion.ts): stops in the text
+ *                        where the reader says what they think before the prepared notes are shown
  *   data-versed-size     small (one sentence at a time), medium (a scrolling window) or big (whole text, the default)
  *   data-versed-summary  a short overview shown above the text (or "summary" in the baked file)
  *   data-versed-slug     the public reader slug, for the Continue in Versed link
@@ -37,7 +40,7 @@
   };
   // kind: [button label, needs the reader's own words first, prompt for those words]
   var KINDS = {
-    confused: ['Confused here', false, 'What lost you? (optional)'],
+    confused: ['Confused', false, 'What lost you? (optional)'],
     interesting: ['Interesting', false, 'What caught you? (optional)'],
     idea: ['I have an idea', true, 'Your idea, in a line or two'],
     pushback: ['I disagree', true, 'What do you think instead?']
@@ -52,7 +55,7 @@
     '.sum{margin:0 0 1em;padding:.8em 1em;border-inline-start:3px solid var(--a);background:color-mix(in srgb,currentColor 5%,transparent);border-radius:0 10px 10px 0}',
     '.map{position:relative;height:14px;margin:0 0 1em;border-radius:7px;background:color-mix(in srgb,currentColor 8%,transparent);cursor:pointer}',
     '.map i{position:absolute;top:2px;bottom:2px;width:4px;margin-left:-2px;border-radius:2px;background:var(--c)}',
-    '.map b{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:currentColor;border-radius:1px}',
+    '.key{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-.4em 0 1em;font-size:.8em;opacity:.8}','.key span::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--c);margin-inline-end:.4em}','.map b{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:currentColor;border-radius:1px}',
     '.text{line-height:1.7}',
     '.text p,.text h2,.text h3{margin:0 0 1.1em}',
     '.text h2{font-size:1.35em;line-height:1.25}.text h3{font-size:1.15em;line-height:1.3}',
@@ -67,10 +70,10 @@
     '.n{font-size:.72em;vertical-align:super;line-height:0;margin-inline:.15em;padding:.1em .45em;border-radius:999px;background:color-mix(in srgb,currentColor 12%,transparent);cursor:pointer;font-weight:600}',
     '.w.on{background:color-mix(in srgb,var(--a) 32%,transparent);border-radius:3px;box-shadow:0 0 0 2px color-mix(in srgb,var(--a) 32%,transparent)}',
     // sizes
-    '.small .text{font-size:1.2em;line-height:1.5;min-height:4.5em}',
-    '.small .text .s:not(.cur),.small .text p:not(:has(.cur)),.small .text h2:not(:has(.cur)),.small .text h3:not(:has(.cur)),.small .n{display:none}',
+    '.small .text{font-size:1.08em;line-height:1.6;min-height:7.5em}',
+    '.small .text .s:not(.cur):not(.near),.small .text p:not(:has(.cur,.near)),.small .text h2:not(:has(.cur,.near)),.small .text h3:not(:has(.cur,.near)),.small .n{display:none}','.small .s.near{opacity:.55}','.small .text p:has(.cur,.near),.small .text h2:has(.cur,.near),.small .text h3:has(.cur,.near){display:inline}',
     '.small .text p,.small .text h2,.small .text h3{margin:0;font-size:1em;font-weight:inherit}',
-    '.small .s.cur{background:none;cursor:default}',
+    '.small .s{cursor:pointer}',
     '.medium .text{max-height:19em;overflow:auto;padding-inline-end:.6em;overscroll-behavior:contain}',
     '.dock{position:sticky;bottom:12px;z-index:5;margin-top:1.2em;background:var(--bar);color:var(--bar-ink);border-radius:18px;padding:10px 12px;box-shadow:0 8px 30px rgba(0,0,0,.22);font-size:.92em;line-height:1.35}',
     '.small .dock,.medium .dock{position:static}',
@@ -81,7 +84,7 @@
     'button:focus-visible,a.b:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:2px}',
     'button.play{background:var(--a);border-color:var(--a);color:#fff;min-width:84px;justify-content:center;font-weight:600}',
     'button[aria-pressed="true"]{background:var(--bar-ink);color:var(--bar);border-color:var(--bar-ink)}',
-    'button.sq{padding:7px 10px}',
+    'button.sq{padding:7px 10px}','button.link{border-color:transparent;text-decoration:underline;opacity:.8;padding-inline:6px}',
     'button.k::before{content:"";width:.7em;height:.7em;border-radius:50%;background:var(--c);margin-inline-end:.5em}',
     '.panel{margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--bar-ink) 18%,transparent);display:grid;gap:8px}',
     '.panel[hidden],[hidden]{display:none!important}',
@@ -93,6 +96,13 @@
     'textarea,input{font:inherit;width:100%;padding:8px 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--bar-ink) 28%,transparent);background:color-mix(in srgb,var(--bar-ink) 8%,transparent);color:inherit}',
     'textarea{min-height:3.4em;resize:vertical}',
     '.msg{padding:1em 0;opacity:.75}',
+    '.stop,.cov{display:none}',
+    '.comp .cov{display:block;margin:-.4em 0 1em;font-size:.85em;opacity:.75}',
+    '.comp:not(.small) .stop{display:inline-block;font-size:.72em;font-weight:600;margin-inline:.4em;padding:.15em .7em;border-radius:999px;background:var(--a);color:#fff;cursor:pointer;vertical-align:.1em}',
+    '.stop.done{background:color-mix(in srgb,currentColor 14%,transparent);color:inherit}',
+    '.notes{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-height:14em;overflow:auto}',
+    '.notes b{display:block;font-size:.82em;opacity:.75;font-weight:600;margin-bottom:.15em}',
+    '.mineq{margin:0;padding:.5em .8em;border-inline-start:3px solid var(--a);background:color-mix(in srgb,var(--bar-ink) 8%,transparent);border-radius:0 8px 8px 0}',
     '.sm{display:none}',
     '@media (max-width:560px){.dock{border-radius:14px;padding:8px}.hide-s,.grow,.lg{display:none}.sm{display:inline}.row{gap:6px}button,a.b{padding:6px 11px}button.play{min-width:76px}}',
     '@media (prefers-reduced-motion:no-preference){.w{transition:background .08s}}'
@@ -132,7 +142,7 @@
           words.push([word.text || '', t.start_ms, t.end_ms]);
         });
       });
-      if (words.length) blocks.push({ seq: block.sequence, type: block.block_type || 'paragraph', level: block.heading_level, words: words });
+      if (words.length) blocks.push({ id: block.id, seq: block.sequence, type: block.block_type || 'paragraph', level: block.block_type === 'heading' ? block.heading_level : null, words: words });
     });
     return blocks.length ? { page: pageNumber, audio: audio.audio_url, ms: audio.duration_ms, blocks: blocks } : null;
   }
@@ -140,7 +150,7 @@
   function loadLive(bookId, opts) {
     var pages = [];
     function next(n) {
-      return fetch(ORIGIN + '/api/page-data?book_id=' + encodeURIComponent(bookId) + '&page_number=' + n)
+      return fetch(ORIGIN + '/api/page-data?book_id=' + encodeURIComponent(bookId) + '&page_number=' + n + (opts.voice ? '&voice_model_id=' + encodeURIComponent(opts.voice) : ''))
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (payload) {
           var page = payload && compactPage(n, payload);
@@ -166,7 +176,7 @@
 
     var load = data.versedSrc
       ? fetch(data.versedSrc).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      : loadLive(data.versedBook, { slug: data.versedSlug, title: data.versedTitle, author: data.versedAuthor });
+      : loadLive(data.versedBook, { voice: data.versedVoice, slug: data.versedSlug, title: data.versedTitle, author: data.versedAuthor });
 
     load.then(function (book) { msg.remove(); build(host, root, book); }).catch(function () {
       msg.textContent = '';
@@ -185,6 +195,7 @@
     var mine = saved.marks || [], notes = saved.notes || {}, others = [];
     Object.keys(saved.confused || {}).forEach(function (i) { mine.push({ kind: 'confused', sentence: +i, sentence_end: +i }); });   // first version's shape
     var sentences = [], pageWords = [];   // pageWords[pageIdx] = timed words in order
+    var companion = null, compOn = false, units = [], unitAt = {}, progress = saved.units || {}, openUnit = null, resumeAt = -1;
     var cur = -1, onWord = null, away = null, mode = 'talk', lastScroll = 0, raf = 0, sel = null, kind = null;
     var audio = new Audio(); audio.preload = 'none';
     var loadedPage = -1;
@@ -194,8 +205,12 @@
     root.appendChild(wrap);
     var summary = data.versedSummary || book.summary;
     if (summary) wrap.appendChild(el('p', 'sum', summary));
+    var cov = el('p', 'cov'); wrap.appendChild(cov);
     var map = el('div', 'map'); map.setAttribute('aria-hidden', 'true'); map.title = 'Where readers left marks';
     wrap.appendChild(map);
+    var legend = el('div', 'key');
+    Object.keys(KINDS).forEach(function (id) { var k = el('span', null, KINDS[id][0]); k.style.setProperty('--c', 'var(--k-' + id + ')'); legend.appendChild(k); });
+    wrap.appendChild(legend);
 
     // ---- text -------------------------------------------------------------
     var text = el('div', 'text');
@@ -208,7 +223,7 @@
         var sent = null;
         block.words.forEach(function (w, n) {
           if (!sent) {
-            sent = { i: sentences.length, pageIdx: pageIdx, page: page.page, seq: block.seq, block: p, el: el('span', 's'), words: [], start: null };
+            sent = { i: sentences.length, pageIdx: pageIdx, page: page.page, seq: block.seq, bid: block.id, block: p, el: el('span', 's'), words: [], start: null };
             sent.el.dataset.i = sent.i;
             sentences.push(sent);
             p.appendChild(sent.el);
@@ -237,10 +252,11 @@
     var fwd = btn('sq', '›'); fwd.setAttribute('aria-label', 'Next sentence');
     var speed = btn('sq hide-s', '1×'); speed.setAttribute('aria-label', 'Reading speed');
     var grow = btn('sq', ''); grow.setAttribute('aria-label', 'Show more or less of the text');
-    var askBtn = two(btn(), 'Ask about this', 'Ask'); askBtn.setAttribute('aria-expanded', 'false');
-    var markBtn = two(btn(), 'Mark this', 'Mark'); markBtn.setAttribute('aria-expanded', 'false');
-    var open = two(el('a', 'b'), 'Continue in Versed', 'Versed ↗'); open.target = '_blank'; open.rel = 'noopener';
-    [play, back, fwd, speed, grow, el('span', 'grow'), askBtn, markBtn, open].forEach(function (n) { row.appendChild(n); });
+    var askBtn = two(btn(), 'Ask an AI', 'Ask'); askBtn.setAttribute('aria-expanded', 'false');
+    var markBtn = btn(null, 'Mark'); markBtn.setAttribute('aria-label', 'Mark this sentence'); markBtn.setAttribute('aria-expanded', 'false');
+    var compBtn = btn(null, 'Companion'); compBtn.hidden = true; compBtn.setAttribute('aria-pressed', 'false'); compBtn.title = 'Stop at each passage and say what you think before seeing the notes';
+    var open = el('a', 'b', 'Versed ↗'); open.target = '_blank'; open.rel = 'noopener'; open.setAttribute('aria-label', 'Continue in Versed'); open.title = 'Continue in Versed';
+    [play, back, fwd, speed, grow, el('span', 'grow'), compBtn, askBtn, markBtn, open].forEach(function (n) { row.appendChild(n); });
     dock.appendChild(row);
 
     function panel(children) { var p = el('div', 'panel'); p.hidden = true; children.forEach(function (c) { p.appendChild(c); }); dock.appendChild(p); return p; }
@@ -253,7 +269,11 @@
     });
     var aiRow = el('div', 'row');
     Object.keys(AIS).forEach(function (id) { var b = btn(id === 'claude' ? 'play' : null, 'Ask ' + AIS[id][0]); b.dataset.ai = id; aiRow.appendChild(b); });
-    var askPanel = panel([quote, modeRow, aiRow, el('p', 'small-t', 'This opens your own AI in a new tab with this sentence. The reader waits here until you come back. This site never sees what you type there.')]);
+    var ways = btn('link', 'Other ways to ask'); ways.setAttribute('aria-expanded', 'false');
+    aiRow.appendChild(ways);
+    modeRow.hidden = true;
+    ways.addEventListener('click', function () { modeRow.hidden = !modeRow.hidden; ways.setAttribute('aria-expanded', modeRow.hidden ? 'false' : 'true'); });
+    var askPanel = panel([aiRow, modeRow, el('p', 'small-t', 'Opens your own AI on this sentence, in a new tab. The reader waits for you here.')]);
 
     var note = el('textarea'); note.setAttribute('aria-label', 'What did you find?'); note.placeholder = 'A line for yourself, if you like';
     var carry = btn('play', 'Carry on');
@@ -278,13 +298,24 @@
     var write = el('div'); write.style.display = 'grid'; write.style.gap = '8px'; write.hidden = true;
     [say2, who, markRow].forEach(function (n) { write.appendChild(n); });
     var markInfo = el('p', 'small-t', data.versedInbox
-      ? 'Your mark goes to the author and shows on the map for other readers, with your name only if you give one.'
-      : 'Marks stay in this browser for now; they are not sent to the author yet.');
+      ? 'Marks go to the author and show on the map, with your name only if you give one.'
+      : 'Marks stay in this browser for now.');
     var speakInfo = el('p', 'small-t', 'Speaking uses your browser’s own dictation. In Chrome and Safari the audio goes to Google or Apple to be turned into text.'); speakInfo.hidden = true;
     var markPanel = panel([markQuote, kindRow, write, speakInfo, markInfo]);
 
     var seeTitle = el('p', 'status'), seeList = el('ul', 'others');
     var seePanel = panel([seeTitle, seeList]);
+
+    // companion stop: the question, the reader's own words, and only then the labelled notes
+    var uPrompt = el('p', 'status'), uMine = el('p', 'mineq'), uText = el('textarea'); uText.setAttribute('aria-label', 'What you think'); uText.placeholder = 'In your own words';
+    var uSay = btn('play', 'That\u2019s my answer'), uSpeak = btn(null, 'Speak it'), uSkip = btn('link', 'Skip'); uSpeak.hidden = !Speech;
+    var uWriteRow = el('div', 'row'); [uSay, uSpeak, uSkip].forEach(function (n) { uWriteRow.appendChild(n); });
+    var uWrite = el('div'); uWrite.style.display = 'grid'; uWrite.style.gap = '8px'; [uText, uWriteRow].forEach(function (n) { uWrite.appendChild(n); });
+    var uNotes = el('ul', 'notes'), uCheckQ = el('p', 'status'), uCheckBtn = btn(null, 'Show the answer'), uCheckA = el('p', 'mineq');
+    var uGo = btn('play', 'Carry on');
+    var uAfter = el('div'); uAfter.style.display = 'grid'; uAfter.style.gap = '8px'; [uNotes, uCheckQ, uCheckBtn, uCheckA, el('div', 'row')].forEach(function (n) { uAfter.appendChild(n); });
+    uAfter.lastChild.appendChild(uGo);
+    var unitPanel = panel([uPrompt, uMine, uWrite, uAfter]);
 
     var status = el('p', 'small-t'); status.setAttribute('role', 'status'); status.hidden = true; status.style.marginTop = '8px';
     dock.appendChild(status);
@@ -296,7 +327,7 @@
       if (extra) Object.keys(extra).forEach(function (k) { detail[k] = extra[k]; });
       host.dispatchEvent(new CustomEvent('versed:' + name, { bubbles: true, detail: detail }));
     }
-    function save() { store(key, { at: cur, marks: mine, notes: notes }); }
+    function save() { store(key, { at: cur, marks: mine, notes: notes, units: progress, cv: companion ? companion.version : saved.cv }); }
     function say(textValue) { status.textContent = textValue; status.hidden = !textValue; }
     function playable(i) { var s = sentences[i]; return s && s.start != null && book.pages[s.pageIdx].audio; }
     function seek(from, step) { for (var i = from; i >= 0 && i < sentences.length; i += step) if (playable(i)) return i; return -1; }
@@ -312,13 +343,13 @@
     // Redraw every mark: underlines on sentences, a count where other readers marked, ticks on the map.
     function paint() {
       var n = sentences.length, counts = {};
-      sentences.forEach(function (s) { s.el.className = 's' + (s.i === cur ? ' cur' : '') + (sel && s.i >= sel.a && s.i <= sel.b ? ' sel' : '') + (notes[s.i] ? ' noted' : ''); });
+      sentences.forEach(function (s) { s.el.className = 's' + (s.i === cur ? ' cur' : '') + (Math.abs(s.i - cur) === 1 ? ' near' : '') + (sel && s.i >= sel.a && s.i <= sel.b ? ' sel' : '') + (notes[s.i] ? ' noted' : ''); });
       Array.prototype.forEach.call(text.querySelectorAll('.n'), function (x) { x.remove(); });
       map.textContent = '';
       mine.concat(others).forEach(function (m, idx) {
         for (var i = m.sentence; i <= m.sentence_end; i++) sentences[i].el.classList.add('m-' + m.kind);
         if (idx >= mine.length) counts[m.sentence_end] = (counts[m.sentence_end] || 0) + 1;
-        var tick = el('i'); tick.style.left = (n > 1 ? m.sentence / (n - 1) * 100 : 0) + '%'; tick.style.setProperty('--c', 'var(--k-' + m.kind + ')'); tick.dataset.i = m.sentence;
+        var tick = el('i'); tick.style.left = (n > 1 ? m.sentence / (n - 1) * 100 : 0) + '%'; tick.style.setProperty('--c', 'var(--k-' + m.kind + ')'); tick.dataset.i = m.sentence; tick.title = KINDS[m.kind][0];
         map.appendChild(tick);
       });
       Object.keys(counts).forEach(function (i) {
@@ -330,8 +361,9 @@
 
     function setCurrent(i, quiet) {
       if (i === cur || !sentences[i]) return;
-      if (sentences[cur]) sentences[cur].el.classList.remove('cur');
+      [cur - 1, cur, cur + 1].forEach(function (n) { if (sentences[n]) sentences[n].el.classList.remove('cur', 'near'); });
       cur = i;
+      [i - 1, i + 1].forEach(function (n) { if (sentences[n]) sentences[n].el.classList.add('near'); });
       var s = sentences[i];
       s.el.classList.add('cur');
       quote.textContent = s.text;
@@ -365,7 +397,13 @@
         onWord = word;
         if (word) {
           word.el.classList.add('on');
-          if (word.sent !== cur) { setCurrent(word.sent); follow(sentences[word.sent]); }
+          if (word.sent !== cur) {
+            var due = compOn && word.sent === cur + 1 ? unitAt[cur] : null;
+            if (due && prog(due).phase !== 'revealed') {   // the passage is over: stop and ask before reading on
+              audio.pause(); word.el.classList.remove('on'); onWord = null; resumeAt = word.sent; showUnit(due); return;
+            }
+            setCurrent(word.sent); follow(sentences[word.sent]);
+          }
         }
       }
       raf = requestAnimationFrame(tick);
@@ -388,7 +426,7 @@
     }
 
     function closePanels() {
-      [askPanel, backPanel, markPanel, seePanel].forEach(function (p) { p.hidden = true; });
+      [askPanel, backPanel, markPanel, seePanel, unitPanel].forEach(function (p) { p.hidden = true; });
       askBtn.setAttribute('aria-expanded', 'false'); markBtn.setAttribute('aria-expanded', 'false');
     }
     function clearSel() { if (sel) { sel = null; paint(); } }
@@ -400,6 +438,8 @@
     audio.addEventListener('ended', function () {
       var next = -1;
       for (var i = 0; i < sentences.length; i++) if (sentences[i].pageIdx > loadedPage && playable(i)) { next = i; break; }
+      var due = compOn ? unitAt[cur] : null;
+      if (due && prog(due).phase !== 'revealed') { resumeAt = next; showUnit(due); return; }
       if (next >= 0) start(next); else { if (onWord) onWord.el.classList.remove('on'); onWord = null; }
     });
     audio.addEventListener('error', function () { if (audio.src) say('The audio did not load. You can still read, or open it in Versed.'); });
@@ -428,6 +468,8 @@
       down = t ? { i: +t.dataset.i, x: e.clientX, y: e.clientY } : null;
     });
     text.addEventListener('pointerup', function (e) {
+      var chip = e.target.closest && e.target.closest('.stop');
+      if (chip) { audio.pause(); resumeAt = -1; showUnit(units[+chip.dataset.u]); down = null; return; }
       var badge = e.target.closest && e.target.closest('.n');
       if (badge) { see(+badge.dataset.see); down = null; return; }
       var t = e.target.closest && e.target.closest('.s');
@@ -437,7 +479,7 @@
         sel = { a: Math.min(up, down.i), b: Math.max(up, down.i) };
         paint();
         openMark();
-      } else if (size !== 'small') {           // a plain tap starts reading there
+      } else {           // a plain tap starts reading there
         closePanels(); clearSel();
         start(up);
       }
@@ -531,7 +573,8 @@
       kind = b.dataset.kind;
       Array.prototype.forEach.call(kindRow.children, function (n) { n.setAttribute('aria-pressed', n === b ? 'true' : 'false'); });
       say('');
-      say2.hidden = who.hidden = saveMark.hidden = false; speak.hidden = !Speech;
+      if (!KINDS[kind][1]) { commit(); return; }
+      say2.hidden = who.hidden = saveMark.hidden = false; speak.hidden = !Speech; unmark.hidden = true;
       write.hidden = false;
       say2.placeholder = KINDS[kind][2];
       if (KINDS[kind][1]) say2.focus();
@@ -542,19 +585,106 @@
       mine = mine.filter(function (m) { return !(m.sentence <= r.b && m.sentence_end >= r.a); });
       sel = null; save(); paint(); closePanels(); say('Removed.');
     });
-    if (Speech) speak.addEventListener('click', function () {
-      speakInfo.hidden = false;
+    function dictate(area, button, label) {
       var rec;
       try { rec = new Speech(); } catch (e3) { say('Dictation is not available in this browser.'); return; }
       rec.lang = document.documentElement.lang || 'en';
       rec.interimResults = false;
-      speak.textContent = 'Listening…';
-      rec.onresult = function (ev) { say2.value = (say2.value ? say2.value + ' ' : '') + ev.results[0][0].transcript; };
+      button.textContent = 'Listening\u2026';
+      rec.onresult = function (ev) { area.value = (area.value ? area.value + ' ' : '') + ev.results[0][0].transcript; };
       rec.onerror = function () { say('The microphone did not start. You can type instead.'); };
-      rec.onend = function () { speak.textContent = 'Speak it'; };
+      rec.onend = function () { button.textContent = label; };
       audio.pause();
       rec.start();
+    }
+    if (Speech) speak.addEventListener('click', function () { speakInfo.hidden = false; dictate(say2, speak, 'Speak it'); });
+    if (Speech) uSpeak.addEventListener('click', function () { say('Speaking uses your browser\u2019s own dictation; the audio goes to Google or Apple to be turned into text.'); dictate(uText, uSpeak, 'Speak it'); });
+
+    // ---- companion: read, say what you think, then labelled help ------------------
+    // The same rules as versed-app/src/lib/companion/companion.ts: source, asked, attempted, revealed, one direction.
+    var NOTE_KINDS = { author_claim: 'The author\u2019s claim', reconstruction: 'Reconstruction', background: 'Background', analogy: 'Analogy', objection: 'Objection' };
+    var DEFAULT_PROMPT = 'What is this passage claiming, and how does it get there?';
+    function makerLabel(kindLabel, maker) { return maker.type === 'model' ? kindLabel + ' \u00B7 proposal by ' + maker.name + ', not reviewed' : kindLabel + ' \u00B7 ' + maker.name; }
+    function companionProblems(c) {
+      var problems = [], seen = {};
+      if (!c || !Array.isArray(c.units) || !c.units.length) return ['no units'];
+      if (!String(c.coverageNote || '').trim()) problems.push('coverageNote is empty');
+      c.units.forEach(function (u) {
+        if (seen[u.id]) problems.push('unit ' + u.id + ': duplicate id'); seen[u.id] = 1;
+        if (!u.blockIds || !u.blockIds.length) problems.push('unit ' + u.id + ': no source blocks');
+        (u.notes || []).forEach(function (n, k) {
+          if (!NOTE_KINDS[n.kind]) problems.push('unit ' + u.id + ' note ' + k + ': unknown kind');
+          if (!n.maker || !String(n.maker.name || '').trim()) problems.push('unit ' + u.id + ' note ' + k + ': maker has no name');
+          if (n.kind === 'background' && !String(n.source || '').trim()) problems.push('unit ' + u.id + ' note ' + k + ': background without a source');
+        });
+        if (u.check && (!u.check.maker || !String(u.check.maker.name || '').trim())) problems.push('unit ' + u.id + ': check has no maker name');
+      });
+      return problems;
+    }
+    function prog(u) { return progress[u.id] || (progress[u.id] = { phase: 'source', attempt: '', skipped: false }); }
+    function chipFor(u) { return text.querySelector('.stop[data-u="' + units.indexOf(u) + '"]'); }
+    function reveal(u) {
+      var p = prog(u);
+      if (p.phase !== 'attempted' && p.phase !== 'revealed') return;   // no help before the reader's turn
+      p.phase = 'revealed';
+      uMine.hidden = false; uMine.textContent = p.skipped ? 'You skipped this one.' : 'You said: ' + p.attempt;
+      uWrite.hidden = true; uAfter.hidden = false;
+      uNotes.textContent = '';
+      (u.notes || []).forEach(function (n) {
+        var li = el('li'); li.appendChild(el('b', null, makerLabel(NOTE_KINDS[n.kind], n.maker)));
+        li.appendChild(document.createTextNode(n.text + (n.source ? ' (Source: ' + n.source + ')' : '')));
+        uNotes.appendChild(li);
+      });
+      uCheckQ.hidden = uCheckBtn.hidden = !u.check; uCheckA.hidden = true;
+      if (u.check) { uCheckQ.textContent = 'Check yourself: ' + u.check.question; uCheckA.textContent = u.check.answer + ' (' + makerLabel('Answer', u.check.maker) + ')'; }
+      var chip = chipFor(u); if (chip) { chip.classList.add('done'); chip.textContent = 'Notes'; }
+      save();
+    }
+    function showUnit(u) {
+      var p = prog(u);
+      if (p.phase === 'source') p.phase = 'asked';
+      closePanels(); say('');
+      openUnit = u;
+      uPrompt.textContent = u.prompt || DEFAULT_PROMPT;
+      uMine.hidden = true; uText.value = ''; uWrite.hidden = false; uAfter.hidden = true;
+      if (p.phase !== 'asked') reveal(u);
+      unitPanel.hidden = false;
+      save();
+    }
+    uSay.addEventListener('click', function () {
+      var words = uText.value.trim().slice(0, 2000), p = prog(openUnit);
+      if (!words) { uText.focus(); say('Write or say something first, or press Skip.'); return; }
+      p.attempt = words; p.skipped = false; p.phase = 'attempted';
+      say(''); emit('attempt', sentences[cur] || sentences[0], { unit: openUnit.id });
+      reveal(openUnit);
     });
+    uSkip.addEventListener('click', function () { var p = prog(openUnit); p.skipped = true; p.phase = 'attempted'; say(''); reveal(openUnit); });
+    uCheckBtn.addEventListener('click', function () { uCheckA.hidden = false; uCheckBtn.hidden = true; });
+    uGo.addEventListener('click', function () { closePanels(); if (resumeAt >= 0) { var at = resumeAt; resumeAt = -1; start(at); } });
+    function setCompanion(on) {
+      compOn = on; wrap.classList.toggle('comp', on); compBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (!on) closePanels();
+    }
+    compBtn.addEventListener('click', function () { setCompanion(!compOn); });
+    function loadCompanion(c) {
+      var problems = companionProblems(c);
+      if (problems.length) { if (window.console) console.warn('Versed embed: companion not shown:', problems.join('; ')); return; }
+      companion = c;
+      if (saved.cv !== c.version) progress = {};   // attempts were about an older version
+      c.units.forEach(function (u) {
+        var last = -1;
+        sentences.forEach(function (st) { if (u.blockIds.indexOf(st.bid) >= 0) last = st.i; });
+        if (last < 0) return;                      // this unit's passage is not in the embedded pages
+        units.push(u); unitAt[last] = u;
+        var done = prog(u).phase === 'revealed';
+        var chip = el('span', 'stop' + (done ? ' done' : ''), done ? 'Notes' : 'Your turn'); chip.dataset.u = units.length - 1;
+        sentences[last].el.after(chip);
+      });
+      if (!units.length) return;
+      cov.textContent = 'Companion: ' + c.coverageNote + ' It stops after each passage and asks what you think before showing any notes.';
+      compBtn.hidden = false;
+      setCompanion(true);
+    }
 
     function see(i) {
       var list = others.filter(function (m) { return m.sentence_end === i; });
@@ -579,6 +709,7 @@
     setCurrent(typeof saved.at === 'number' && sentences[saved.at] ? saved.at : 0, true);
     Object.keys(notes).forEach(function (i) { if (sentences[i]) sentences[i].el.title = notes[i]; });
     paint();
+    if (data.versedCompanion) fetch(data.versedCompanion).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) { if (c) loadCompanion(c); }).catch(function () { /* the reader works without a companion */ });
     var marksUrl = data.versedMarks || (data.versedInbox ? data.versedInbox + (data.versedInbox.indexOf('?') < 0 ? '?' : '&') + 'book=' + encodeURIComponent(book.book_id || slug || '') : '');
     if (marksUrl) fetch(marksUrl).then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
       others = (Array.isArray(list) ? list : list.marks || []).slice(0, 2000).map(clean).filter(Boolean);
