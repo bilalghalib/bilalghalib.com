@@ -52,7 +52,7 @@
     '.sum{margin:0 0 1em;padding:.8em 1em;border-inline-start:3px solid var(--a);background:color-mix(in srgb,currentColor 5%,transparent);border-radius:0 10px 10px 0}',
     '.map{position:relative;height:14px;margin:0 0 1em;border-radius:7px;background:color-mix(in srgb,currentColor 8%,transparent);cursor:pointer}',
     '.map i{position:absolute;top:2px;bottom:2px;width:4px;margin-left:-2px;border-radius:2px;background:var(--c)}',
-    '.map b{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:currentColor;border-radius:1px}',
+    '.key{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-.4em 0 1em;font-size:.8em;opacity:.8}','.key span::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--c);margin-inline-end:.4em}','.map b{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:currentColor;border-radius:1px}',
     '.text{line-height:1.7}',
     '.text p,.text h2,.text h3{margin:0 0 1.1em}',
     '.text h2{font-size:1.35em;line-height:1.25}.text h3{font-size:1.15em;line-height:1.3}',
@@ -67,10 +67,10 @@
     '.n{font-size:.72em;vertical-align:super;line-height:0;margin-inline:.15em;padding:.1em .45em;border-radius:999px;background:color-mix(in srgb,currentColor 12%,transparent);cursor:pointer;font-weight:600}',
     '.w.on{background:color-mix(in srgb,var(--a) 32%,transparent);border-radius:3px;box-shadow:0 0 0 2px color-mix(in srgb,var(--a) 32%,transparent)}',
     // sizes
-    '.small .text{font-size:1.2em;line-height:1.5;min-height:4.5em}',
-    '.small .text .s:not(.cur),.small .text p:not(:has(.cur)),.small .text h2:not(:has(.cur)),.small .text h3:not(:has(.cur)),.small .n{display:none}',
+    '.small .text{font-size:1.08em;line-height:1.6;min-height:7.5em}',
+    '.small .text .s:not(.cur):not(.near),.small .text p:not(:has(.cur,.near)),.small .text h2:not(:has(.cur,.near)),.small .text h3:not(:has(.cur,.near)),.small .n{display:none}','.small .s.near{opacity:.55}','.small .text p:has(.cur,.near),.small .text h2:has(.cur,.near),.small .text h3:has(.cur,.near){display:inline}',
     '.small .text p,.small .text h2,.small .text h3{margin:0;font-size:1em;font-weight:inherit}',
-    '.small .s.cur{background:none;cursor:default}',
+    '.small .s{cursor:pointer}',
     '.medium .text{max-height:19em;overflow:auto;padding-inline-end:.6em;overscroll-behavior:contain}',
     '.dock{position:sticky;bottom:12px;z-index:5;margin-top:1.2em;background:var(--bar);color:var(--bar-ink);border-radius:18px;padding:10px 12px;box-shadow:0 8px 30px rgba(0,0,0,.22);font-size:.92em;line-height:1.35}',
     '.small .dock,.medium .dock{position:static}',
@@ -196,6 +196,9 @@
     if (summary) wrap.appendChild(el('p', 'sum', summary));
     var map = el('div', 'map'); map.setAttribute('aria-hidden', 'true'); map.title = 'Where readers left marks';
     wrap.appendChild(map);
+    var legend = el('div', 'key');
+    Object.keys(KINDS).forEach(function (id) { var k = el('span', null, KINDS[id][0]); k.style.setProperty('--c', 'var(--k-' + id + ')'); legend.appendChild(k); });
+    wrap.appendChild(legend);
 
     // ---- text -------------------------------------------------------------
     var text = el('div', 'text');
@@ -316,13 +319,13 @@
     // Redraw every mark: underlines on sentences, a count where other readers marked, ticks on the map.
     function paint() {
       var n = sentences.length, counts = {};
-      sentences.forEach(function (s) { s.el.className = 's' + (s.i === cur ? ' cur' : '') + (sel && s.i >= sel.a && s.i <= sel.b ? ' sel' : '') + (notes[s.i] ? ' noted' : ''); });
+      sentences.forEach(function (s) { s.el.className = 's' + (s.i === cur ? ' cur' : '') + (Math.abs(s.i - cur) === 1 ? ' near' : '') + (sel && s.i >= sel.a && s.i <= sel.b ? ' sel' : '') + (notes[s.i] ? ' noted' : ''); });
       Array.prototype.forEach.call(text.querySelectorAll('.n'), function (x) { x.remove(); });
       map.textContent = '';
       mine.concat(others).forEach(function (m, idx) {
         for (var i = m.sentence; i <= m.sentence_end; i++) sentences[i].el.classList.add('m-' + m.kind);
         if (idx >= mine.length) counts[m.sentence_end] = (counts[m.sentence_end] || 0) + 1;
-        var tick = el('i'); tick.style.left = (n > 1 ? m.sentence / (n - 1) * 100 : 0) + '%'; tick.style.setProperty('--c', 'var(--k-' + m.kind + ')'); tick.dataset.i = m.sentence;
+        var tick = el('i'); tick.style.left = (n > 1 ? m.sentence / (n - 1) * 100 : 0) + '%'; tick.style.setProperty('--c', 'var(--k-' + m.kind + ')'); tick.dataset.i = m.sentence; tick.title = KINDS[m.kind][0];
         map.appendChild(tick);
       });
       Object.keys(counts).forEach(function (i) {
@@ -334,8 +337,9 @@
 
     function setCurrent(i, quiet) {
       if (i === cur || !sentences[i]) return;
-      if (sentences[cur]) sentences[cur].el.classList.remove('cur');
+      [cur - 1, cur, cur + 1].forEach(function (n) { if (sentences[n]) sentences[n].el.classList.remove('cur', 'near'); });
       cur = i;
+      [i - 1, i + 1].forEach(function (n) { if (sentences[n]) sentences[n].el.classList.add('near'); });
       var s = sentences[i];
       s.el.classList.add('cur');
       quote.textContent = s.text;
@@ -441,7 +445,7 @@
         sel = { a: Math.min(up, down.i), b: Math.max(up, down.i) };
         paint();
         openMark();
-      } else if (size !== 'small') {           // a plain tap starts reading there
+      } else {           // a plain tap starts reading there
         closePanels(); clearSel();
         start(up);
       }
