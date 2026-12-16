@@ -49,6 +49,9 @@
 .paper__sub { margin: 0; color: var(--muted); }
 .paper p { margin: 0; }
 .paper .link { margin-top: var(--s-2); }
+.paper__reader summary { cursor: pointer; width: fit-content; }
+.paper__reader[open] summary { margin-bottom: var(--s-3, 12px); }
+.paper__note { color: var(--muted); font-size: .92rem; margin: 0 0 var(--s-3, 12px) !important; }
 </style>
 </head>
 <body>
@@ -94,6 +97,11 @@
             <p class="paper__sub">Islamic psychology and the design of values experience</p>
             <p>Facebook promised connection and Google promised useful information, and we got loneliness and disinformation. I think that happened because we design for the nafs, the conditioned self, and not for the qalb, the heart that perceives what is real. I bring Joe Edelman's work on designing around values together with al-Ghaz&#257;l&#299;'s model of the soul, and suggest that good design can be part of tazkiya, the purification of the self.</p>
             <a class="link" href="re-enchanting-the-world.pdf">Read the essay (PDF)</a>
+            <details class="paper__reader">
+              <summary class="link">Read it here, and mark where you're confused, disagree or have an idea</summary>
+              <p class="paper__note">Select a sentence or two and press Mark. Your marks come to me, beside the sentence they're on. Other readers see only where people marked, never what they wrote.</p>
+              <div data-versed-src="https://write.adab.studio/api/pieces/PIECE_ID/versed.json" data-versed-inbox="https://write.adab.studio/api/pieces/PIECE_ID/marks" data-versed-size="medium"></div>
+            </details>
           </li>
         </ul>
       </section>
@@ -123,5 +131,6 @@
     <a class="link" href="../">Back to the home page</a>
   </div>
 </footer>
+<script src="../assets/versed-embed.js" defer></script>
 </body>
 </html>
