@@ -59,6 +59,9 @@
 .ask__ais { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .ask__note { color: var(--muted); margin: 0; font-size: var(--t-small, .9rem); }
 @media (max-width: 479px) { .ask__ais .btn { flex: 1 1 100%; } }
+.paper__reader summary { cursor: pointer; width: fit-content; }
+.paper__reader[open] summary { margin-bottom: var(--s-3, 12px); }
+.paper__note { color: var(--muted); font-size: .92rem; margin: 0 0 var(--s-3, 12px) !important; }
 </style>
 </head>
 <body>
@@ -120,7 +123,13 @@
             <h3>Re-enchanting the World</h3>
             <p class="paper__sub">Islamic psychology and the design of values experience</p>
             <p>Facebook promised connection and Google promised useful information, and we got loneliness and disinformation. I think that happened because we design for the nafs, the conditioned self, and not for the qalb, the heart that perceives what is real. I bring Joe Edelman's work on designing around values together with al-Ghaz&#257;l&#299;'s model of the soul, and suggest that good design can be part of tazkiya, the purification of the self.</p>
+            <a class="link" href="https://write.adab.studio/p/4419bf2f51" rel="noopener">Read it on Throughline, with what each sentence is there to do</a>
             <a class="link" href="re-enchanting-the-world.pdf">Read the essay (PDF)</a>
+            <details class="paper__reader">
+              <summary class="link">Read it here, and mark where you're confused, disagree or have an idea</summary>
+              <p class="paper__note">Select a sentence or two and press Mark. Your marks come to me, beside the sentence they're on. Other readers see only where people marked, never what they wrote.</p>
+              <div data-versed-src="https://write.adab.studio/api/pieces/4419bf2f51/versed.json" data-versed-inbox="https://write.adab.studio/api/pieces/4419bf2f51/marks" data-versed-size="medium"></div>
+            </details>
             <form class="ask" data-paper="re-enchanting-the-world" novalidate>
               <p class="ask__label">Ask an AI about it</p>
               <div class="ask__modes" role="group" aria-label="How do you want to read it?">
@@ -184,6 +193,7 @@
     <span><a class="link" id="mail" href="../#contact">Email me</a> &middot; <a class="link" href="https://www.linkedin.com/in/bilalghalib" rel="noopener">LinkedIn</a> &middot; <a class="link" href="https://github.com/bilalghalib" rel="noopener">GitHub</a> &middot; <a class="link" href="../">Home</a></span>
   </div>
 </footer>
+<script src="../assets/versed-embed.js" defer></script>
 <script>
   // "Ask an AI about it": the prompt is built here and opened in the visitor's chosen AI. Nothing is sent to this server.
   (function(){

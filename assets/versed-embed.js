@@ -16,6 +16,9 @@
  *                        marks stay in the visitor's browser
  *   data-versed-marks    address of other readers' marks (GET, JSON list); defaults to the inbox + ?book=<id>
  *
+ * A baked file may have no audio (a Throughline piece, read silently): then there is no Listen button, and
+ * when the file carries "link" the last button opens that address instead of Versed.
+ *
  * A mark is { kind: confused|interesting|idea|pushback, sentence, sentence_end, page, passage,
  * text, note?, name? }. The embed keeps no account and sets no cookie, and sends nothing
  * anywhere unless data-versed-inbox is set.
@@ -242,6 +245,12 @@
     var open = two(el('a', 'b'), 'Continue in Versed', 'Versed ↗'); open.target = '_blank'; open.rel = 'noopener';
     [play, back, fwd, speed, grow, el('span', 'grow'), askBtn, markBtn, open].forEach(function (n) { row.appendChild(n); });
     dock.appendChild(row);
+    var silent = !book.pages.some(function (p) { return p.audio; });
+    if (silent) play.hidden = speed.hidden = true;   // text only
+    if (book.link) {
+      open.textContent = '';
+      two(open, 'Open the full piece', 'Open ↗');
+    }
 
     function panel(children) { var p = el('div', 'panel'); p.hidden = true; children.forEach(function (c) { p.appendChild(c); }); dock.appendChild(p); return p; }
 
@@ -336,7 +345,7 @@
       s.el.classList.add('cur');
       quote.textContent = s.text;
       var here = map.querySelector('b'); if (here) here.style.left = (sentences.length > 1 ? i / (sentences.length - 1) * 100 : 0) + '%';
-      open.href = slug
+      open.href = book.link ? book.link : slug
         ? ORIGIN + '/read/' + slug + '/' + s.page + '?passage=' + s.seq
         : ORIGIN + '/listen?bookId=' + book.book_id + '&page=' + s.page + '&passage=' + s.seq;
       if (!quiet) { save(); emit('sentence', s); }
@@ -372,6 +381,7 @@
     }
 
     function start(i) {
+      if (silent) { if (sentences[i]) { setCurrent(i); follow(sentences[i]); } return; }   // text only: tapping picks the sentence
       i = seek(i, 1);
       if (i < 0) { say('There is no audio for this part yet.'); return; }
       var s = sentences[i], at = s.start / 1000;
@@ -411,7 +421,7 @@
       else start(cur < 0 ? 0 : cur);
     });
     function step(dir) {
-      var i = seek((cur < 0 ? 0 : cur) + dir, dir);
+      var i = silent ? (sentences[(cur < 0 ? 0 : cur) + dir] ? (cur < 0 ? 0 : cur) + dir : -1) : seek((cur < 0 ? 0 : cur) + dir, dir);
       if (i < 0) return;
       if (audio.paused) { setCurrent(i); loadedPage = -1; follow(sentences[i]); } else start(i);
     }
