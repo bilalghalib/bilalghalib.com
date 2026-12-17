@@ -109,7 +109,7 @@ The Prophet ﷺ pointed to the body's knowing: "The ḥalāl is clear and the �
 Real Friction vs. Artificial Friction
 -------------------------------------
 
-In a secular world where, if something can be done, it will be done, how do we know when to let beneficial friction remain? The Ottoman Empire waited more than 200 years before allowing religious texts to be printed, maintaining a culture of scribes and calligraphers when it might have been much easier to spread knowledge if it had adopted the press earlier.[^11] When we have something to submit ourselves to, for example, the example of the Prophet ﷺ, and the desire to be loved by and to love Allah ﷻ, we can navigate these questions differently.
+In a secular world where, if something can be done, it will be done, how do we know when to let beneficial friction remain? The Ottoman Empire went more than 200 years without printing religious texts, maintaining a culture of scribes and calligraphers when it might have been much easier to spread knowledge if it had adopted the press earlier.[^11] When we have something to submit ourselves to, for example, the example of the Prophet ﷺ, and the desire to be loved by and to love Allah ﷻ, we can navigate these questions differently.
 
 Real friction is not friction in the moment. It's the friction over time that demonstrates commitment and devotion to a craft. The calligrapher who spends years developing a craft and can then execute in a moment. The friction connects you to commitment, to your "vocation"---from the same root as "vocal"---the idea that people have a divine calling in their work that, if attended to, offers motivation for depth and discipline. Many craft lineages in North Africa have parallel Sufi lineages tied to them: not pointing at yourself, but pointing at the divine.
 
@@ -154,13 +154,13 @@ Burns, Jeffrey P., and Russell H. Swerdlow. "Right Orbitofrontal Tumor with Pedo
 
 Damasio, Antonio R. *Descartes' Error: Emotion, Reason, and the Human Brain*. New York: G.P. Putnam's Sons, 1994.
 
-Edelman, Joe. "Values, Preferences, Meaningful Choice." Draft, February 14, 2022.
-
 Haidt, Jonathan. *The Righteous Mind: Why Good People Are Divided by Politics and Religion*. New York: Vintage Books, 2012.
 
 Jackson, Sherman. *Islam and the Blackamerican: Looking Toward the Third Resurrection*. Oxford: Oxford University Press, 2005.
 
 Kahneman, Daniel. *Thinking, Fast and Slow*. New York: Farrar, Straus and Giroux, 2011.
+
+Klingefjord, Oliver, Ryan Lowe, and Joe Edelman. "What Are Human Values, and How Do We Align AI to Them?" arXiv:2404.10636, 2024.
 
 Al-Nawawī, Yaḥyā ibn Sharaf. *Forty Hadith*. Various editions.
 
@@ -184,7 +184,7 @@ Wilber, Ken. *The Marriage of Sense and Soul: Integrating Science and Religion*.
 
 [^6]: Ṣaḥīḥ al-Bukhārī and Ṣaḥīḥ Muslim.
 
-[^7]: Joe Edelman, "Values, Preferences, Meaningful Choice" (draft, February 14, 2022), 11.
+[^7]: Oliver Klingefjord, Ryan Lowe, and Joe Edelman, "What Are Human Values, and How Do We Align AI to Them?" (arXiv:2404.10636, 2024), Definition 4.2.
 
 [^8]: Antonio R. Damasio, *Descartes' Error: Emotion, Reason, and the Human Brain* (New York: G.P. Putnam's Sons, 1994).
 
