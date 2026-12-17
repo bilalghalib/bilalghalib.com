@@ -127,10 +127,14 @@
 
 <footer class="footer">
   <div class="wrap footer__legal">
-    <span>&copy; 2026 Bilal Ghalib</span>
-    <a class="link" href="../">Back to the home page</a>
+    <span>&copy; 2026 Bilal Ghalib, Adab Studio</span>
+    <span><a class="link" id="mail" href="../#contact">Email me</a> &middot; <a class="link" href="https://www.linkedin.com/in/bilalghalib" rel="noopener">LinkedIn</a> &middot; <a class="link" href="https://github.com/bilalghalib" rel="noopener">GitHub</a> &middot; <a class="link" href="../">Home</a></span>
   </div>
 </footer>
 <script src="../assets/versed-embed.js" defer></script>
+<script>
+  // the address is assembled in the browser, so simple scrapers never see it
+  (function(){var a=['gb','moc.bilahglalib'].map(function(s){return s.split('').reverse().join('')}),e=a[0]+String.fromCharCode(64)+a[1],m=document.getElementById('mail');m.href='mai'+'lto:'+e;m.textContent=e;})();
+</script>
 </body>
 </html>
