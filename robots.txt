@@ -2,12 +2,13 @@
 # AI training crawlers and bulk scrapers are not.
 
 # An AI assistant fetching on a visitor's behalf (the "Ask an AI" section)
-# may read the profile written for it, and nothing else.
+# may read the profile written for it and the full text of the papers, and nothing else.
 User-agent: ChatGPT-User
 User-agent: Claude-User
 User-agent: Claude-Web
 User-agent: Perplexity-User
 Allow: /llms.txt
+Allow: /papers/
 Disallow: /
 
 User-agent: GPTBot
