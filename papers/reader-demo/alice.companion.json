@@ -1,0 +1,108 @@
+{
+ "bookId": "ac868508-ee4b-4741-b7e9-9ed0f07987f9",
+ "version": "sample-1",
+ "coverageNote": "Covers three passages on pages 2 and 3 of this excerpt. These notes are samples written by an AI to show the format.",
+ "units": [
+  {
+   "id": "fall",
+   "blockIds": [
+    "701297b3-089f-48d0-948e-aa8847448637",
+    "d586efee-94a3-4933-b2c0-5d4cddc92515"
+   ],
+   "pageNumber": 2,
+   "prompt": "What does Alice do while she is falling, and what does that tell you about her?",
+   "notes": [
+    {
+     "kind": "author_claim",
+     "maker": {
+      "type": "model",
+      "name": "Claude"
+     },
+     "text": "The fall is so slow that Alice has time to look around, read a label and put a jar back on a shelf."
+    },
+    {
+     "kind": "reconstruction",
+     "maker": {
+      "type": "model",
+      "name": "Claude"
+     },
+     "text": "Carroll removes the danger from falling by slowing it down. Once nothing can hurt her, Alice's attention goes to small, orderly things, and her first worry is for somebody underneath."
+    },
+    {
+     "kind": "analogy",
+     "maker": {
+      "type": "model",
+      "name": "Claude"
+     },
+     "text": "It reads like a lift going down past the floors of a house, more than like a fall."
+    }
+   ],
+   "check": {
+    "question": "What was in the jar?",
+    "answer": "Nothing. It was labelled ORANGE MARMALADE but it was empty.",
+    "maker": {
+     "type": "model",
+     "name": "Claude"
+    }
+   }
+  },
+  {
+   "id": "brave",
+   "blockIds": [
+    "a28db0f6-09e3-4bc3-8a86-cb2d6e5b4dfe"
+   ],
+   "pageNumber": 2,
+   "notes": [
+    {
+     "kind": "reconstruction",
+     "maker": {
+      "type": "model",
+      "name": "Claude"
+     },
+     "text": "Alice measures this fall against falls she already knows, tumbling down stairs, and decides she will seem brave at home. She is already telling the story of it to an audience."
+    },
+    {
+     "kind": "objection",
+     "maker": {
+      "type": "model",
+      "name": "Claude"
+     },
+     "text": "You could read this as fear and not bravery: she talks to herself to stay calm. The narrator's aside, \"which was very likely true\", is a joke about her being dead, which she does not notice."
+    }
+   ]
+  },
+  {
+   "id": "latitude",
+   "blockIds": [
+    "4f370dd7-58d4-4f33-aa7f-1456b9391605"
+   ],
+   "pageNumber": 3,
+   "notes": [
+    {
+     "kind": "author_claim",
+     "maker": {
+      "type": "model",
+      "name": "Claude"
+     },
+     "text": "Alice recites school facts about the centre of the earth, and uses Latitude and Longitude without knowing what they mean."
+    },
+    {
+     "kind": "reconstruction",
+     "maker": {
+      "type": "model",
+      "name": "Claude"
+     },
+     "text": "The passage separates knowing the words from knowing the thing. Alice enjoys saying grand words even with no one listening, and the narrator points out that she has no idea what they are."
+    }
+   ],
+   "check": {
+    "question": "How far down does Alice think she has fallen?",
+    "answer": "About four thousand miles, near the centre of the earth.",
+    "maker": {
+     "type": "model",
+     "name": "Claude"
+    }
+   }
+  }
+ ]
+}
