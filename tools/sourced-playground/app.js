@@ -168,7 +168,7 @@ function statuses(){
 
 function about(){
  show('How this works',`<p>Imagine an organiser explained what they hoped to learn, and an applicant could ask them to reconsider their reading before it mattered. Bilal’s fellowship draft is the worked case. The questions, inferences and advice are illustrative. Mozilla hasn’t endorsed them.</p>
- <div class="source"><b>What’s running</b><p>The browser uses the JavaScript build from <a href="https://github.com/bilalghalib/sourced-core/pull/4" target="_blank" rel="noreferrer">Sourced Core PR #4</a> to check exact excerpts against the underlying answers. Interpretations start unconfirmed. The source text stays intact when someone offers a correction.</p>
+ <div class="source"><b>What’s running</b><p>The browser uses the JavaScript build from <a href="https://github.com/bilalghalib/sourced-core" target="_blank" rel="noreferrer">sourced-core</a> to check exact excerpts against the underlying answers. Interpretations start unconfirmed. The source text stays intact when someone offers a correction.</p>
  <b>What’s simulated</b><p>Both roles share one device. Notes live in this tab and vanish on reload. The two people at the MozFest table are fictional. There is no matching service, live application intake, identity separation, ranking, or delivery to Mozilla.</p></div>
  <p>The preset readings were prepared with ChatGPT. You can suggest a new reading by hand. The quotations are checked in your browser. No model receives your text here. There is no automated check of their meaning.</p><h3>What informed the questions</h3><div class="stack">${refs.map((r,i)=>link(i)).join('')}</div><div class="actions">${btn('test','How to test this')}${btn('history','Reading history')}</div>`);
 }
