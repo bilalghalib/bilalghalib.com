@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Songs by Bilal Ghalib</title>
+<meta name="description" content="Songs and small films about the heart, the wind, a sapling and a very old argument about writing.">
+<meta name="robots" content="noindex, noai, noimageai">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Songs by Bilal Ghalib">
+<meta property="og:image" content="https://bilalghalib.com/songs/media/polish.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f2f5f1">
+<link rel="canonical" href="https://bilalghalib.com/songs/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #f2f5f1; --p-surface: #e4ebe3; --p-ink: #17201b; --p-muted: #55625a;
+  --p-accent: #c2560a; --p-accent-ink: #ffffff; --p-action: #c2560a; --p-action-ink: #ffffff;
+  --p-inv-bg: #17201b; --p-inv-surface: #242c27; --p-inv-ink: #f2f5f1; --p-inv-muted: #969c98;
+  --p-inv-accent: #c2560a; --p-inv-accent-ink: #ffffff; --p-inv-action: #c2560a; --p-inv-action-ink: #ffffff;
+  --font-display: "Figtree", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+}
+.songs { display: grid; gap: var(--s-9, 80px); }
+.song { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; scroll-margin-top: calc(var(--nav) + 24px); }
+.song video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; border-radius: 16px; background: #17201b; }
+.song audio { width: 100%; display: block; }
+.song__text { display: grid; gap: var(--s-4); min-width: 0; }
+.song__text h2, .song__text p { margin: 0; }
+.song__line { font-size: var(--t-lead); color: var(--muted); }
+.song__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
+.lyrics summary { cursor: pointer; font-weight: 500; padding-block: var(--s-2); }
+.lyrics__text { display: grid; gap: var(--s-4); padding-top: var(--s-3); line-height: 1.6; }
+.lyrics__text p { margin: 0; }
+.who { color: var(--muted); font-size: var(--t-small, .875rem); }
+.waiting { margin-top: var(--s-9, 80px); padding-top: var(--s-7, 56px); border-top: 1px solid var(--line); }
+.waiting__list { display: grid; gap: var(--s-6); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.made { margin-top: var(--s-7, 56px); color: var(--muted); max-width: 62ch; }
+@media (max-width: 800px) { .song, .waiting__list { grid-template-columns: minmax(0, 1fr); } .song { gap: var(--s-4); } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="../">Bilal Ghalib</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../now/">Now</a></div>
+      <div class="nav__item"><a class="nav__link" href="../tools/">Tools</a></div>
+      <div class="nav__item"><a class="nav__link" href="../museum/">Museum</a></div>
+      <div class="nav__item"><a class="nav__link" href="../papers/">Papers</a></div>
+      <div class="nav__item"><a class="nav__link" href="../#about">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://calendly.com/bilalg/bilal-25mins" rel="noopener">Book a 25-min call</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="section" aria-labelledby="songs-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h1 id="songs-h">Songs</h1>
+        <p>Songs and small films I've been making this winter. Press play on a film, or just listen.</p>
+      </div>
+      <!-- To add a song: put name.mp4, name.mp3 and name.jpg (the still) in media/, copy one <article class="song"> block and change the name, the id and the words. Newest first. -->
+      <div class="songs">
+      <article class="song" id="polish" aria-labelledby="polish-h">
+        <video controls playsinline preload="none" width="1280" height="720" poster="media/polish.jpg" aria-label="Polish, the film"><source src="media/polish.mp4" type="video/mp4"></video>
+        <div class="song__text">
+          <h2 id="polish-h">Polish</h2>
+          <p class="song__line">Polish me, till there's nothing left to see.</p>
+          <p>A love song that turns into a prayer. The heart is a rusty mirror, and all it wants is to be wiped clean enough to catch the light.</p>
+          <audio controls preload="none" src="media/polish.mp3" aria-label="Polish, just the song"></audio>
+          <p class="song__links"><a class="link" href="media/polish.mp3" download="Polish.mp3">Download the song</a> <a class="link" href="media/polish.mp4" download="Polish.mp4">Download the film</a> <a class="link" href="https://suno.com/song/d3a9ba41-2316-4159-a895-5a5aee1ac1ce" rel="noopener">Suno take 1</a> <a class="link" href="https://suno.com/song/97d94dfa-86f7-49da-829a-ae7d22558a48" rel="noopener">Suno take 2</a></p>
+        <details class="lyrics">
+          <summary>Read the words</summary>
+          <div class="lyrics__text">
+            <p><span class="who">Intro: metallic percussion, synth bass</span></p>
+            <p><span class="who">Verse 1: low baritone</span><br>
+            I built an altar out of glass<br>
+            It fits inside my hand<br>
+            It only ever shows my face<br>
+            It's all that I demand<br>
+            I fed it every hour I had<br>
+            It asked me for the night<br>
+            I looked so long at my own name<br>
+            I couldn't see the light</p>
+            <p><span class="who">Pre-chorus</span><br>
+            There is rust upon the mirror<br>
+            There is rust upon the mirror</p>
+            <p><span class="who">Chorus: with high harmony</span><br>
+            So polish me<br>
+            Till there's nothing left to see<br>
+            Polish me<br>
+            Take the me away from me<br>
+            Let the heart remember<br>
+            What the heart was for<br>
+            Polish me<br>
+            I don't want to shine any more</p>
+            <p><span class="who">Verse 2: low baritone</span><br>
+            They told me that a heart's a stone<br>
+            I told them they were right<br>
+            But there are stones that rivers leave<br>
+            By breaking in the night<br>
+            It tightens and it opens up<br>
+            That's how the blood gets through<br>
+            You close your hand around my chest<br>
+            And I come back to You</p>
+            <p><span class="who">Pre-chorus</span><br>
+            There is rust upon the mirror<br>
+            There is rust upon the mirror</p>
+            <p><span class="who">Chorus: with high harmony</span><br>
+            So polish me<br>
+            Till there's nothing left to see<br>
+            Polish me<br>
+            Take the me away from me<br>
+            Let the heart remember<br>
+            What the heart was for<br>
+            Polish me<br>
+            I don't want to shine any more</p>
+            <p><span class="who">Bridge: almost whispered, only bass</span><br>
+            Not the glass<br>
+            Not the frame<br>
+            Not the face<br>
+            Not the name</p>
+            <p><span class="who">Final chorus: huge</span><br>
+            Polish me<br>
+            Till there's nothing left to see<br>
+            Polish me<br>
+            Take the me away from me<br>
+            I await the day<br>
+            My stone heart opens wide<br>
+            Polish me<br>
+            And then let it stay that way</p>
+            <p><span class="who">Outro: guitar hook alone</span></p>
+          </div>
+        </details>
+        </div>
+      </article>
+      <article class="song" id="plant-it-anyway" aria-labelledby="plant-it-anyway-h">
+        <video controls playsinline preload="none" width="1280" height="720" poster="media/plant-it-anyway.jpg" aria-label="Plant It Anyway, the film"><source src="media/plant-it-anyway.mp4" type="video/mp4"></video>
+        <div class="song__text">
+          <h2 id="plant-it-anyway-h">Plant It Anyway</h2>
+          <p class="song__line">You may never sit in the shade of it.</p>
+          <p>From the hadith about the last hour: if it comes and there is a sapling in your hand, plant it. One tree grows through the whole song.</p>
+          <audio controls preload="none" src="media/plant-it-anyway.mp3" aria-label="Plant It Anyway, just the song"></audio>
+          <p class="song__links"><a class="link" href="media/plant-it-anyway.mp3" download="Plant It Anyway.mp3">Download the song</a> <a class="link" href="media/plant-it-anyway.mp4" download="Plant It Anyway.mp4">Download the film</a></p>
+        <details class="lyrics">
+          <summary>Read the words</summary>
+          <div class="lyrics__text">
+            <p><span class="who">Intro: one circling guitar, then handclaps</span></p>
+            <p><span class="who">Verse 1: gravelly lead, group answers</span><br>
+            If the sky is folding (plant it)<br>
+            If the hour has come (plant it)<br>
+            If there's a small tree in your hand (plant it)<br>
+            Then the work's not done (plant it)</p>
+            <p><span class="who">Chorus: everyone</span><br>
+            Plant it anyway<br>
+            Plant it anyway<br>
+            You may never sit in the shade of it<br>
+            Plant it anyway</p>
+            <p><span class="who">Verse 2: gravelly lead, group answers</span><br>
+            The pomegranate's shut (open)<br>
+            Like a fist, like a heart (open)<br>
+            There's a whole crowd of red inside (open)<br>
+            Waiting for it to part (open)</p>
+            <p><span class="who">Chorus: everyone</span><br>
+            Plant it anyway<br>
+            Plant it anyway<br>
+            Someone you'll never meet will eat<br>
+            Plant it anyway</p>
+            <p><span class="who">Guitar solo: circling, rising</span></p>
+            <p><span class="who">Verse 3: gravelly lead, group answers</span><br>
+            There's a wind at my back (I know it)<br>
+            There's a wind in my chest (I know it)<br>
+            I ran from it for twenty years (I know it)<br>
+            It was giving me breath (I know it)</p>
+            <p><span class="who">Final chorus: everyone, louder, handclaps</span><br>
+            Plant it anyway<br>
+            Plant it anyway<br>
+            Abundance comes from what you love<br>
+            Plant it anyway<br>
+            Plant it anyway<br>
+            Plant it anyway</p>
+            <p><span class="who">Outro: group hums, one guitar left</span></p>
+          </div>
+        </details>
+        </div>
+      </article>
+      <article class="song" id="turn-around" aria-labelledby="turn-around-h">
+        <video controls playsinline preload="none" width="1280" height="720" poster="media/turn-around.jpg" aria-label="Turn Around, the film"><source src="media/turn-around.mp4" type="video/mp4"></video>
+        <div class="song__text">
+          <h2 id="turn-around-h">Turn Around</h2>
+          <p class="song__line">There's a light and it isn't mine.</p>
+          <p>A man half asleep sings the hook, and the rapper who wakes him up turns out to be the wind. This is the first version, and the newer takes are on Suno.</p>
+          <audio controls preload="none" src="media/turn-around.mp3" aria-label="Turn Around, just the song"></audio>
+          <p class="song__links"><a class="link" href="media/turn-around.mp3" download="Turn Around.mp3">Download the song</a> <a class="link" href="media/turn-around.mp4" download="Turn Around.mp4">Download the film</a> <a class="link" href="https://suno.com/song/6632aabc-c1d6-4fdd-83d3-fa8ad3278b3b" rel="noopener">New version, take 1</a> <a class="link" href="https://suno.com/song/6fdc687e-a557-4cbb-ae84-0aa3b93c0e72" rel="noopener">New version, take 2</a></p>
+        <details class="lyrics">
+          <summary>Read the words</summary>
+          <div class="lyrics__text">
+            <p><span class="who">Hook - Bilal, sung</span><br>
+            There's a light and it isn't mine.<br>
+            I'm a mirror. I catch the shine.<br>
+            I get rusty. Give me time.<br>
+            I'll turn around. I'll turn around.<br>
+            Qalb means heart, and it means to flip.<br>
+            It slips, it slips, it slips, it slips.<br>
+            There's a name at the edge of my lips<br>
+            and I turn around. I turn around.</p>
+            <p><span class="who">Verse 1 - The Wind, rapped</span><br>
+            Knock, knock. It's the wind. Nah, don't get up.<br>
+            I came in by the window you never quite shut.<br>
+            I was there in the fall. You were twelve, arm out,<br>
+            ordering leaves off a tree with no doubt.<br>
+            Then you asked how it worked and you took it apart,<br>
+            put the screws in a jar and the jar in your heart,<br>
+            and I pushed at your back down each road that you ran<br>
+            and you said, "Nice breeze." That's insan. That's man.<br>
+            Look it up. Insan. Forgetful. It's there in the name.<br>
+            I've come through your house and I'm not here to blame.<br>
+            I'm the breath, not the Breather. Let's get that right.<br>
+            I'm the curtain that's moving. I'm not the light.</p>
+            <p><span class="who">Hook</span></p>
+            <p><span class="who">Verse 2 - The Wind, rapped</span><br>
+            Put a stick in a river and what do you see?<br>
+            A swirl. And the swirl says, "Look at me!"<br>
+            It's got plans, it's got pains, got a brand, got a face.<br>
+            Pull the stick from the water. Not even a trace.<br>
+            That's the self that you feed. That's the self that you sell.<br>
+            They built you a phone for it. Works very well.<br>
+            Now a man's cutting carrots. He's taking all day.<br>
+            "Shaykh, we've got a machine! It'll blitz them away!"<br>
+            He says, "Then the soup goes without," and he grins.<br>
+            "There's a prayer in each slice for whoever comes in."</p>
+            <p><span class="who">Break - only a frame drum</span><br>
+            The Wind, spoken: He was sent as a mercy. Not to some. To the worlds.</p>
+            <p>Allahumma salli 'ala sayyidina Muhammad,<br>
+            wa 'ala ali sayyidina Muhammad.<br>
+            <span lang="ar" dir="rtl">اللهم صل على سيدنا محمد وعلى آل سيدنا محمد</span></p>
+            <p><span class="who">Verse 3 - The Wind, rapped, slower</span><br>
+            You said that your heart was a stone. I was there.<br>
+            There are stones that have rivers inside. It's in there.<br>
+            So crack, and stay open. That's all that you've got.<br>
+            Pomegranate looks shut. It's a red little knot.<br>
+            Then it breaks, and just look at how much you forgot.<br>
+            If the last hour comes and a tree's in your hand,<br>
+            you don't check your phone. You get down and you plant.<br>
+            And you don't have to shine. You just have to face.<br>
+            I'm off now. You'll feel me. I'm all round the place.<br>
+            I'm there when you run and I'm there when you're still.<br>
+            You'll forget by the morning.</p>
+            <p>[Bilal, sung] I know that I will.<br>
+            [The Wind] So turn.</p>
+            <p><span class="who">Last hook, with the salawat hummed underneath</span></p>
+          </div>
+        </details>
+        </div>
+      </article>
+      <article class="song" id="paper-view" aria-labelledby="paper-view-h">
+        <video controls playsinline preload="none" width="1280" height="720" poster="media/paper-view.jpg" aria-label="Paper View, the film"><source src="media/paper-view.mp4" type="video/mp4"></video>
+        <div class="song__text">
+          <h2 id="paper-view-h">Paper View</h2>
+          <p class="song__line">I don't write down answers. I write people who fight.</p>
+          <p>A rap battle out of Plato's Phaedrus. Theuth has just invented writing, King Thamus thinks it will ruin everyone's memory, and Socrates is the referee who never wrote a word.</p>
+          <audio controls preload="none" src="media/paper-view.mp3" aria-label="Paper View, just the song"></audio>
+          <p class="song__links"><a class="link" href="media/paper-view.mp3" download="Paper View.mp3">Download the song</a> <a class="link" href="media/paper-view.mp4" download="Paper View.mp4">Download the film</a></p>
+        <details class="lyrics">
+          <summary>Read the words</summary>
+          <div class="lyrics__text">
+            <p><span class="who">Socrates</span><br>
+            Two men. One pen.<br>
+            Over here, Theuth. He just invented writing.<br>
+            Over there, King Thamus. He decides if anyone gets to use it.<br>
+            I'm Socrates, your referee. I never wrote a word.<br>
+            One rule. Nobody reads page nine.<br>
+            Begin!</p>
+            <p><span class="who">Theuth</span><br>
+            Good morning, King Thamus! Got a gift to deliver:<br>
+            a stick that can talk, and it grew in your river!<br>
+            Your judges are guessing, your priest just forgets,<br>
+            half of the city’s in court over debts!<br>
+            Your grandfather’s wisdom? Let’s hear it! Go on!<br>
+            He talked eighty years and the whole lot’s gone!<br>
+            One line of my ink, he’d be talking to you.<br>
+            Death got him once. You forgot him. That’s two!</p>
+            <p><span class="who">Thamus</span><br>
+            You want Grandad, Theuth? Then look at my hand.<br>
+            He taught me the flood by the smell of the sand.<br>
+            I know when it’s rising, I know when it lies,<br>
+            and I got that from him, looking dead in his eyes.<br>
+            Now your stick that can talk. Ask it something. Go ahead.<br>
+            Ask it twice. It’ll tell you the same thing it said.</p>
+            <p><span class="who">Theuth</span><br>
+            Same answer twice? King, that’s called being true!<br>
+            I ask about Tuesday, I get three out of you!</p>
+            <p><span class="who">Thamus</span><br>
+            You haven’t saved wisdom. You bottled the smell.<br>
+            I’ll have ten thousand experts with nothing to tell!</p>
+            <p><span class="who">Theuth</span><br>
+            You swore that you’d pay me, then swore that you didn’t.<br>
+            Now I see why you’d rather that nothing be written!</p>
+            <p><span class="who">Thamus</span><br>
+            And you came to my door, and you shouted. I paid.<br>
+            That’s a promise: two people, and one is afraid.<br>
+            Now a page breaks its word. Whose door do you knock?<br>
+            You can’t shame a scroll, and you can’t make it talk.</p>
+            <p><span class="who">Theuth</span><br>
+            Can’t make it talk? First pen went to my mum.<br>
+            She’s been gone seven years. Here’s her book. Use your thumb.<br>
+            Page nine, in the margin.</p>
+            <p><span class="who">Socrates</span><br>
+            Not page nine!</p>
+            <p><span class="who">Thamus</span><br>
+            “How do you keep a fool busy?<br>
+            See page ten.”<br>
+            Page ten.<br>
+            “See page nine again.”<br>
+            Page nine.<br>
+            “How do you keep a fool...”<br>
+            (faster and faster) Page ten. Page nine. Page ten. Page nine...<br>
+            Oh.</p>
+            <p><span class="who">Crowd</span><br>
+            OHHH!</p>
+            <p><span class="who">Theuth</span><br>
+            Seven years gone, King, and she still got you!</p>
+            <p><span class="who">Thamus</span><br>
+            That’s good. That’s a good one. So what was she like?<br>
+            Did she laugh when she wrote it? Was she up half the night?<br>
+            I just laughed with a woman and I don’t know her name.<br>
+            You forget her, she’s gone, and the page looks the same.</p>
+            <p><span class="who">Theuth</span><br>
+            The page isn’t the room, King. The page is the door!</p>
+            <p><span class="who">Thamus</span><br>
+            Then somebody living had better be in!<br>
+            I see ten thousand doors and there’s no one within!</p>
+            <p><span class="who">Theuth</span><br>
+            You’d let her die!</p>
+            <p><span class="who">Thamus</span><br>
+            You’d let them pretend!</p>
+            <p><span class="who">Theuth</span><br>
+            You’d burn every page!</p>
+            <p><span class="who">Thamus</span><br>
+            You’d lose every friend!</p>
+            <p><span class="who">Theuth</span><br>
+            Without me, nobody knows what you said!</p>
+            <p><span class="who">Thamus</span><br>
+            With you, they can quote me with nothing in their head!</p>
+            <p><span class="who">Socrates</span><br>
+            Enough! The king is right. I've always said so.</p>
+            <p><span class="who">Theuth</span><br>
+            You’ve always said so? Where?</p>
+            <p><span class="who">Socrates</span><br>
+            Well, it's written in...<br>
+            Oh. Oh, no.</p>
+            <p><span class="who">Crowd</span><br>
+            PLATO!</p>
+            <p><span class="who">Plato</span><br>
+            Evening, Socrates. Gentlemen. Please, sit down.<br>
+            There’s no king. There’s no Theuth. I invented the town.<br>
+            I wrote you your case, King, the best I could write it,<br>
+            then I left it in ink so a stranger could fight it.<br>
+            My teacher asked questions all day in the square.<br>
+            They killed him for that. So I left him a chair.<br>
+            I don’t write down answers. I write people who fight,<br>
+            and I stop before anyone turns out right.</p>
+            <p><span class="who">Socrates</span><br>
+            Did I really say all that?</p>
+            <p><span class="who">Plato</span><br>
+            You could look it up.</p>
+            <p><span class="who">Socrates</span><br>
+            That won’t tell me if it’s true.</p>
+            <p><span class="who">Plato</span><br>
+            No. For that, you’d have to ask me.</p>
+            <p><span class="who">Socrates</span><br>
+            And when you’re gone?</p>
+            <p><span class="who">Plato</span><br>
+            Then they’ll have to ask each other.</p>
+            <p><span class="who">Thamus</span><br>
+            Hold on.<br>
+            So who won?</p>
+            <p><span class="who">Plato</span><br>
+            See page ten.</p>
+            <p><span class="who">Thamus</span><br>
+            ...Give me that.</p>
+          </div>
+        </details>
+        </div>
+      </article>
+      </div>
+
+      <section class="waiting" aria-labelledby="waiting-h">
+        <div class="section-head">
+          <h2 id="waiting-h">Still on their way</h2>
+          <p>The words are written and the recordings will come here when they're ready.</p>
+        </div>
+        <div class="waiting__list">
+          <div class="song__text"><h3>Insan (I Forgot)</h3><p>The word for human being sounds like the word for forgetting, so this one keeps forgetting and being called back.</p>
+        <details class="lyrics">
+          <summary>Read the words</summary>
+          <div class="lyrics__text">
+            <p><span class="who">Intro: bass and congas</span></p>
+            <p><span class="who">Verse 1: twitchy, half-spoken</span><br>
+            I walked into the kitchen<br>
+            What did I come here for?<br>
+            I'm standing with the fridge light on<br>
+            I'm standing at the door<br>
+            I had a word, I had a promise<br>
+            I had it in my hand<br>
+            They say the name for human being<br>
+            Sounds like "forgot" - and I'm a man!</p>
+            <p><span class="who">Chorus: group call and response</span><br>
+            I forgot! (Remember!)<br>
+            I forgot! (Remember!)<br>
+            I had it when I got here<br>
+            I had it when I was born<br>
+            I forgot! (Remember!)<br>
+            I forgot! (Remember!)<br>
+            Call me in the evening<br>
+            Call me back at dawn</p>
+            <p><span class="who">Verse 2: twitchy, half-spoken</span><br>
+            I set a small alarm to tell me<br>
+            To look up at the sky<br>
+            Then I turned off the small alarm<br>
+            And I did not ask why<br>
+            I've got nine hundred passwords<br>
+            I know them all by heart<br>
+            But who was it that made the heart?<br>
+            Oh! That's the other part!</p>
+            <p><span class="who">Chorus: group call and response</span><br>
+            I forgot! (Remember!)<br>
+            I forgot! (Remember!)<br>
+            I had it when I got here<br>
+            I had it when I was born<br>
+            I forgot! (Remember!)<br>
+            I forgot! (Remember!)<br>
+            Call me in the evening<br>
+            Call me back at dawn</p>
+            <p><span class="who">Bridge: everything drops to handclaps, group sings softly</span><br>
+            Five times a day<br>
+            Somebody calls my name<br>
+            Five times a day<br>
+            It's never not the same<br>
+            Five times a day<br>
+            I'm new, I'm new, I'm new</p>
+            <p><span class="who">Final chorus: ecstatic</span><br>
+            I forgot! (Remember!)<br>
+            I forgot! (Remember!)<br>
+            I'm turning like a planet<br>
+            I'm coming back around<br>
+            I forgot! (Remember!)<br>
+            I forgot! (Remember!)<br>
+            My forehead knows the answer<br>
+            It's written on the ground</p>
+            <p><span class="who">Outro: group fades, congas</span></p>
+          </div>
+        </details></div>
+          <div class="song__text"><h3>A Prayer in Every Slice</h3><p>An old man cutting carrots by hand, with a prayer in each one for whoever comes in.</p>
+        <details class="lyrics">
+          <summary>Read the words</summary>
+          <div class="lyrics__text">
+            <p><span class="who">Intro: knife on a wooden board becomes the beat</span></p>
+            <p><span class="who">Spoken: older man, calm</span><br>
+            Slowly.</p>
+            <p><span class="who">Instrumental: twin guitar theme</span></p>
+            <p><span class="who">Spoken</span><br>
+            One carrot. One prayer.<br>
+            One carrot. One prayer.</p>
+            <p><span class="who">Instrumental: theme returns bigger, harmonised guitars</span></p>
+            <p><span class="who">Spoken</span><br>
+            Yes, I have seen the machine.<br>
+            It is very fast.<br>
+            The soup would be deprived.</p>
+            <p><span class="who">Drop: full band, triumphant twin guitars</span></p>
+            <p><span class="who">Breakdown: plucked synth and handclaps</span></p>
+            <p><span class="who">Spoken</span><br>
+            Who is it for?<br>
+            Whoever comes in.</p>
+            <p><span class="who">Final theme: everything together</span></p>
+            <p><span class="who">Outro: knife on the board, slowing</span></p>
+          </div>
+        </details></div>
+        </div>
+      </section>
+      <p class="made t-small">The ideas come from my essays, haiku and notebooks. I made these with AI: Claude wrote most of the words with me and drew the films, and the voices and music come from ElevenMusic, Suno and Kokoro. Icons in Paper View are from game-icons.net, CC BY 3.0.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__legal">
+    <span>&copy; 2026 Bilal Ghalib, Adab Studio</span>
+    <span><a class="link" id="mail" href="../#contact">Email me</a> &middot; <a class="link" href="https://www.linkedin.com/in/bilalghalib" rel="noopener">LinkedIn</a> &middot; <a class="link" href="https://github.com/bilalghalib" rel="noopener">GitHub</a> &middot; <a class="link" href="../">Home</a></span>
+  </div>
+</footer>
+<script>
+  // the address is assembled in the browser, so simple scrapers never see it
+  (function(){var a=['gb','moc.bilahglalib'].map(function(s){return s.split('').reverse().join('')}),e=a[0]+String.fromCharCode(64)+a[1],m=document.getElementById('mail');m.href='mai'+'lto:'+e;m.textContent=e;})();
+</script>
+<script>
+  // one thing plays at a time
+  document.addEventListener('play',function(e){document.querySelectorAll('audio,video').forEach(function(m){if(m!==e.target)m.pause();});},true);
+</script>
+</body>
+</html>
