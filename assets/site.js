@@ -14,20 +14,20 @@
   var a = ['gb', 'moc.bilahglalib'].map(function (s) { return s.split('').reverse().join(''); }), mail = a[0] + String.fromCharCode(64) + a[1];
   $$('.mail').forEach(function (m) { m.href = 'mai' + 'lto:' + mail; m.textContent = mail; });
 
-  // "Can I write to you?" goes to the same list as the form on versed.page. That endpoint stores the sentence it
-  // knows for this source, so if the words on the page change, change them in versed-app (keep-in-touch.ts) too.
+  // "Let's stay in touch" goes to the same list as the form on versed.page. That endpoint stores the sentence it
+  // knows for each source, so if the words on the page change, change them in versed-app (keep-in-touch.ts) too.
   $$('.letters form').forEach(function (form) {
-    var field = form.elements.email, button = $('button', form), said = $('.said', form.parentNode), wrong = 'That email address does not look right.';
+    var field = form.elements.email, button = $('button', form), said = $('.said', form.parentNode), chosen, wrong = 'That email address does not look right.';
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var email = field.value.trim();
       if (!email || !field.checkValidity()) { said.textContent = wrong; field.focus(); return; }
-      button.disabled = true; said.textContent = '';
-      fetch('https://www.versed.page/api/keep-in-touch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, source: 'bilalghalib', website: form.elements.website.value }) })
+      chosen = form.elements.source.value; button.disabled = true; said.textContent = '';
+      fetch('https://www.versed.page/api/keep-in-touch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, source: chosen, website: form.elements.website.value }) })
         .then(function (r) {
           if (r.status === 400) return r.json().then(function (b) { if (b.error !== 'invalid_email') throw new Error(b.error); said.textContent = wrong; });
           if (!r.ok) throw new Error(r.status);
-          form.hidden = true; said.textContent = "Thank you! I'll write to you.";
+          form.hidden = true; said.textContent = "Thank you! I'll write to you." + (chosen === 'bilalghalib' ? '' : ' If you want to tell me more now, my email is ' + mail + '.');
         })
         .catch(function () { said.textContent = "That didn't save. Please try it again, or email me at " + mail + '.'; })
         .then(function () { button.disabled = false; });

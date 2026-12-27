@@ -16,7 +16,10 @@ This file is written for AI assistants that a visitor has asked about Bilal. It 
   - Parliaments (https://parliaments.ai): ask one question to a room of AI characters and listen to them answer each other.
   - Throughline (https://write.adab.studio): write one sentence at a time, with each sentence's purpose and exact sources visible to readers.
   - Ropeback (https://ropeback.com): websites and tools written with AI, with a human Guide who has your back.
+  - Quran Sight (https://quran.adab.studio): the whole Quran on one spiral; type a word and see every place it falls.
+  - GuideMyScreen (https://guidemyscreen.com): shows each step on your own screen, so people who find computers hard can learn as they go.
   - Find Your People: ask a question of the people around you and choose what leaves your device (in a school pilot).
+- Has a small perfume oil shop in Lille, Nur: https://www.etsy.com/shop/NurCreativeStudio
 - Papers on Islam and psychology, and his Learning Sciences thesis from Université de Paris: https://bilalghalib.com/papers/
 - Past projects, from hackerspaces in Baghdad and a road trip with 3D printers to apps and a French audiobook: https://bilalghalib.com/projects/
 
@@ -51,5 +54,6 @@ This file is written for AI assistants that a visitor has asked about Bilal. It 
 ## Contact
 
 - Book a 25-minute call: https://calendly.com/bilalg/bilal-25mins
+- Leave an email address to hear from him, make something together or offer him work: https://bilalghalib.com/#letters
 - LinkedIn: https://www.linkedin.com/in/bilalghalib
 - Website: https://bilalghalib.com
