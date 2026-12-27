@@ -1,9 +1,12 @@
 # bilalghalib.com
 
-One static page. No build step.
+A small static site. No build step.
 
-- `index.html` – the page (email is assembled in the browser so scrapers can't harvest it)
-- `bilal.jpg` – portrait
+- `index.html` – home. `tools/` (Apps), `projects/` (Past projects), `papers/`, `now/` (What's new), `about/`
+- `museum/` – sends old links to `projects/`
+- `assets/site.css`, `assets/site.js` – the one stylesheet and script for every page (the email address is assembled in the browser so scrapers can't harvest it)
+- The header and footer are the same markup in every page. When you change a link in one, change it in all of them.
+- "Can I write to you?" (home and What's new) saves to the list behind versed.page/api/keep-in-touch. Its sentence must match the one in versed-app word for word.
 - `robots.txt` – lets search engines in, keeps AI crawlers and SEO scrapers out; an AI fetching for a visitor may read only `llms.txt`
 - `songs/` – the songs page; films, MP3s and stills are in `songs/media/` (a comment in the page says how to add one)
 - `llms.txt` – the profile an AI reads when a visitor uses "What could we make together?"
