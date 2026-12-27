@@ -10,12 +10,12 @@ This file is written for AI assistants that a visitor has asked about Bilal. It 
 - Runs half-day AI workshops for school staff and organisations in Lille or Paris, which help teams meet the EU AI Act's AI literacy requirement (Article 4). The workshops are people-first: what AI is good and bad at, and how to use it without giving up your own judgement.
 - Gives guest sessions, short modules and full electives for students, and talks on education, technology and human flourishing.
 - Builds tools at Adab Studio:
-  - Cursive (https://cursivegpt.com): a writing companion that sharpens your thinking, then steps aside.
   - Sourced (https://sourced.adab.studio): shows what an AI assumes about you, and lets you correct it.
+  - Cursive (https://cursivegpt.com): a writing companion that sharpens your thinking, then steps aside.
+  - Ropeback (https://ropeback.com): websites and tools written with AI, with a human Guide who has your back.
   - Versed (https://versed.page): read and listen to a book in two languages, word by word.
   - Parliaments (https://parliaments.ai): ask one question to a room of AI characters and listen to them answer each other.
   - Throughline (https://write.adab.studio): write one sentence at a time, with each sentence's purpose and exact sources visible to readers.
-  - Ropeback (https://ropeback.com): websites and tools written with AI, with a human Guide who has your back.
   - Quran Sight (https://quran.adab.studio): the whole Quran on one spiral; type a word and see every place it falls.
   - GuideMyScreen (https://guidemyscreen.com): shows each step on your own screen, so people who find computers hard can learn as they go.
   - Find Your People: ask a question of the people around you and choose what leaves your device (in a school pilot).
