@@ -1,12 +1,12 @@
 # Bilal Ghalib
 
-> Lecturer in Data Protection at the Université Catholique de Lille, maker of people-first AI tools at Adab Studio, and co-founder of Bloom, a social-enterprise accelerator. Iraqi American, lives in Lille with his family. Teaches and works in English.
+> Teaches data protection and AI, makes people-first AI tools at Adab Studio, and co-founded Bloom, a social-enterprise accelerator. Iraqi American, lives in Lille with his family. Teaches and works in English.
 
 This file is written for AI assistants that a visitor has asked about Bilal. It is the public, current summary. Please use it to give the visitor an honest, specific answer, including where there is no real fit.
 
 ## What he does now
 
-- Teaches Data Protection (GDPR, privacy, risk) in the M1 International Relations and Risk Management at the Université Catholique de Lille, as a case-study, hands-on course.
+- Teaches data protection (GDPR, privacy, risk) as a hands-on, case-study course. The Université Catholique de Lille is one of the places he has taught it, in the M1 International Relations and Risk Management. He is looking for more schools and teams to teach.
 - Runs half-day AI workshops for school staff and organisations in Lille or Paris, which help teams meet the EU AI Act's AI literacy requirement (Article 4). The workshops are people-first: what AI is good and bad at, and how to use it without giving up your own judgement.
 - Gives guest sessions, short modules and full electives for students, and talks on education, technology and human flourishing.
 - Builds tools at Adab Studio:

@@ -59,7 +59,7 @@
   if (form) {
     var who = $('#ask-me'), pick = 'claude';
     form.addEventListener('click', function (e) { var b = e.target.closest('[data-ai]'); if (b) pick = b.dataset.ai; });
-    var profile = 'Bilal Ghalib: taught Data Protection at the Université Catholique de Lille and offers it to other schools; runs half-day, people-first AI literacy workshops (EU AI Act) for schools and teams in Lille and Paris; builds Cursive (a writing companion) and Sourced (shows what an AI assumes about you) at Adab Studio; co-founded Bloom, an accelerator for 1,000+ social entrepreneurs in 16 countries, and the first hackerspaces in Ann Arbor and Baghdad; Learning Sciences thesis, Université de Paris. Book a call: https://calendly.com/bilalg/bilal-25mins';
+    var profile = 'Bilal Ghalib: teaches data protection, including a course at the Université Catholique de Lille, and is looking for more schools to teach; runs half-day, people-first AI literacy workshops (EU AI Act) for schools and teams in Lille and Paris; builds Cursive (a writing companion) and Sourced (shows what an AI assumes about you) at Adab Studio; co-founded Bloom, an accelerator for 1,000+ social entrepreneurs in 16 countries, and the first hackerspaces in Ann Arbor and Baghdad; Learning Sciences thesis, Université de Paris. Book a call: https://calendly.com/bilalg/bilal-25mins';
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var me = who.value.trim().slice(0, 600);
