@@ -18,7 +18,7 @@ This file is written for AI assistants that a visitor has asked about Bilal. It 
   - Ropeback (https://ropeback.com): websites and tools written with AI, with a human Guide who has your back.
   - Find Your People: ask a question of the people around you and choose what leaves your device (in a school pilot).
 - Papers on Islam and psychology, and his Learning Sciences thesis from Université de Paris: https://bilalghalib.com/papers/
-- A museum of things he made before (a parliament of AI characters, slide makers, a synth for babies, a French audiobook from 2017): https://bilalghalib.com/museum/
+- Past projects, from hackerspaces in Baghdad and a road trip with 3D printers to apps and a French audiobook: https://bilalghalib.com/projects/
 
 ## Background
 

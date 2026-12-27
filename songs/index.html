@@ -1,72 +1,42 @@
 <!doctype html>
-<html lang="en" data-type="service" data-radius="soft" data-buttons="solid">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Songs by Bilal Ghalib</title>
 <meta name="description" content="Songs and small films about the heart, the wind, a sapling and a very old argument about writing.">
-<meta name="robots" content="noindex, noai, noimageai">
+<meta name="robots" content="index, follow, noai, noimageai">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Songs by Bilal Ghalib">
-<meta property="og:image" content="https://bilalghalib.com/songs/media/polish.jpg">
+<meta property="og:description" content="Songs and small films about the heart, the wind, a sapling and a very old argument about writing.">
+<meta property="og:image" content="https://bilalghalib.com/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f2f5f1">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://bilalghalib.com/songs/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/system.css">
-<link rel="stylesheet" href="../assets/layout/layout.css">
-<style>
-:root {
-  --p-bg: #f2f5f1; --p-surface: #e4ebe3; --p-ink: #17201b; --p-muted: #55625a;
-  --p-accent: #c2560a; --p-accent-ink: #ffffff; --p-action: #c2560a; --p-action-ink: #ffffff;
-  --p-inv-bg: #17201b; --p-inv-surface: #242c27; --p-inv-ink: #f2f5f1; --p-inv-muted: #969c98;
-  --p-inv-accent: #c2560a; --p-inv-accent-ink: #ffffff; --p-inv-action: #c2560a; --p-inv-action-ink: #ffffff;
-  --font-display: "Figtree", system-ui, sans-serif;
-  --font-text: "Figtree", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.025em;
-  --display-tracking-xl: -0.035em;
-}
-.songs { display: grid; gap: var(--s-9, 80px); }
-.song { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; scroll-margin-top: calc(var(--nav) + 24px); }
-.song video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; border-radius: 16px; background: #17201b; }
-.song audio { width: 100%; display: block; }
-.song__text { display: grid; gap: var(--s-4); min-width: 0; }
-.song__text h2, .song__text p { margin: 0; }
-.song__line { font-size: var(--t-lead); color: var(--muted); }
-.song__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
-.lyrics summary { cursor: pointer; font-weight: 500; padding-block: var(--s-2); }
-.lyrics__text { display: grid; gap: var(--s-4); padding-top: var(--s-3); line-height: 1.6; }
-.lyrics__text p { margin: 0; }
-.who { color: var(--muted); font-size: var(--t-small, .875rem); }
-.waiting { margin-top: var(--s-9, 80px); padding-top: var(--s-7, 56px); border-top: 1px solid var(--line); }
-.waiting__list { display: grid; gap: var(--s-6); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-.made { margin-top: var(--s-7, 56px); color: var(--muted); max-width: 62ch; }
-@media (max-width: 800px) { .song, .waiting__list { grid-template-columns: minmax(0, 1fr); } .song { gap: var(--s-4); } }
-</style>
+<link rel="preload" href="../assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 <!-- Visit counts (Umami on our own server, no cookies). -->
 <script defer src="https://stats.bilalghalib.com/script.js" data-website-id="c8f47d2f-7478-4381-b7c6-b4f491d2e27b" data-domains="bilalghalib.com,www.bilalghalib.com,bilalghalib.77-216-175-84.sslip.io" data-exclude-hash="true"></script>
 </head>
 <body>
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="nav__logo" href="../">Bilal Ghalib</a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="../now/">Now</a></div>
-      <div class="nav__item"><a class="nav__link" href="../tools/">Tools</a></div>
-      <div class="nav__item"><a class="nav__link" href="../museum/">Museum</a></div>
-      <div class="nav__item"><a class="nav__link" href="../papers/">Papers</a></div>
-      <div class="nav__item"><a class="nav__link" href="../#about">About</a></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="skip" href="#main">Skip to content</a>
+    <a class="site-name" href="../">Bilal Ghalib</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../tools/">Apps</a>
+      <a href="../projects/">Past projects</a>
+      <a href="../papers/">Papers</a>
+      <a href="../now/">What's new</a>
+      <a href="../about/">About</a>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="https://calendly.com/bilalg/bilal-25mins" rel="noopener">Book a 25-min call</a>
-    </div>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
   <section class="section" aria-labelledby="songs-h">
     <div class="wrap">
       <div class="section-head">
@@ -82,7 +52,7 @@
           <p class="song__line">Polish me, till there's nothing left to see.</p>
           <p>A love song that turns into a prayer. The heart is a rusty mirror, and all it wants is to be wiped clean enough to catch the light.</p>
           <audio controls preload="none" src="media/polish.mp3" aria-label="Polish, just the song"></audio>
-          <p class="song__links"><a class="link" href="media/polish.mp3" download="Polish.mp3">Download the song</a> <a class="link" href="media/polish.mp4" download="Polish.mp4">Download the film</a> <a class="link" href="https://suno.com/song/d3a9ba41-2316-4159-a895-5a5aee1ac1ce" rel="noopener">Suno take 1</a> <a class="link" href="https://suno.com/song/97d94dfa-86f7-49da-829a-ae7d22558a48" rel="noopener">Suno take 2</a></p>
+          <p class="song__links"><a href="media/polish.mp3" download="Polish.mp3">Download the song</a> <a href="media/polish.mp4" download="Polish.mp4">Download the film</a> <a href="https://suno.com/song/d3a9ba41-2316-4159-a895-5a5aee1ac1ce" rel="noopener">Suno take 1</a> <a href="https://suno.com/song/97d94dfa-86f7-49da-829a-ae7d22558a48" rel="noopener">Suno take 2</a></p>
         <details class="lyrics">
           <summary>Read the words</summary>
           <div class="lyrics__text">
@@ -155,7 +125,7 @@
           <p class="song__line">You may never sit in the shade of it.</p>
           <p>From the hadith about the last hour: if it comes and there is a sapling in your hand, plant it. One tree grows through the whole song.</p>
           <audio controls preload="none" src="media/plant-it-anyway.mp3" aria-label="Plant It Anyway, just the song"></audio>
-          <p class="song__links"><a class="link" href="media/plant-it-anyway.mp3" download="Plant It Anyway.mp3">Download the song</a> <a class="link" href="media/plant-it-anyway.mp4" download="Plant It Anyway.mp4">Download the film</a></p>
+          <p class="song__links"><a href="media/plant-it-anyway.mp3" download="Plant It Anyway.mp3">Download the song</a> <a href="media/plant-it-anyway.mp4" download="Plant It Anyway.mp4">Download the film</a></p>
         <details class="lyrics">
           <summary>Read the words</summary>
           <div class="lyrics__text">
@@ -205,7 +175,7 @@
           <p class="song__line">There's a light and it isn't mine.</p>
           <p>A man half asleep sings the hook, and the rapper who wakes him up turns out to be the wind. This is the first version, and the newer takes are on Suno.</p>
           <audio controls preload="none" src="media/turn-around.mp3" aria-label="Turn Around, just the song"></audio>
-          <p class="song__links"><a class="link" href="media/turn-around.mp3" download="Turn Around.mp3">Download the song</a> <a class="link" href="media/turn-around.mp4" download="Turn Around.mp4">Download the film</a> <a class="link" href="https://suno.com/song/6632aabc-c1d6-4fdd-83d3-fa8ad3278b3b" rel="noopener">New version, take 1</a> <a class="link" href="https://suno.com/song/6fdc687e-a557-4cbb-ae84-0aa3b93c0e72" rel="noopener">New version, take 2</a></p>
+          <p class="song__links"><a href="media/turn-around.mp3" download="Turn Around.mp3">Download the song</a> <a href="media/turn-around.mp4" download="Turn Around.mp4">Download the film</a> <a href="https://suno.com/song/6632aabc-c1d6-4fdd-83d3-fa8ad3278b3b" rel="noopener">New version, take 1</a> <a href="https://suno.com/song/6fdc687e-a557-4cbb-ae84-0aa3b93c0e72" rel="noopener">New version, take 2</a></p>
         <details class="lyrics">
           <summary>Read the words</summary>
           <div class="lyrics__text">
@@ -274,7 +244,7 @@
           <p class="song__line">I don't write down answers. I write people who fight.</p>
           <p>A rap battle out of Plato's Phaedrus. Theuth has just invented writing, King Thamus thinks it will ruin everyone's memory, and Socrates is the referee who never wrote a word.</p>
           <audio controls preload="none" src="media/paper-view.mp3" aria-label="Paper View, just the song"></audio>
-          <p class="song__links"><a class="link" href="media/paper-view.mp3" download="Paper View.mp3">Download the song</a> <a class="link" href="media/paper-view.mp4" download="Paper View.mp4">Download the film</a></p>
+          <p class="song__links"><a href="media/paper-view.mp3" download="Paper View.mp3">Download the song</a> <a href="media/paper-view.mp4" download="Paper View.mp4">Download the film</a></p>
         <details class="lyrics">
           <summary>Read the words</summary>
           <div class="lyrics__text">
@@ -497,16 +467,31 @@
   </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap footer__legal">
-    <span>&copy; 2026 Bilal Ghalib, Adab Studio</span>
-    <span><a class="link" id="mail" href="../#contact">Email me</a> &middot; <a class="link" href="https://www.linkedin.com/in/bilalghalib" rel="noopener">LinkedIn</a> &middot; <a class="link" href="https://github.com/bilalghalib" rel="noopener">GitHub</a> &middot; <a class="link" href="../">Home</a></span>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2>Let's talk</h2>
+        <p>Write to me at <a class="mail" href="https://www.linkedin.com/in/bilalghalib">LinkedIn</a>, or pick a time.</p>
+      </div>
+      <a class="btn btn--primary" href="https://calendly.com/bilalg/bilal-25mins" rel="noopener">Book a 25-minute call</a>
+    </div>
+    <ul class="list">
+      <li><a href="../tools/">Apps</a></li>
+      <li><a href="../projects/">Past projects</a></li>
+      <li><a href="../papers/">Papers</a></li>
+      <li><a href="../now/">What's new</a></li>
+      <li><a href="../about/">About</a></li>
+      <li><a href="../songs/">Songs</a></li>
+      <li><a href="https://blog.bilalghalib.com/talks/" rel="noopener">Talks</a></li>
+      <li><a href="https://blog.bilalghalib.com/testimonies/" rel="noopener">What people say</a></li>
+      <li><a href="https://www.linkedin.com/in/bilalghalib" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/bilalghalib" rel="noopener">GitHub</a></li>
+    </ul>
+    <p class="legal">&copy; 2026 Bilal Ghalib, Adab Studio, Lille</p>
   </div>
 </footer>
-<script>
-  // the address is assembled in the browser, so simple scrapers never see it
-  (function(){var a=['gb','moc.bilahglalib'].map(function(s){return s.split('').reverse().join('')}),e=a[0]+String.fromCharCode(64)+a[1],m=document.getElementById('mail');m.href='mai'+'lto:'+e;m.textContent=e;})();
-</script>
+<script src="../assets/site.js"></script>
 <script>
   // one thing plays at a time
   document.addEventListener('play',function(e){document.querySelectorAll('audio,video').forEach(function(m){if(m!==e.target)m.pause();});},true);
