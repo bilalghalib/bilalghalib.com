@@ -14,8 +14,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://bilalghalib.com/">
-<link rel="preload" href="assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="preload" href="assets/fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 <!-- Visit counts (Umami on our own server, no cookies). -->
 <script defer src="https://stats.bilalghalib.com/script.js" data-website-id="c8f47d2f-7478-4381-b7c6-b4f491d2e27b" data-domains="bilalghalib.com,www.bilalghalib.com,bilalghalib.77-216-175-84.sslip.io" data-exclude-hash="true"></script>
@@ -44,49 +44,54 @@
       <p class="hero__more">Before this I helped start hackerspaces in Ann Arbor and Baghdad, and Bloom, an accelerator for social entrepreneurs.</p>
       <div class="btns">
         <a class="btn btn--primary" href="#apps">See the apps</a>
-        <a class="btn" href="https://calendly.com/bilalg/bilal-25mins" rel="noopener">Book a call</a>
+        <a class="btn" href="#letters">Stay in touch</a>
       </div>
     </div>
-    <div class="hero__pic"><img src="img/past/pocket-factory.jpg" width="1200" height="800" fetchpriority="high" alt="Bilal and Alex sitting on the roof of a silver Prius in a driveway"><p>Alex and me in 2012, with a Prius full of 3D printers</p></div>
+    <div class="hero__pic"><img src="img/bilal.jpg" width="1200" height="1441" fetchpriority="high" alt="Bilal laughing, in black and white"></div>
   </section>
 
   <section class="section" id="apps" aria-labelledby="apps-h">
     <div class="wrap">
       <div class="section-head"><h2 id="apps-h">Apps you can try</h2></div>
 
-      <!-- A sentence from Versed's own home page. The numbers pair each Arabic word with its English. -->
-      <div class="demo">
-        <div class="demo__page">
-          <p class="demo__ar" lang="ar" dir="rtl"><button type="button" data-w="1" aria-pressed="false">رَأَيْتُ</button><button type="button" data-w="2" aria-pressed="false">بِعَيْنِي</button><button type="button" data-w="3" aria-pressed="false">نُورَ</button><button type="button" data-w="4" aria-pressed="false">الشَّمْسِ</button></p>
-          <p class="demo__en"><button type="button" data-w="1" aria-pressed="false">I saw</button><button type="button" data-w="3" aria-pressed="false">the light of</button><button type="button" data-w="4" aria-pressed="false">the sun</button><button type="button" data-w="2" aria-pressed="false">with my own eyes</button></p>
-          <span class="demo__hint">Tap a word to find its match.</span>
+      <div class="shots">
+        <div class="app">
+          <img src="img/apps/sourced.jpg" width="1200" height="800" loading="lazy" alt="A message in Sourced beside what an AI guessed from it, marked as a guess, not reviewed">
+          <h3>Sourced</h3>
+          <p>See what an AI thinks it knows about you, correct it, and choose which apps may use it.</p>
+          <a href="https://sourced.adab.studio" rel="noopener">See it on sourced.adab.studio</a>
         </div>
         <div class="app">
+          <img src="img/apps/cursive.jpg" width="1200" height="800" loading="lazy" alt="Cursive's radar: four sources set around the writer's main idea, closer when they matter more, coloured by whether they support it">
+          <h3>Cursive</h3>
+          <p>Write with AI, see where each source stands, and always know which words are yours.</p>
+          <a href="https://cursivegpt.com" rel="noopener">Write on cursivegpt.com</a>
+        </div>
+        <div class="app">
+          <img src="img/apps/ropeback.jpg" width="1200" height="800" loading="lazy" alt="A night radio station's website called Moon Dial, made in Ropeback">
+          <h3>Ropeback</h3>
+          <p>Make a website or a small tool with AI, and get help from a person when you're stuck or want it to last.</p>
+          <a href="https://ropeback.com" rel="noopener">Make something on ropeback.com</a>
+        </div>
+        <!-- A sentence from Versed's own home page. The numbers pair each Arabic word with its English. -->
+        <div class="app">
+          <div class="demo">
+            <div>
+              <p class="demo__ar" lang="ar" dir="rtl"><button type="button" data-w="1" aria-pressed="false">رَأَيْتُ</button><button type="button" data-w="2" aria-pressed="false">بِعَيْنِي</button><button type="button" data-w="3" aria-pressed="false">نُورَ</button><button type="button" data-w="4" aria-pressed="false">الشَّمْسِ</button></p>
+              <p class="demo__en"><button type="button" data-w="1" aria-pressed="false">I saw</button><button type="button" data-w="3" aria-pressed="false">the light of</button><button type="button" data-w="4" aria-pressed="false">the sun</button><button type="button" data-w="2" aria-pressed="false">with my own eyes</button></p>
+            </div>
+            <span class="demo__hint">Tap a word to find its match.</span>
+          </div>
           <h3>Versed</h3>
           <p>Read a book in its own language with the translation beside it, and hear it read aloud while each word lights up.</p>
           <a href="https://versed.page" rel="noopener">Read on versed.page</a>
         </div>
       </div>
 
-      <div class="shots">
-        <div class="app">
-          <img src="img/apps/ropeback.jpg" width="1440" height="960" loading="lazy" alt="Ropeback's home page, with a box to describe the page you want made">
-          <h3>Ropeback</h3>
-          <p>Make a website or a small tool with AI, and get help from a person when you're stuck or want it to last.</p>
-          <a href="https://ropeback.com" rel="noopener">Make something on ropeback.com</a>
-        </div>
-        <div class="app">
-          <img src="img/apps/quran-sight.jpg" width="800" height="600" loading="lazy" alt="Quran Sight: the whole Quran as one spiral of dots, with a search box beside it">
-          <h3>Quran Sight</h3>
-          <p>See the whole Quran on one spiral. Type a word like qalb (heart) and see every place it falls.</p>
-          <a href="https://quran.adab.studio" rel="noopener">Open Quran Sight</a>
-        </div>
-      </div>
-
       <ul class="rows">
-        <li><h3>Cursive</h3><p>Write with AI and always see which words are yours.</p><div class="links"><a href="https://cursivegpt.com" rel="noopener">cursivegpt.com</a></div></li>
         <li><h3>Parliaments</h3><p>Ask one question to a room of AI characters and listen to them answer each other.</p><div class="links"><a href="https://parliaments.ai" rel="noopener">parliaments.ai</a></div></li>
-        <li><h3>Sourced</h3><p>See what an AI thinks it knows about you, and correct it.</p><div class="links"><a href="https://sourced.adab.studio" rel="noopener">sourced.adab.studio</a></div></li>
+        <li><h3>Quran Sight</h3><p>See the whole Quran on one spiral. Type a word like qalb (heart) and see every place it falls.</p><div class="links"><a href="https://quran.adab.studio" rel="noopener">quran.adab.studio</a></div></li>
+        <li><h3>Throughline</h3><p>Write one sentence at a time, and say what each one is there to do.</p><div class="links"><a href="https://write.adab.studio" rel="noopener">write.adab.studio</a></div></li>
       </ul>
       <p class="after"><a href="tools/">See all the apps</a></p>
     </div>
@@ -108,7 +113,7 @@
 
   <section class="section" id="past" aria-labelledby="past-h" style="padding-top:0">
     <div class="wrap">
-      <div class="section-head"><h2 id="past-h">Things I made before</h2></div>
+      <div class="section-head"><h2 id="past-h">Past projects</h2></div>
       <ul class="wall">
         <li><img src="img/past/fikra-space.jpg" width="960" height="724" loading="lazy" alt="A group of people watching a 3D printer being set up at Fikra Space"><p><b>Fikra Space</b>, the first hackerspace in Baghdad</p></li>
         <li><img src="img/past/poc21.jpg" width="1200" height="800" loading="lazy" alt="A wooden dome and a small wind turbine in a field"><p><b>POC21</b>, five weeks of building for sustainable living near Paris</p></li>
@@ -118,20 +123,34 @@
     </div>
   </section>
 
+  <section class="section" id="shop" aria-labelledby="shop-h" style="padding-top:0">
+    <div class="wrap split">
+      <h2 id="shop-h">Our perfume shop</h2>
+      <div class="prose">
+        <p>Nur is our small shop in Lille for perfume oils, with scents like Lebanese amber, sandalwood and a rose spray for prayer rugs. <a href="https://www.etsy.com/shop/NurCreativeStudio" rel="noopener">Visit Nur on Etsy</a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="letters section" id="letters" aria-labelledby="letters-h">
     <div class="wrap split">
-      <h2 id="letters-h">Can I write to you?</h2>
-      <div>
-        <!-- This sentence is what people agree to, and it is stored with their yes: keep it word for word the same as LETTERS in versed-app/api/_handlers/keep-in-touch.ts -->
-        <p>I'd love to write to you every once in a while with what I'm making, what I'm learning and how life is going. Would that be ok with you? Sometimes I'll share something I made that costs money, and I'll always say so when I do. You can tell me to stop any time.</p>
-        <form novalidate>
+      <h2 id="letters-h">Let's stay in touch</h2>
+      <!-- Each choice's sentence is what people agree to, and it is stored with their yes: keep every one word for word the same as PROMISES in versed-app/api/_handlers/keep-in-touch.ts -->
+      <form novalidate>
+        <fieldset>
+          <legend>What would you like?</legend>
+          <label><input type="radio" name="source" value="bilalghalib" checked><span><b>Hear from you</b><span class="promise">I'd love to write to you every once in a while with what I'm making, what I'm learning and how life is going. Would that be ok with you? Sometimes I'll share something I made that costs money, and I'll always say so when I do. You can tell me to stop any time.</span></span></label>
+          <label><input type="radio" name="source" value="bilalghalib-together"><span><b>Make something together</b><span class="promise">I'd love to hear what you're thinking of. Leave me your email and I'll write to you about it.</span></span></label>
+          <label><input type="radio" name="source" value="bilalghalib-work"><span><b>Offer you work</b><span class="promise">If you have a job, a course or a project for me, leave me your email and I'll write to you about it.</span></span></label>
+        </fieldset>
+        <div class="send">
           <input type="email" name="email" aria-label="Your email" placeholder="Your email" maxlength="200" autocomplete="email" inputmode="email" required>
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <button class="btn" type="submit">Yes, write to me</button>
-        </form>
-        <p class="said" role="status"></p>
+        </div>
         <p class="small">I only use your email to write to you. <a href="https://www.versed.page/privacy" rel="noopener">Privacy</a></p>
-      </div>
+      </form>
+      <p class="said" role="status"></p>
     </div>
   </section>
 </main>
@@ -160,6 +179,6 @@
     <p class="legal">&copy; 2026 Bilal Ghalib, Adab Studio, Lille</p>
   </div>
 </footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=2"></script>
 </body>
 </html>

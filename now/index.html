@@ -14,8 +14,8 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://bilalghalib.com/now/">
-<link rel="preload" href="../assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="preload" href="../assets/fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 <!-- Visit counts (Umami on our own server, no cookies). -->
 <script defer src="https://stats.bilalghalib.com/script.js" data-website-id="c8f47d2f-7478-4381-b7c6-b4f491d2e27b" data-domains="bilalghalib.com,www.bilalghalib.com,bilalghalib.77-216-175-84.sslip.io" data-exclude-hash="true"></script>
@@ -53,18 +53,23 @@
 
   <section class="letters section" id="letters" aria-labelledby="letters-h">
     <div class="wrap split">
-      <h2 id="letters-h">Can I write to you?</h2>
-      <div>
-        <!-- This sentence is what people agree to, and it is stored with their yes: keep it word for word the same as LETTERS in versed-app/api/_handlers/keep-in-touch.ts -->
-        <p>I'd love to write to you every once in a while with what I'm making, what I'm learning and how life is going. Would that be ok with you? Sometimes I'll share something I made that costs money, and I'll always say so when I do. You can tell me to stop any time.</p>
-        <form novalidate>
+      <h2 id="letters-h">Let's stay in touch</h2>
+      <!-- Each choice's sentence is what people agree to, and it is stored with their yes: keep every one word for word the same as PROMISES in versed-app/api/_handlers/keep-in-touch.ts -->
+      <form novalidate>
+        <fieldset>
+          <legend>What would you like?</legend>
+          <label><input type="radio" name="source" value="bilalghalib" checked><span><b>Hear from you</b><span class="promise">I'd love to write to you every once in a while with what I'm making, what I'm learning and how life is going. Would that be ok with you? Sometimes I'll share something I made that costs money, and I'll always say so when I do. You can tell me to stop any time.</span></span></label>
+          <label><input type="radio" name="source" value="bilalghalib-together"><span><b>Make something together</b><span class="promise">I'd love to hear what you're thinking of. Leave me your email and I'll write to you about it.</span></span></label>
+          <label><input type="radio" name="source" value="bilalghalib-work"><span><b>Offer you work</b><span class="promise">If you have a job, a course or a project for me, leave me your email and I'll write to you about it.</span></span></label>
+        </fieldset>
+        <div class="send">
           <input type="email" name="email" aria-label="Your email" placeholder="Your email" maxlength="200" autocomplete="email" inputmode="email" required>
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <button class="btn" type="submit">Yes, write to me</button>
-        </form>
-        <p class="said" role="status"></p>
+        </div>
         <p class="small">I only use your email to write to you. <a href="https://www.versed.page/privacy" rel="noopener">Privacy</a></p>
-      </div>
+      </form>
+      <p class="said" role="status"></p>
     </div>
   </section>
 </main>
@@ -93,6 +98,6 @@
     <p class="legal">&copy; 2026 Bilal Ghalib, Adab Studio, Lille</p>
   </div>
 </footer>
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js?v=2"></script>
 </body>
 </html>

@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apps by Bilal Ghalib</title>
-<meta name="description" content="Every tool Bilal Ghalib is making, with a picture, what it does, why he made it, what it shares with the others, and where to get the code.">
+<meta name="description" content="Every tool Bilal Ghalib is making, with a picture of it in use, what it does and why he made it.">
 <meta name="robots" content="index, follow, noai, noimageai">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Apps by Bilal Ghalib">
-<meta property="og:description" content="Every tool Bilal Ghalib is making, with a picture, what it does, why he made it, what it shares with the others, and where to get the code.">
+<meta property="og:description" content="Every tool Bilal Ghalib is making, with a picture of it in use, what it does and why he made it.">
 <meta property="og:image" content="https://bilalghalib.com/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://bilalghalib.com/tools/">
-<link rel="preload" href="../assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="preload" href="../assets/fonts/alegreya-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
 <!-- Visit counts (Umami on our own server, no cookies). -->
 <script defer src="https://stats.bilalghalib.com/script.js" data-website-id="c8f47d2f-7478-4381-b7c6-b4f491d2e27b" data-domains="bilalghalib.com,www.bilalghalib.com,bilalghalib.77-216-175-84.sslip.io" data-exclude-hash="true"></script>
@@ -43,105 +43,89 @@
         <h1 id="tools-h">Apps</h1>
         <p>Everything I'm making at Adab Studio, with what each one does and why I made it.</p>
       </div>
-      <ul class="tools">
-        <li class="tool" id="versed">
-          <a class="tool__shot" href="https://versed.page" rel="noopener"><img src="../img/apps/versed.jpg" alt="The Versed front page" width="1440" height="960" loading="lazy"></a>
-          <div class="tool__body">
-            <h3>Versed</h3>
-            <p>Read a book in the original, follow a translation, and listen along, with each word lit up as it's spoken. Seventeen thousand books, in Arabic and English and more.</p>
-            <p class="tool__why">Good books in another language should be open to everyone, not only to people who already read that language well.</p>
-            <div class="uses">Uses <a href="#read">Versed PDF</a></div>
-            <div class="tool__links"><a href="https://versed.page" rel="noopener">versed.page</a><span class="muted">Code not public yet</span></div>
-          </div>
-        </li>
-        <li class="tool" id="cursive">
-          <a class="tool__shot" href="https://cursivegpt.com" rel="noopener"><img src="../img/apps/cursive.jpg" alt="The Cursive front page" width="800" height="600" loading="lazy"></a>
-          <div class="tool__body">
-            <h3>Cursive</h3>
-            <p>A place to write with AI. You ask, follow a source, and write the rest yourself, and Cursive keeps how each page was made.</p>
-            <p class="tool__why">So when someone asks whether you did the work, the page can answer for you.</p>
-            <div class="uses">Uses <a href="#sourced">Sourced</a></div>
-            <div class="tool__links"><a href="https://cursivegpt.com" rel="noopener">cursivegpt.com</a><span class="muted">Code not public yet</span></div>
-          </div>
-        </li>
+      <ul class="tools tools--main">
         <li class="tool" id="sourced">
-          <a class="tool__shot" href="https://sourced.adab.studio" rel="noopener"><img src="../img/apps/sourced.jpg" alt="The Sourced front page" width="800" height="600" loading="lazy"></a>
+          <a class="tool__shot" href="https://sourced.adab.studio" rel="noopener"><img src="../img/apps/sourced.jpg" alt="A message in Sourced beside what an AI guessed from it, marked as a guess, not reviewed" width="1200" height="800" loading="lazy"></a>
           <div class="tool__body">
             <h3>Sourced</h3>
             <p>Shows you what an AI thinks it knows about you, in your own quoted words, so you can fix it and choose which apps may use it.</p>
             <p class="tool__why">Every AI chat guesses who you are. You should be able to see those guesses and have the last word.</p>
-            <div class="uses">Uses <a href="#record">Sourced core</a></div>
-            <div class="tool__links"><a href="https://sourced.adab.studio" rel="noopener">sourced.adab.studio</a><span class="muted">Code not public yet</span></div>
+            <div class="tool__links"><a href="https://sourced.adab.studio" rel="noopener">sourced.adab.studio</a></div>
           </div>
         </li>
-        <li class="tool" id="parliaments">
-          <a class="tool__shot" href="https://parliaments.ai" rel="noopener"><img src="../img/apps/parliaments.jpg" alt="The Parliaments front page" width="800" height="600" loading="lazy"></a>
+        <li class="tool" id="cursive">
+          <a class="tool__shot" href="https://cursivegpt.com" rel="noopener"><img src="../img/apps/cursive.jpg" alt="Cursive's radar: four sources set around the writer's main idea, closer when they matter more, coloured by whether they support it" width="1200" height="800" loading="lazy"></a>
           <div class="tool__body">
-            <h3>Parliaments</h3>
-            <p>Put one question to a room of AI characters. They take turns, answer each other, and quote you exactly, and you keep what's useful.</p>
-            <p class="tool__why">A hard decision goes better when you hear it from many sides before you choose.</p>
-            <div class="uses">Uses <a href="#record">Sourced core</a></div>
-            <div class="tool__links"><a href="https://parliaments.ai" rel="noopener">parliaments.ai</a><span class="muted">Code not public yet</span></div>
-          </div>
-        </li>
-        <li class="tool" id="throughline">
-          <a class="tool__shot" href="https://write.adab.studio" rel="noopener"><img src="../img/apps/throughline.jpg" alt="The Throughline front page" width="1440" height="960" loading="lazy"></a>
-          <div class="tool__body">
-            <h3>Throughline</h3>
-            <p>Write one sentence at a time. Beside each sentence you say what it is there to do, and under it you put the exact words of any source it rests on. Readers can open any sentence to see both.</p>
-            <p class="tool__why">I wanted a way to build a piece of writing on purpose, sentence by sentence, and let readers check it.</p>
-            <div class="uses">Uses <a href="#record">Sourced core</a></div>
-            <div class="tool__links"><a href="https://write.adab.studio" rel="noopener">Open it</a><span class="muted">Code not public yet</span></div>
-          </div>
-        </li>
-        <li class="tool" id="quran">
-          <a class="tool__shot" href="https://quran.adab.studio" rel="noopener"><img src="../img/apps/quran-sight.jpg" alt="The Quran Sight front page" width="800" height="600" loading="lazy"></a>
-          <div class="tool__body">
-            <h3>Quran Sight</h3>
-            <p>The whole Quran on one spiral, from al-Fatiha at the centre to an-Nas at the edge. Type a word like qalb and see every place it falls.</p>
-            <p class="tool__why">To see the whole Quran at once, and how and where things are placed in it.</p>
-            <div class="uses">Stands on its own</div>
-            <div class="tool__links"><a href="https://quran.adab.studio" rel="noopener">Open it</a><a href="https://github.com/bilalghalib/quran-sight" rel="noopener">Get the code</a></div>
+            <h3>Cursive</h3>
+            <p>A place to write with AI. You ask, follow a source, and write the rest yourself, and Cursive keeps how each page was made.</p>
+            <p class="tool__why">So when someone asks whether you did the work, the page can answer for you.</p>
+            <div class="tool__links"><a href="https://cursivegpt.com" rel="noopener">cursivegpt.com</a></div>
           </div>
         </li>
         <li class="tool" id="ropeback">
-          <a class="tool__shot" href="https://ropeback.com" rel="noopener"><img src="../img/apps/ropeback.jpg" alt="The Ropeback front page" width="1440" height="960" loading="lazy"></a>
+          <a class="tool__shot" href="https://ropeback.com" rel="noopener"><img src="../img/apps/ropeback.jpg" alt="A night radio station's website called Moon Dial, made in Ropeback" width="1200" height="800" loading="lazy"></a>
           <div class="tool__body">
             <h3>Ropeback</h3>
             <p>A room where people make websites and small tools with AI together. If you get stuck, or want to make it last, a person is there to help.</p>
             <p class="tool__why">Anyone can snap software now, the way we snap photos. Some of it needs a person who will stand behind it, and the room is where people learn from each other.</p>
-            <div class="uses">Uses <a href="#record">Sourced core</a></div>
-            <div class="tool__links"><a href="https://ropeback.com" rel="noopener">ropeback.com</a><span class="muted">Code not public yet</span></div>
+            <div class="tool__links"><a href="https://ropeback.com" rel="noopener">ropeback.com</a></div>
+          </div>
+        </li>
+        <li class="tool" id="versed">
+          <a class="tool__shot" href="https://versed.page" rel="noopener"><img src="../img/apps/versed.jpg" alt="One page of a traveller's book in Versed, in English, French and Arabic side by side" width="1200" height="800" loading="lazy"></a>
+          <div class="tool__body">
+            <h3>Versed</h3>
+            <p>Read a book in the original, follow a translation, and listen along, with each word lit up as it's spoken. Seventeen thousand books, in Arabic and English and more.</p>
+            <p class="tool__why">Good books in another language should be open to everyone, not only to people who already read that language well.</p>
+            <div class="tool__links"><a href="https://versed.page" rel="noopener">versed.page</a><a href="../papers/reader-demo/">Versed inside a web page</a></div>
+          </div>
+        </li>
+      </ul>
+      <h2 class="t-h3 more">More apps</h2>
+      <ul class="tools">
+        <li class="tool" id="parliaments">
+          <a class="tool__shot" href="https://parliaments.ai" rel="noopener"><img src="../img/apps/parliaments.jpg" alt="A room in Parliaments, where a character called Red quotes what the person said about their mother in Cairo" width="1200" height="800" loading="lazy"></a>
+          <div class="tool__body">
+            <h3>Parliaments</h3>
+            <p>Put one question to a room of AI characters. They take turns, answer each other, and quote you exactly, and you keep what's useful.</p>
+            <p class="tool__why">A hard decision goes better when you hear it from many sides before you choose.</p>
+            <div class="tool__links"><a href="https://parliaments.ai" rel="noopener">parliaments.ai</a></div>
+          </div>
+        </li>
+        <li class="tool" id="throughline">
+          <a class="tool__shot" href="https://write.adab.studio" rel="noopener"><img src="../img/apps/throughline.jpg" alt="A highlighted sentence in Throughline, opened to show what it is there to do" width="1200" height="800" loading="lazy"></a>
+          <div class="tool__body">
+            <h3>Throughline</h3>
+            <p>Write one sentence at a time. Beside each sentence you say what it is there to do, and under it you put the exact words of any source it rests on. Readers can open any sentence to see both.</p>
+            <p class="tool__why">I wanted a way to build a piece of writing on purpose, sentence by sentence, and let readers check it.</p>
+            <div class="tool__links"><a href="https://write.adab.studio" rel="noopener">Open it</a></div>
+          </div>
+        </li>
+        <li class="tool" id="quran">
+          <a class="tool__shot" href="https://quran.adab.studio" rel="noopener"><img class="is-pale" src="../img/apps/quran-sight.jpg" alt="The Quran as one long spiral, with a red dot everywhere the word qalb falls" width="1200" height="800" loading="lazy"></a>
+          <div class="tool__body">
+            <h3>Quran Sight</h3>
+            <p>The whole Quran on one spiral, from al-Fatiha at the centre to an-Nas at the edge. Type a word like qalb and see every place it falls.</p>
+            <p class="tool__why">To see the whole Quran at once, and how and where things are placed in it.</p>
+            <div class="tool__links"><a href="https://quran.adab.studio" rel="noopener">Open it</a><a href="https://github.com/bilalghalib/quran-sight" rel="noopener">Get the code</a></div>
           </div>
         </li>
         <li class="tool" id="fyp">
-          <a class="tool__shot" href="https://discover-together-crsli.vercel.app" rel="noopener"><img src="../img/apps/find-your-people.jpg" alt="The Find Your People front page" width="800" height="600" loading="lazy"></a>
+          <a class="tool__shot" href="https://discover-together-crsli.vercel.app" rel="noopener"><img src="../img/apps/find-your-people.jpg" alt="Find Your People listing two groups near a school that might help with a garden" width="1200" height="800" loading="lazy"></a>
           <div class="tool__body">
             <h3>Find Your People</h3>
             <p>Ask the people around you a question. Small models on your own devices notice when someone might be able to help, and you only connect when both of you say yes.</p>
             <p class="tool__why">The help you need is often a few doors away, and finding it shouldn't mean giving your life to a platform. We're trying it with a school.</p>
-            <div class="uses">Uses <a href="#record">Sourced core</a></div>
-            <div class="tool__links"><a href="https://discover-together-crsli.vercel.app" rel="noopener">Try the demo</a><span class="muted">Code not public yet</span></div>
+            <div class="tool__links"><a href="https://discover-together-crsli.vercel.app" rel="noopener">Try the demo</a></div>
           </div>
         </li>
         <li class="tool" id="guidemyscreen">
-          <a class="tool__shot" href="https://guidemyscreen.com" rel="noopener"><img src="../img/apps/guidemyscreen.jpg" alt="The GuideMyScreen front page" width="800" height="600" loading="lazy"></a>
+          <a class="tool__shot" href="https://guidemyscreen.com" rel="noopener"><img src="../img/apps/guidemyscreen.jpg" alt="GuideMyScreen pointing at the paperclip, on step two of sending a report" width="1200" height="800" loading="lazy"></a>
           <div class="tool__body">
             <h3>GuideMyScreen</h3>
             <p>Say what you want to do on your computer, and it shows you each step on your own screen and explains why. When it's fiddly, it does the clicks while you watch, and nothing is sent or paid without your yes.</p>
             <p class="tool__why">So someone who finds computers hard can learn as they go, with their family one button away.</p>
-            <div class="uses">Stands on its own</div>
-            <div class="tool__links"><a href="https://guidemyscreen.com" rel="noopener">guidemyscreen.com</a><span class="muted">Code not public yet</span></div>
-          </div>
-        </li>
-        <li class="tool" id="versed-reader">
-          <a class="tool__shot" href="../papers/reader-demo/" rel="noopener"><img src="../img/apps/versed-reader.jpg" alt="The Versed reader for web pages front page" width="800" height="600" loading="lazy"></a>
-          <div class="tool__body">
-            <h3>Versed reader for web pages</h3>
-            <p>Puts a Versed book on any web page. It reads aloud with each word lit up, you can tap a sentence to jump there, and you can mark the places where you got confused or had an idea.</p>
-            <p class="tool__why">I want people to be able to listen to my essays where they find them, and show me where they got lost.</p>
-            <div class="uses">Uses <a href="#versed">Versed</a></div>
-            <div class="tool__links"><a href="../papers/reader-demo/" rel="noopener">See the demo</a><span class="muted">Code not public yet</span></div>
+            <div class="tool__links"><a href="https://guidemyscreen.com" rel="noopener">guidemyscreen.com</a></div>
           </div>
         </li>
       </ul>
@@ -182,6 +166,6 @@
     <p class="legal">&copy; 2026 Bilal Ghalib, Adab Studio, Lille</p>
   </div>
 </footer>
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js?v=2"></script>
 </body>
 </html>
