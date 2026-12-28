@@ -7,7 +7,11 @@
  * Attributes on the element
  *   data-versed-src      a file baked by tools/versed_embed_bake.py (words, timings, audio addresses)
  *   data-versed-book     a public book id, read live from the Versed API when no file is given
- *                        (works only on sites the API allows; versed.page today)
+ *                        (works only on sites the API allows: versed.page and bilalghalib.com).
+ *                        Use this, not a file, for a book whose audio addresses expire
+ *   data-versed-voice    with data-versed-book: the voice_model_id of the narration to play (default voice if absent)
+ *   data-versed-companion  a BookCompanion file (the shape in src/lib/companion/companion.ts): stops in the text
+ *                        where the reader says what they think before the prepared notes are shown
  *   data-versed-size     small (one sentence at a time), medium (a scrolling window) or big (whole text, the default)
  *   data-versed-summary  a short overview shown above the text (or "summary" in the baked file)
  *   data-versed-slug     the public reader slug, for the Continue in Versed link
@@ -16,8 +20,9 @@
  *                        marks stay in the visitor's browser
  *   data-versed-marks    address of other readers' marks (GET, JSON list); defaults to the inbox + ?book=<id>
  *
- * A baked file may have no audio (a Throughline piece, read silently): then there is no Listen button, and
- * when the file carries "link" the last button opens that address instead of Versed.
+ * Several languages: pages in the baked file may carry `lang` and `label` ({ lang: "fr", label: "Français", … }).
+ * Give every language the same blocks in the same order. The reader then offers a choice of language, all of
+ * them side by side, and all of them read one after another. A file without `lang` looks as it always has.
  *
  * A mark is { kind: confused|interesting|idea|pushback, sentence, sentence_end, page, passage,
  * text, note?, name? }. The embed keeps no account and sets no cookie, and sends nothing
@@ -25,6 +30,8 @@
  *
  * The page it sits in can listen: the element fires versed:sentence, versed:ask,
  * versed:return and versed:mark, each with { index, text, page, passage } (and kind for a mark).
+ * versed:listen fires with { lang, percent }: 0 when a language is first played, then 25, 50, 75 and 100 as that much
+ * of its recording has really been played (skipping ahead does not count). Each once per visit to the page.
  */
 (function () {
   'use strict';
@@ -40,7 +47,7 @@
   };
   // kind: [button label, needs the reader's own words first, prompt for those words]
   var KINDS = {
-    confused: ['Confused here', false, 'What lost you? (optional)'],
+    confused: ['Confused', false, 'What lost you? (optional)'],
     interesting: ['Interesting', false, 'What caught you? (optional)'],
     idea: ['I have an idea', true, 'Your idea, in a line or two'],
     pushback: ['I disagree', true, 'What do you think instead?']
@@ -55,9 +62,37 @@
     '.sum{margin:0 0 1em;padding:.8em 1em;border-inline-start:3px solid var(--a);background:color-mix(in srgb,currentColor 5%,transparent);border-radius:0 10px 10px 0}',
     '.map{position:relative;height:14px;margin:0 0 1em;border-radius:7px;background:color-mix(in srgb,currentColor 8%,transparent);cursor:pointer}',
     '.map i{position:absolute;top:2px;bottom:2px;width:4px;margin-left:-2px;border-radius:2px;background:var(--c)}',
-    '.map b{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:currentColor;border-radius:1px}',
+    '.key{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-.4em 0 1em;font-size:.8em;opacity:.8}','.key span::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--c);margin-inline-end:.4em}','.map b{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:currentColor;border-radius:1px}',
+    // the player above the text: the one thing to press first
+    '.top{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 18px;margin:0 0 1.4em}',
+    '.small .top{display:none}',
+    'button.go{border:0;border-radius:999px;padding:0 6px 0 0;gap:14px;font-weight:600;font-size:1.15em;min-height:64px}',
+    'button.go .disc{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--a);color:#fff;transition:filter .15s}',
+    'button.go:hover .disc{filter:brightness(1.12)}',
+    'button.go .lab{min-width:3.4em;text-align:start}',
+    'button.go .disc svg{width:28px;height:28px}',
+    '.play svg{width:14px;height:14px;margin-inline-end:.45em}',
+    'svg{fill:currentColor;flex:none}',
+    '.seek{display:flex;align-items:center;gap:12px;font-size:.85em;font-variant-numeric:tabular-nums}',
+    '.seek input{flex:1;min-width:0;width:auto;height:44px;margin:0;padding:0;border:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none;--track:linear-gradient(to right,var(--a) var(--p,0%),color-mix(in srgb,currentColor 22%,transparent) var(--p,0%))}',
+    '.seek input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--track)}',
+    '.seek input::-moz-range-track{height:6px;border-radius:3px;background:var(--track)}',
+    '.seek input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:currentColor}',
+    '.seek input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:currentColor}',
+    '.seek span{white-space:nowrap;opacity:.85}',
     '.text{line-height:1.7}',
     '.text p,.text h2,.text h3{margin:0 0 1.1em}',
+    // several languages: one shown at a time, or each paragraph beside its translations
+    '.langs{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 1.4em}',
+    '.langs>div{display:flex;flex-wrap:wrap;gap:8px}',
+    '.langs button{font-size:.85em;min-height:44px;border-color:color-mix(in srgb,currentColor 35%,transparent)}',
+    '.langs button:hover{border-color:currentColor}',
+    '.langs button[aria-pressed="true"]{background:var(--a);border-color:var(--a);color:#fff}',
+    '.text :lang(ar){font-family:var(--versed-ar-font,Amiri,"Geeza Pro","Noto Naskh Arabic",serif);font-size:1.25em;line-height:1.9}',
+    '.wrap.split{max-width:none}','.split .text :lang(ar){font-size:1.15em;line-height:1.7}',
+    '.split .text{container-type:inline-size}',
+    '.split .par{display:grid;gap:0 28px;padding-top:1.1em;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}',
+    '@container (min-width:720px){.par{grid-template-columns:repeat(var(--n),minmax(0,1fr));font-size:.9em}}',
     '.text h2{font-size:1.35em;line-height:1.25}.text h3{font-size:1.15em;line-height:1.3}',
     '.s{cursor:pointer;border-radius:4px;padding:.12em 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}',
     '.s:hover{background:color-mix(in srgb,currentColor 6%,transparent)}',
@@ -70,13 +105,15 @@
     '.n{font-size:.72em;vertical-align:super;line-height:0;margin-inline:.15em;padding:.1em .45em;border-radius:999px;background:color-mix(in srgb,currentColor 12%,transparent);cursor:pointer;font-weight:600}',
     '.w.on{background:color-mix(in srgb,var(--a) 32%,transparent);border-radius:3px;box-shadow:0 0 0 2px color-mix(in srgb,var(--a) 32%,transparent)}',
     // sizes
-    '.small .text{font-size:1.2em;line-height:1.5;min-height:4.5em}',
-    '.small .text .s:not(.cur),.small .text p:not(:has(.cur)),.small .text h2:not(:has(.cur)),.small .text h3:not(:has(.cur)),.small .n{display:none}',
+    '.small .text{font-size:1.08em;line-height:1.6;min-height:7.5em}',
+    '.small .text .s:not(.cur):not(.near),.small .text p:not(:has(.cur,.near)),.small .text h2:not(:has(.cur,.near)),.small .text h3:not(:has(.cur,.near)),.small .n{display:none}','.small .s.near{opacity:.55}','.small .text p:has(.cur,.near),.small .text h2:has(.cur,.near),.small .text h3:has(.cur,.near){display:inline}',
     '.small .text p,.small .text h2,.small .text h3{margin:0;font-size:1em;font-weight:inherit}',
-    '.small .s.cur{background:none;cursor:default}',
+    '.small .s{cursor:pointer}',
     '.medium .text{max-height:19em;overflow:auto;padding-inline-end:.6em;overscroll-behavior:contain}',
     '.dock{position:sticky;bottom:12px;z-index:5;margin-top:1.2em;background:var(--bar);color:var(--bar-ink);border-radius:18px;padding:10px 12px;box-shadow:0 8px 30px rgba(0,0,0,.22);font-size:.92em;line-height:1.35}',
     '.small .dock,.medium .dock{position:static}',
+    // while the player above is in view the dock waits after the text, unless it has something to say
+    '.wrap:not(.away) .dock:not(:has(.panel:not([hidden]),[role=status]:not([hidden]))){position:static}',
     '.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}',
     '.grow{flex:1 1 auto}',
     'button,a.b{font:inherit;color:inherit;background:transparent;border:1px solid color-mix(in srgb,var(--bar-ink) 28%,transparent);border-radius:999px;padding:7px 13px;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:38px;display:inline-flex;align-items:center}',
@@ -84,7 +121,7 @@
     'button:focus-visible,a.b:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:2px}',
     'button.play{background:var(--a);border-color:var(--a);color:#fff;min-width:84px;justify-content:center;font-weight:600}',
     'button[aria-pressed="true"]{background:var(--bar-ink);color:var(--bar);border-color:var(--bar-ink)}',
-    'button.sq{padding:7px 10px}',
+    'button.sq{padding:7px 10px}','button.link{border-color:transparent;text-decoration:underline;opacity:.8;padding-inline:6px}',
     'button.k::before{content:"";width:.7em;height:.7em;border-radius:50%;background:var(--c);margin-inline-end:.5em}',
     '.panel{margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--bar-ink) 18%,transparent);display:grid;gap:8px}',
     '.panel[hidden],[hidden]{display:none!important}',
@@ -96,8 +133,15 @@
     'textarea,input{font:inherit;width:100%;padding:8px 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--bar-ink) 28%,transparent);background:color-mix(in srgb,var(--bar-ink) 8%,transparent);color:inherit}',
     'textarea{min-height:3.4em;resize:vertical}',
     '.msg{padding:1em 0;opacity:.75}',
+    '.stop,.cov{display:none}',
+    '.comp .cov{display:block;margin:-.4em 0 1em;font-size:.85em;opacity:.75}',
+    '.comp:not(.small) .stop{display:inline-block;font-size:.72em;font-weight:600;margin-inline:.4em;padding:.15em .7em;border-radius:999px;background:var(--a);color:#fff;cursor:pointer;vertical-align:.1em}',
+    '.stop.done{background:color-mix(in srgb,currentColor 14%,transparent);color:inherit}',
+    '.notes{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-height:14em;overflow:auto}',
+    '.notes b{display:block;font-size:.82em;opacity:.75;font-weight:600;margin-bottom:.15em}',
+    '.mineq{margin:0;padding:.5em .8em;border-inline-start:3px solid var(--a);background:color-mix(in srgb,var(--bar-ink) 8%,transparent);border-radius:0 8px 8px 0}',
     '.sm{display:none}',
-    '@media (max-width:560px){.dock{border-radius:14px;padding:8px}.hide-s,.grow,.lg{display:none}.sm{display:inline}.row{gap:6px}button,a.b{padding:6px 11px}button.play{min-width:76px}}',
+    '@media (max-width:560px){.top{grid-template-columns:minmax(0,1fr);justify-items:start;gap:2px}.seek{width:100%}.dock{border-radius:14px;padding:8px}.hide-s,.grow,.lg{display:none}.sm{display:inline}.row{gap:6px}button,a.b{padding:6px 11px}button.play{min-width:76px}}',
     '@media (prefers-reduced-motion:no-preference){.w{transition:background .08s}}'
   ].join('');
 
@@ -106,6 +150,17 @@
     if (cls) node.className = cls;
     if (text != null) node.textContent = text;
     return node;
+  }
+  function icon(playing) {
+    var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
+    path.setAttribute('d', playing ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 3.5v17l14-8.5z');
+    svg.appendChild(path);
+    return svg;
+  }
+  function clock(ms) {
+    var t = Math.round(ms / 1000), h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, sec = ('0' + t % 60).slice(-2);
+    return (h ? h + ':' + ('0' + m).slice(-2) : m) + ':' + sec;
   }
   function btn(cls, text) { var b = el('button', cls, text); b.type = 'button'; return b; }
   function two(node, long, short) {   // full label on a wide screen, short one on a phone
@@ -135,18 +190,22 @@
           words.push([word.text || '', t.start_ms, t.end_ms]);
         });
       });
-      if (words.length) blocks.push({ seq: block.sequence, type: block.block_type || 'paragraph', level: block.heading_level, words: words });
+      if (words.length) blocks.push({ id: block.id, seq: block.sequence, type: block.block_type || 'paragraph', level: block.block_type === 'heading' ? block.heading_level : null, words: words });
     });
     return blocks.length ? { page: pageNumber, audio: audio.audio_url, ms: audio.duration_ms, blocks: blocks } : null;
+  }
+
+  function livePage(bookId, n, voice) {
+    return fetch(ORIGIN + '/api/page-data?book_id=' + encodeURIComponent(bookId) + '&page_number=' + n + (voice ? '&voice_model_id=' + encodeURIComponent(voice) : ''))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (payload) { return payload && compactPage(n, payload); });
   }
 
   function loadLive(bookId, opts) {
     var pages = [];
     function next(n) {
-      return fetch(ORIGIN + '/api/page-data?book_id=' + encodeURIComponent(bookId) + '&page_number=' + n)
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (payload) {
-          var page = payload && compactPage(n, payload);
+      return livePage(bookId, n, opts.voice)
+        .then(function (page) {
           if (!page || n > 400) return pages;
           pages.push(page);
           return next(n + 1);
@@ -154,8 +213,18 @@
     }
     return next(1).then(function () {
       if (!pages.length) throw new Error('no public pages');
-      return { book_id: bookId, slug: opts.slug, title: opts.title || '', author: opts.author || '', pages: pages };
+      return { book_id: bookId, slug: opts.slug, title: opts.title || '', author: opts.author || '', pages: pages,
+        // An audio address can expire while the page is open, so the reader may ask for a new one.
+        freshAudio: function (n) { return livePage(bookId, n, opts.voice).then(function (page) { return page && page.audio; }); } };
     });
+  }
+
+  function getFile(url, ms) {
+    var stop = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (stop) stop.abort(); }, ms);
+    return fetch(url, stop ? { signal: stop.signal } : {})
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .finally(function () { clearTimeout(timer); });
   }
 
   function mount(host) {
@@ -168,8 +237,8 @@
     root.appendChild(msg);
 
     var load = data.versedSrc
-      ? fetch(data.versedSrc).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      : loadLive(data.versedBook, { slug: data.versedSlug, title: data.versedTitle, author: data.versedAuthor });
+      ? getFile(data.versedSrc, 6000).catch(function () { return getFile(data.versedSrc, 20000); })   // a stalled connection gets a second try
+      : loadLive(data.versedBook, { voice: data.versedVoice, slug: data.versedSlug, title: data.versedTitle, author: data.versedAuthor });
 
     load.then(function (book) { msg.remove(); build(host, root, book); }).catch(function () {
       msg.textContent = '';
@@ -188,6 +257,7 @@
     var mine = saved.marks || [], notes = saved.notes || {}, others = [];
     Object.keys(saved.confused || {}).forEach(function (i) { mine.push({ kind: 'confused', sentence: +i, sentence_end: +i }); });   // first version's shape
     var sentences = [], pageWords = [];   // pageWords[pageIdx] = timed words in order
+    var companion = null, compOn = false, units = [], unitAt = {}, progress = saved.units || {}, openUnit = null, resumeAt = -1;
     var cur = -1, onWord = null, away = null, mode = 'talk', lastScroll = 0, raf = 0, sel = null, kind = null;
     var audio = new Audio(); audio.preload = 'none';
     var loadedPage = -1;
@@ -197,21 +267,50 @@
     root.appendChild(wrap);
     var summary = data.versedSummary || book.summary;
     if (summary) wrap.appendChild(el('p', 'sum', summary));
+    var top = el('div', 'top');
+    var go = btn('go'), disc = el('span', 'disc'), goLabel = el('span', 'lab');
+    go.appendChild(disc); go.appendChild(goLabel); top.appendChild(go);
+    var seekRow = el('div', 'seek'), bar = el('input'), time = el('span');
+    bar.type = 'range'; bar.min = 0; bar.step = 100; bar.setAttribute('aria-label', 'Place in the recording');
+    seekRow.appendChild(bar); seekRow.appendChild(time); top.appendChild(seekRow);
+    // Where each page starts in the whole recording, in ms. Unknown lengths leave the button without a bar.
+    var total = 0, starts = book.pages.map(function (p) { var at = total; if (p.audio) total += p.ms || NaN; return at; });
+    top.hidden = !book.pages.some(function (p) { return p.audio; });
+    seekRow.hidden = !(total > 0);
+    if (total > 0) bar.max = total;
+    wrap.appendChild(top);
+    var langs = [], lang = null, cells = [], split = false, left = 0;   // left: languages still to read after this one
+    book.pages.forEach(function (p) { if (p.lang && !langs.some(function (l) { return l.id === p.lang; })) langs.push({ id: p.lang, label: p.label || p.lang }); });
+    var multi = langs.length > 1, langRow = el('div', 'langs'), pick = el('div'), views = el('div'), splitBtn, allBtn;
+    if (multi) {
+      pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'Language');
+      langs.forEach(function (l) { l.btn = btn(null, l.label); l.btn.lang = l.id; pick.appendChild(l.btn); });
+      splitBtn = btn(null, 'Side by side'); allBtn = btn(null, langs.length === 2 ? 'Hear both' : 'Hear all ' + (langs.length === 3 ? 'three' : langs.length));
+      splitBtn.setAttribute('aria-pressed', 'false'); allBtn.setAttribute('aria-pressed', 'false');
+      views.appendChild(splitBtn); views.appendChild(allBtn);
+      langRow.appendChild(pick); langRow.appendChild(views); wrap.appendChild(langRow);
+    }
+    var cov = el('p', 'cov'); wrap.appendChild(cov);
     var map = el('div', 'map'); map.setAttribute('aria-hidden', 'true'); map.title = 'Where readers left marks';
     wrap.appendChild(map);
+    var legend = el('div', 'key');
+    Object.keys(KINDS).forEach(function (id) { var k = el('span', null, KINDS[id][0]); k.style.setProperty('--c', 'var(--k-' + id + ')'); legend.appendChild(k); });
+    wrap.appendChild(legend);
 
     // ---- text -------------------------------------------------------------
     var text = el('div', 'text');
+    var rows = [], filled = {};   // several languages: one row per paragraph, one cell per language
     book.pages.forEach(function (page, pageIdx) {
       pageWords[pageIdx] = [];
       page.blocks.forEach(function (block) {
         var heading = block.type === 'heading' || block.level;
         var p = el(heading ? (block.level && block.level > 1 ? 'h3' : 'h2') : 'p');
         p.dir = 'auto';
+        if (page.lang) p.lang = page.lang;
         var sent = null;
         block.words.forEach(function (w, n) {
           if (!sent) {
-            sent = { i: sentences.length, pageIdx: pageIdx, page: page.page, seq: block.seq, block: p, el: el('span', 's'), words: [], start: null };
+            sent = { i: sentences.length, pageIdx: pageIdx, page: page.page, seq: block.seq, bid: block.id, block: p, el: el('span', 's'), words: [], start: null };
             sent.el.dataset.i = sent.i;
             sentences.push(sent);
             p.appendChild(sent.el);
@@ -226,7 +325,12 @@
           if (!last) (ends ? p : sent.el).appendChild(document.createTextNode(' '));
           if (ends) sent = null;
         });
-        text.appendChild(p);
+        if (multi) {
+          var at = filled[page.lang] = (filled[page.lang] || 0) + 1;
+          if (!rows[at - 1]) { rows[at - 1] = el('div', 'par'); rows[at - 1].style.setProperty('--n', langs.length); text.appendChild(rows[at - 1]); }
+          rows[at - 1].appendChild(p);
+          cells.push({ lang: page.lang, row: at, el: p });
+        } else text.appendChild(p);
       });
     });
     sentences.forEach(function (s) { s.text = s.words.map(function (w) { return w.el.textContent; }).join(' '); });
@@ -235,22 +339,17 @@
     // ---- dock -------------------------------------------------------------
     var dock = el('div', 'dock');
     var row = el('div', 'row');
-    var play = btn('play', 'Listen');
+    var play = btn('play');
     var back = btn('sq', '‹'); back.setAttribute('aria-label', 'Previous sentence');
     var fwd = btn('sq', '›'); fwd.setAttribute('aria-label', 'Next sentence');
     var speed = btn('sq hide-s', '1×'); speed.setAttribute('aria-label', 'Reading speed');
     var grow = btn('sq', ''); grow.setAttribute('aria-label', 'Show more or less of the text');
-    var askBtn = two(btn(), 'Ask about this', 'Ask'); askBtn.setAttribute('aria-expanded', 'false');
-    var markBtn = two(btn(), 'Mark this', 'Mark'); markBtn.setAttribute('aria-expanded', 'false');
-    var open = two(el('a', 'b'), 'Continue in Versed', 'Versed ↗'); open.target = '_blank'; open.rel = 'noopener';
-    [play, back, fwd, speed, grow, el('span', 'grow'), askBtn, markBtn, open].forEach(function (n) { row.appendChild(n); });
+    var askBtn = two(btn(), 'Ask an AI', 'Ask'); askBtn.setAttribute('aria-expanded', 'false');
+    var markBtn = btn(null, 'Mark'); markBtn.setAttribute('aria-label', 'Mark this sentence'); markBtn.setAttribute('aria-expanded', 'false');
+    var compBtn = btn(null, 'Companion'); compBtn.hidden = true; compBtn.setAttribute('aria-pressed', 'false'); compBtn.title = 'Stop at each passage and say what you think before seeing the notes';
+    var open = el('a', 'b', 'Versed ↗'); open.target = '_blank'; open.rel = 'noopener'; open.setAttribute('aria-label', 'Continue in Versed'); open.title = 'Continue in Versed';
+    [play, back, fwd, speed, grow, el('span', 'grow'), compBtn, askBtn, markBtn, open].forEach(function (n) { row.appendChild(n); });
     dock.appendChild(row);
-    var silent = !book.pages.some(function (p) { return p.audio; });
-    if (silent) play.hidden = speed.hidden = true;   // text only
-    if (book.link) {
-      open.textContent = '';
-      two(open, 'Open the full piece', 'Open ↗');
-    }
 
     function panel(children) { var p = el('div', 'panel'); p.hidden = true; children.forEach(function (c) { p.appendChild(c); }); dock.appendChild(p); return p; }
 
@@ -262,7 +361,11 @@
     });
     var aiRow = el('div', 'row');
     Object.keys(AIS).forEach(function (id) { var b = btn(id === 'claude' ? 'play' : null, 'Ask ' + AIS[id][0]); b.dataset.ai = id; aiRow.appendChild(b); });
-    var askPanel = panel([quote, modeRow, aiRow, el('p', 'small-t', 'This opens your own AI in a new tab with this sentence. The reader waits here until you come back. This site never sees what you type there.')]);
+    var ways = btn('link', 'Other ways to ask'); ways.setAttribute('aria-expanded', 'false');
+    aiRow.appendChild(ways);
+    modeRow.hidden = true;
+    ways.addEventListener('click', function () { modeRow.hidden = !modeRow.hidden; ways.setAttribute('aria-expanded', modeRow.hidden ? 'false' : 'true'); });
+    var askPanel = panel([aiRow, modeRow, el('p', 'small-t', 'Opens your own AI on this sentence, in a new tab. The reader waits for you here.')]);
 
     var note = el('textarea'); note.setAttribute('aria-label', 'What did you find?'); note.placeholder = 'A line for yourself, if you like';
     var carry = btn('play', 'Carry on');
@@ -287,13 +390,24 @@
     var write = el('div'); write.style.display = 'grid'; write.style.gap = '8px'; write.hidden = true;
     [say2, who, markRow].forEach(function (n) { write.appendChild(n); });
     var markInfo = el('p', 'small-t', data.versedInbox
-      ? 'Your mark goes to the author and shows on the map for other readers, with your name only if you give one.'
-      : 'Marks stay in this browser for now; they are not sent to the author yet.');
+      ? 'Marks go to the author and show on the map, with your name only if you give one.'
+      : 'Marks stay in this browser for now.');
     var speakInfo = el('p', 'small-t', 'Speaking uses your browser’s own dictation. In Chrome and Safari the audio goes to Google or Apple to be turned into text.'); speakInfo.hidden = true;
     var markPanel = panel([markQuote, kindRow, write, speakInfo, markInfo]);
 
     var seeTitle = el('p', 'status'), seeList = el('ul', 'others');
     var seePanel = panel([seeTitle, seeList]);
+
+    // companion stop: the question, the reader's own words, and only then the labelled notes
+    var uPrompt = el('p', 'status'), uMine = el('p', 'mineq'), uText = el('textarea'); uText.setAttribute('aria-label', 'What you think'); uText.placeholder = 'In your own words';
+    var uSay = btn('play', 'That\u2019s my answer'), uSpeak = btn(null, 'Speak it'), uSkip = btn('link', 'Skip'); uSpeak.hidden = !Speech;
+    var uWriteRow = el('div', 'row'); [uSay, uSpeak, uSkip].forEach(function (n) { uWriteRow.appendChild(n); });
+    var uWrite = el('div'); uWrite.style.display = 'grid'; uWrite.style.gap = '8px'; [uText, uWriteRow].forEach(function (n) { uWrite.appendChild(n); });
+    var uNotes = el('ul', 'notes'), uCheckQ = el('p', 'status'), uCheckBtn = btn(null, 'Show the answer'), uCheckA = el('p', 'mineq');
+    var uGo = btn('play', 'Carry on');
+    var uAfter = el('div'); uAfter.style.display = 'grid'; uAfter.style.gap = '8px'; [uNotes, uCheckQ, uCheckBtn, uCheckA, el('div', 'row')].forEach(function (n) { uAfter.appendChild(n); });
+    uAfter.lastChild.appendChild(uGo);
+    var unitPanel = panel([uPrompt, uMine, uWrite, uAfter]);
 
     var status = el('p', 'small-t'); status.setAttribute('role', 'status'); status.hidden = true; status.style.marginTop = '8px';
     dock.appendChild(status);
@@ -305,13 +419,48 @@
       if (extra) Object.keys(extra).forEach(function (k) { detail[k] = extra[k]; });
       host.dispatchEvent(new CustomEvent('versed:' + name, { bubbles: true, detail: detail }));
     }
-    function save() { store(key, { at: cur, marks: mine, notes: notes }); }
+    function save() { store(key, { at: cur, marks: mine, notes: notes, units: progress, cv: companion ? companion.version : saved.cv }); }
     function say(textValue) { status.textContent = textValue; status.hidden = !textValue; }
-    function playable(i) { var s = sentences[i]; return s && s.start != null && book.pages[s.pageIdx].audio; }
+    function langOf(i) { return sentences[i] && book.pages[sentences[i].pageIdx].lang; }
+    function playable(i) { var s = sentences[i]; return s && s.start != null && book.pages[s.pageIdx].audio && (!multi || langOf(i) === lang); }
     function seek(from, step) { for (var i = from; i >= 0 && i < sentences.length; i += step) if (playable(i)) return i; return -1; }
     function range() { return sel || { a: Math.max(cur, 0), b: Math.max(cur, 0) }; }
     function rangeText(r) { return sentences.slice(r.a, r.b + 1).map(function (s) { return s.text; }).join(' '); }
     function clean(m) { m.sentence = Math.max(0, Math.min(sentences.length - 1, m.sentence | 0)); m.sentence_end = Math.max(m.sentence, Math.min(sentences.length - 1, m.sentence_end == null ? m.sentence : m.sentence_end | 0)); return KINDS[m.kind] ? m : null; }
+
+    function showPlaying(on) {
+      [disc, play].forEach(function (n) { n.textContent = ''; n.appendChild(icon(on)); });
+      goLabel.textContent = on ? 'Pause' : 'Listen';
+      play.appendChild(document.createTextNode(goLabel.textContent));
+    }
+    var dragging = false;
+    function showTime(ms) {
+      if (seekRow.hidden) return;
+      if (!dragging) bar.value = ms;
+      bar.style.setProperty('--p', ms / total * 100 + '%');
+      time.textContent = clock(ms) + ' / ' + clock(total);
+      bar.setAttribute('aria-valuetext', clock(ms) + ' of ' + clock(total));
+    }
+
+    // The language being read. Each has its own recording, so the bar and the total follow it.
+    function setLang(id) {
+      if (!multi || id === lang) return;
+      lang = id; total = 0;
+      book.pages.forEach(function (p, n) { starts[n] = total; if (p.lang === id && p.audio) total += p.ms || NaN; });
+      seekRow.hidden = !(total > 0);
+      if (total > 0) bar.max = total;
+      langs.forEach(function (l) { l.btn.setAttribute('aria-pressed', l.id === id ? 'true' : 'false'); });
+      showCells();
+    }
+    function showCells() { cells.forEach(function (c) { c.el.hidden = !split && c.lang !== lang; }); }
+    // The same paragraph in another language.
+    function twin(i, id) {
+      var here = cells.filter(function (c) { return sentences[i] && c.el === sentences[i].block; })[0];
+      var there = cells.filter(function (c) { return c.lang === id && c.row === (here ? here.row : 1); })[0];
+      for (var n = 0; there && n < sentences.length; n++) if (sentences[n].block === there.el) return n;
+      return sentences.findIndex(function (s, n) { return langOf(n) === id; });
+    }
+    function hearAll(on) { left = on ? langs.length - 1 : 0; if (allBtn) allBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
 
     function setSize(next) {
       wrap.classList.remove(size); size = next; wrap.classList.add(size);
@@ -321,13 +470,14 @@
     // Redraw every mark: underlines on sentences, a count where other readers marked, ticks on the map.
     function paint() {
       var n = sentences.length, counts = {};
-      sentences.forEach(function (s) { s.el.className = 's' + (s.i === cur ? ' cur' : '') + (sel && s.i >= sel.a && s.i <= sel.b ? ' sel' : '') + (notes[s.i] ? ' noted' : ''); });
+      sentences.forEach(function (s) { s.el.className = 's' + (s.i === cur ? ' cur' : '') + (Math.abs(s.i - cur) === 1 ? ' near' : '') + (sel && s.i >= sel.a && s.i <= sel.b ? ' sel' : '') + (notes[s.i] ? ' noted' : ''); });
       Array.prototype.forEach.call(text.querySelectorAll('.n'), function (x) { x.remove(); });
+      map.hidden = legend.hidden = !(mine.length + others.length);   // nothing to show until someone has marked something
       map.textContent = '';
       mine.concat(others).forEach(function (m, idx) {
         for (var i = m.sentence; i <= m.sentence_end; i++) sentences[i].el.classList.add('m-' + m.kind);
         if (idx >= mine.length) counts[m.sentence_end] = (counts[m.sentence_end] || 0) + 1;
-        var tick = el('i'); tick.style.left = (n > 1 ? m.sentence / (n - 1) * 100 : 0) + '%'; tick.style.setProperty('--c', 'var(--k-' + m.kind + ')'); tick.dataset.i = m.sentence;
+        var tick = el('i'); tick.style.left = (n > 1 ? m.sentence / (n - 1) * 100 : 0) + '%'; tick.style.setProperty('--c', 'var(--k-' + m.kind + ')'); tick.dataset.i = m.sentence; tick.title = KINDS[m.kind][0];
         map.appendChild(tick);
       });
       Object.keys(counts).forEach(function (i) {
@@ -339,13 +489,15 @@
 
     function setCurrent(i, quiet) {
       if (i === cur || !sentences[i]) return;
-      if (sentences[cur]) sentences[cur].el.classList.remove('cur');
+      [cur - 1, cur, cur + 1].forEach(function (n) { if (sentences[n]) sentences[n].el.classList.remove('cur', 'near'); });
       cur = i;
+      if (audio.paused && !dragging && sentences[i].start != null) showTime(i ? starts[sentences[i].pageIdx] + sentences[i].start : 0);
+      [i - 1, i + 1].forEach(function (n) { if (sentences[n]) sentences[n].el.classList.add('near'); });
       var s = sentences[i];
       s.el.classList.add('cur');
       quote.textContent = s.text;
       var here = map.querySelector('b'); if (here) here.style.left = (sentences.length > 1 ? i / (sentences.length - 1) * 100 : 0) + '%';
-      open.href = book.link ? book.link : slug
+      open.href = slug
         ? ORIGIN + '/read/' + slug + '/' + s.page + '?passage=' + s.seq
         : ORIGIN + '/listen?bookId=' + book.book_id + '&page=' + s.page + '&passage=' + s.seq;
       if (!quiet) { save(); emit('sentence', s); }
@@ -367,6 +519,7 @@
       raf = 0;
       if (audio.paused) return;
       var words = pageWords[loadedPage] || [], t = audio.currentTime * 1000, lo = 0, hi = words.length - 1, hit = -1;
+      if (!dragging) showTime(starts[loadedPage] + t);
       while (lo <= hi) { var mid = (lo + hi) >> 1; if (words[mid].s <= t) { hit = mid; lo = mid + 1; } else hi = mid - 1; }
       var word = hit >= 0 ? words[hit] : null;
       if (word !== onWord) {
@@ -374,19 +527,27 @@
         onWord = word;
         if (word) {
           word.el.classList.add('on');
-          if (word.sent !== cur) { setCurrent(word.sent); follow(sentences[word.sent]); }
+          if (word.sent !== cur) {
+            var due = compOn && word.sent === cur + 1 ? unitAt[cur] : null;
+            if (due && prog(due).phase !== 'revealed') {   // the passage is over: stop and ask before reading on
+              audio.pause(); word.el.classList.remove('on'); onWord = null; resumeAt = word.sent; showUnit(due); return;
+            }
+            setCurrent(word.sent); follow(sentences[word.sent]);
+          }
         }
       }
       raf = requestAnimationFrame(tick);
     }
 
-    function start(i) {
-      if (silent) { if (sentences[i]) { setCurrent(i); follow(sentences[i]); } return; }   // text only: tapping picks the sentence
+    var wantAt = 0, renewed = 0;   // the place asked for, and when an expired address was last replaced
+    function start(i, ms) {   // ms: an exact place in that sentence's page, when the reader picked one
+      if (sentences[i]) setLang(langOf(i));
       i = seek(i, 1);
       if (i < 0) { say('There is no audio for this part yet.'); return; }
-      var s = sentences[i], at = s.start / 1000;
+      var s = sentences[i], at = (ms == null ? s.start : ms) / 1000;
       setCurrent(i);
       say('');
+      wantAt = at;
       if (loadedPage !== s.pageIdx) {
         loadedPage = s.pageIdx;
         audio.src = book.pages[s.pageIdx].audio;
@@ -398,30 +559,98 @@
     }
 
     function closePanels() {
-      [askPanel, backPanel, markPanel, seePanel].forEach(function (p) { p.hidden = true; });
+      [askPanel, backPanel, markPanel, seePanel, unitPanel].forEach(function (p) { p.hidden = true; });
       askBtn.setAttribute('aria-expanded', 'false'); markBtn.setAttribute('aria-expanded', 'false');
     }
     function clearSel() { if (sel) { sel = null; paint(); } }
 
     // ---- playing ----------------------------------------------------------
-    audio.addEventListener('play', function () { play.textContent = 'Pause'; window.dispatchEvent(new CustomEvent('versed-embed:playing', { detail: audio })); if (!raf) raf = requestAnimationFrame(tick); });
+    audio.addEventListener('play', function () { showPlaying(true); window.dispatchEvent(new CustomEvent('versed-embed:playing', { detail: audio })); if (!raf) raf = requestAnimationFrame(tick); });
     window.addEventListener('versed-embed:playing', function (e) { if (e.detail !== audio) audio.pause(); });   // one reader speaks at a time
-    audio.addEventListener('pause', function () { play.textContent = 'Listen'; });
+    audio.addEventListener('pause', function () { showPlaying(false); });
+    var heard = {};   // per language: the seconds played, and the last step reported
+    function listened() {
+      var page = book.pages[loadedPage];
+      if (!page || audio.paused) return;
+      var h = heard[page.lang || ''] || (heard[page.lang || ''] = { secs: {}, n: 0, step: -25 });
+      var at = loadedPage + ':' + Math.floor(audio.currentTime);
+      if (!h.secs[at]) { h.secs[at] = 1; h.n++; }
+      var share = total > 0 ? h.n * 1000 / total : 0;
+      while (h.step < 100 && share >= Math.min((h.step + 25) / 100, 0.95)) {   // the last seconds are silence, or cut short
+        h.step += 25;
+        host.dispatchEvent(new CustomEvent('versed:listen', { bubbles: true, detail: { lang: page.lang || '', percent: h.step } }));
+      }
+    }
+    audio.addEventListener('timeupdate', listened);
     audio.addEventListener('ended', function () {
       var next = -1;
       for (var i = 0; i < sentences.length; i++) if (sentences[i].pageIdx > loadedPage && playable(i)) { next = i; break; }
-      if (next >= 0) start(next); else { if (onWord) onWord.el.classList.remove('on'); onWord = null; }
+      var due = compOn ? unitAt[cur] : null;
+      if (due && prog(due).phase !== 'revealed') { resumeAt = next; showUnit(due); return; }
+      if (next < 0 && left > 0) {   // hear all: the same text again in the next language
+        left--;
+        setLang(langs[(langs.findIndex(function (l) { return l.id === lang; }) + 1) % langs.length].id);
+        start(seek(0, 1));
+        return;
+      }
+      if (next < 0) hearAll(false);
+      if (next >= 0) start(next); else { if (onWord) onWord.el.classList.remove('on'); onWord = null; setCurrent(seek(0, 1)); loadedPage = -1; }   // the next press plays it again from the top
     });
-    audio.addEventListener('error', function () { if (audio.src) say('The audio did not load. You can still read, or open it in Versed.'); });
+    audio.addEventListener('error', function () {
+      if (!audio.src) return;
+      var idx = loadedPage, page = book.pages[idx], at = audio.currentTime || wantAt;
+      function failed() { loadedPage = -1; say('The audio did not load. You can still read, or open it in Versed.'); }
+      if (!page || !book.freshAudio || Date.now() - renewed < 60000) { failed(); return; }   // a new address that also fails is a real fault
+      renewed = Date.now();
+      book.freshAudio(page.page).then(function (url) {
+        if (loadedPage !== idx) return;   // the reader has moved on
+        if (!url) { failed(); return; }
+        page.audio = audio.src = url;
+        audio.addEventListener('loadedmetadata', function () { audio.currentTime = at; }, { once: true });
+        var p = audio.play();
+        if (p && p.catch) p.catch(function (err) { if (err && err.name === 'NotAllowedError') say('Tap Listen to start the audio.'); });
+      }).catch(failed);
+    });
 
-    play.addEventListener('click', function () {
+    function toggle() {
       closePanels(); clearSel();
       if (!audio.paused) { audio.pause(); return; }
       if (loadedPage >= 0 && sentences[cur] && sentences[cur].pageIdx === loadedPage && audio.currentTime > 0 && !audio.ended) audio.play();
       else start(cur < 0 ? 0 : cur);
+    }
+    play.addEventListener('click', toggle);
+    go.addEventListener('click', toggle);
+    if (multi) {
+      langs.forEach(function (l) {
+        l.btn.addEventListener('click', function () {
+          if (l.id === lang) return;
+          var to = twin(cur, l.id), on = !audio.paused;
+          closePanels(); clearSel(); hearAll(false);
+          if (on) { start(to); return; }
+          if (onWord) { onWord.el.classList.remove('on'); onWord = null; }
+          loadedPage = -1; setLang(l.id); setCurrent(to);
+        });
+      });
+      splitBtn.addEventListener('click', function () {
+        split = !split;
+        splitBtn.setAttribute('aria-pressed', split ? 'true' : 'false');
+        wrap.classList.toggle('split', split); host.toggleAttribute('data-versed-split', split);   // the page can give it more room
+        showCells();
+      });
+      allBtn.addEventListener('click', function () {
+        if (left > 0 || allBtn.getAttribute('aria-pressed') === 'true') { hearAll(false); return; }
+        closePanels(); clearSel(); hearAll(true); start(seek(0, 1));
+      });
+    }
+    bar.addEventListener('input', function () { dragging = true; showTime(+bar.value); });
+    bar.addEventListener('change', function () {
+      var at = +bar.value, i = -1;
+      dragging = false;
+      sentences.forEach(function (s) { if (playable(s.i) && (i < 0 || starts[s.pageIdx] + s.start <= at)) i = s.i; });
+      if (i >= 0) { closePanels(); clearSel(); start(i, Math.max(sentences[i].start, at - starts[sentences[i].pageIdx])); }
     });
     function step(dir) {
-      var i = silent ? (sentences[(cur < 0 ? 0 : cur) + dir] ? (cur < 0 ? 0 : cur) + dir : -1) : seek((cur < 0 ? 0 : cur) + dir, dir);
+      var i = seek((cur < 0 ? 0 : cur) + dir, dir);
       if (i < 0) return;
       if (audio.paused) { setCurrent(i); loadedPage = -1; follow(sentences[i]); } else start(i);
     }
@@ -438,16 +667,19 @@
       down = t ? { i: +t.dataset.i, x: e.clientX, y: e.clientY } : null;
     });
     text.addEventListener('pointerup', function (e) {
+      var chip = e.target.closest && e.target.closest('.stop');
+      if (chip) { audio.pause(); resumeAt = -1; showUnit(units[+chip.dataset.u]); down = null; return; }
       var badge = e.target.closest && e.target.closest('.n');
       if (badge) { see(+badge.dataset.see); down = null; return; }
       var t = e.target.closest && e.target.closest('.s');
       if (!t || !down) { down = null; return; }
       var up = +t.dataset.i, moved = Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y) > 8;
+      if (moved && langOf(up) !== langOf(down.i)) up = down.i;   // a highlight stays in one language
       if (moved || up !== down.i) {            // a drag across text is a highlight
         sel = { a: Math.min(up, down.i), b: Math.max(up, down.i) };
         paint();
         openMark();
-      } else if (size !== 'small') {           // a plain tap starts reading there
+      } else {           // a plain tap starts reading there
         closePanels(); clearSel();
         start(up);
       }
@@ -541,7 +773,8 @@
       kind = b.dataset.kind;
       Array.prototype.forEach.call(kindRow.children, function (n) { n.setAttribute('aria-pressed', n === b ? 'true' : 'false'); });
       say('');
-      say2.hidden = who.hidden = saveMark.hidden = false; speak.hidden = !Speech;
+      if (!KINDS[kind][1]) { commit(); return; }
+      say2.hidden = who.hidden = saveMark.hidden = false; speak.hidden = !Speech; unmark.hidden = true;
       write.hidden = false;
       say2.placeholder = KINDS[kind][2];
       if (KINDS[kind][1]) say2.focus();
@@ -552,19 +785,106 @@
       mine = mine.filter(function (m) { return !(m.sentence <= r.b && m.sentence_end >= r.a); });
       sel = null; save(); paint(); closePanels(); say('Removed.');
     });
-    if (Speech) speak.addEventListener('click', function () {
-      speakInfo.hidden = false;
+    function dictate(area, button, label) {
       var rec;
       try { rec = new Speech(); } catch (e3) { say('Dictation is not available in this browser.'); return; }
       rec.lang = document.documentElement.lang || 'en';
       rec.interimResults = false;
-      speak.textContent = 'Listening…';
-      rec.onresult = function (ev) { say2.value = (say2.value ? say2.value + ' ' : '') + ev.results[0][0].transcript; };
+      button.textContent = 'Listening\u2026';
+      rec.onresult = function (ev) { area.value = (area.value ? area.value + ' ' : '') + ev.results[0][0].transcript; };
       rec.onerror = function () { say('The microphone did not start. You can type instead.'); };
-      rec.onend = function () { speak.textContent = 'Speak it'; };
+      rec.onend = function () { button.textContent = label; };
       audio.pause();
       rec.start();
+    }
+    if (Speech) speak.addEventListener('click', function () { speakInfo.hidden = false; dictate(say2, speak, 'Speak it'); });
+    if (Speech) uSpeak.addEventListener('click', function () { say('Speaking uses your browser\u2019s own dictation; the audio goes to Google or Apple to be turned into text.'); dictate(uText, uSpeak, 'Speak it'); });
+
+    // ---- companion: read, say what you think, then labelled help ------------------
+    // The same rules as versed-app/src/lib/companion/companion.ts: source, asked, attempted, revealed, one direction.
+    var NOTE_KINDS = { author_claim: 'The author\u2019s claim', reconstruction: 'Reconstruction', background: 'Background', analogy: 'Analogy', objection: 'Objection' };
+    var DEFAULT_PROMPT = 'What is this passage claiming, and how does it get there?';
+    function makerLabel(kindLabel, maker) { return maker.type === 'model' ? kindLabel + ' \u00B7 proposal by ' + maker.name + ', not reviewed' : kindLabel + ' \u00B7 ' + maker.name; }
+    function companionProblems(c) {
+      var problems = [], seen = {};
+      if (!c || !Array.isArray(c.units) || !c.units.length) return ['no units'];
+      if (!String(c.coverageNote || '').trim()) problems.push('coverageNote is empty');
+      c.units.forEach(function (u) {
+        if (seen[u.id]) problems.push('unit ' + u.id + ': duplicate id'); seen[u.id] = 1;
+        if (!u.blockIds || !u.blockIds.length) problems.push('unit ' + u.id + ': no source blocks');
+        (u.notes || []).forEach(function (n, k) {
+          if (!NOTE_KINDS[n.kind]) problems.push('unit ' + u.id + ' note ' + k + ': unknown kind');
+          if (!n.maker || !String(n.maker.name || '').trim()) problems.push('unit ' + u.id + ' note ' + k + ': maker has no name');
+          if (n.kind === 'background' && !String(n.source || '').trim()) problems.push('unit ' + u.id + ' note ' + k + ': background without a source');
+        });
+        if (u.check && (!u.check.maker || !String(u.check.maker.name || '').trim())) problems.push('unit ' + u.id + ': check has no maker name');
+      });
+      return problems;
+    }
+    function prog(u) { return progress[u.id] || (progress[u.id] = { phase: 'source', attempt: '', skipped: false }); }
+    function chipFor(u) { return text.querySelector('.stop[data-u="' + units.indexOf(u) + '"]'); }
+    function reveal(u) {
+      var p = prog(u);
+      if (p.phase !== 'attempted' && p.phase !== 'revealed') return;   // no help before the reader's turn
+      p.phase = 'revealed';
+      uMine.hidden = false; uMine.textContent = p.skipped ? 'You skipped this one.' : 'You said: ' + p.attempt;
+      uWrite.hidden = true; uAfter.hidden = false;
+      uNotes.textContent = '';
+      (u.notes || []).forEach(function (n) {
+        var li = el('li'); li.appendChild(el('b', null, makerLabel(NOTE_KINDS[n.kind], n.maker)));
+        li.appendChild(document.createTextNode(n.text + (n.source ? ' (Source: ' + n.source + ')' : '')));
+        uNotes.appendChild(li);
+      });
+      uCheckQ.hidden = uCheckBtn.hidden = !u.check; uCheckA.hidden = true;
+      if (u.check) { uCheckQ.textContent = 'Check yourself: ' + u.check.question; uCheckA.textContent = u.check.answer + ' (' + makerLabel('Answer', u.check.maker) + ')'; }
+      var chip = chipFor(u); if (chip) { chip.classList.add('done'); chip.textContent = 'Notes'; }
+      save();
+    }
+    function showUnit(u) {
+      var p = prog(u);
+      if (p.phase === 'source') p.phase = 'asked';
+      closePanels(); say('');
+      openUnit = u;
+      uPrompt.textContent = u.prompt || DEFAULT_PROMPT;
+      uMine.hidden = true; uText.value = ''; uWrite.hidden = false; uAfter.hidden = true;
+      if (p.phase !== 'asked') reveal(u);
+      unitPanel.hidden = false;
+      save();
+    }
+    uSay.addEventListener('click', function () {
+      var words = uText.value.trim().slice(0, 2000), p = prog(openUnit);
+      if (!words) { uText.focus(); say('Write or say something first, or press Skip.'); return; }
+      p.attempt = words; p.skipped = false; p.phase = 'attempted';
+      say(''); emit('attempt', sentences[cur] || sentences[0], { unit: openUnit.id });
+      reveal(openUnit);
     });
+    uSkip.addEventListener('click', function () { var p = prog(openUnit); p.skipped = true; p.phase = 'attempted'; say(''); reveal(openUnit); });
+    uCheckBtn.addEventListener('click', function () { uCheckA.hidden = false; uCheckBtn.hidden = true; });
+    uGo.addEventListener('click', function () { closePanels(); if (resumeAt >= 0) { var at = resumeAt; resumeAt = -1; start(at); } });
+    function setCompanion(on) {
+      compOn = on; wrap.classList.toggle('comp', on); compBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (!on) closePanels();
+    }
+    compBtn.addEventListener('click', function () { setCompanion(!compOn); });
+    function loadCompanion(c) {
+      var problems = companionProblems(c);
+      if (problems.length) { if (window.console) console.warn('Versed embed: companion not shown:', problems.join('; ')); return; }
+      companion = c;
+      if (saved.cv !== c.version) progress = {};   // attempts were about an older version
+      c.units.forEach(function (u) {
+        var last = -1;
+        sentences.forEach(function (st) { if (u.blockIds.indexOf(st.bid) >= 0) last = st.i; });
+        if (last < 0) return;                      // this unit's passage is not in the embedded pages
+        units.push(u); unitAt[last] = u;
+        var done = prog(u).phase === 'revealed';
+        var chip = el('span', 'stop' + (done ? ' done' : ''), done ? 'Notes' : 'Your turn'); chip.dataset.u = units.length - 1;
+        sentences[last].el.after(chip);
+      });
+      if (!units.length) return;
+      cov.textContent = 'Companion: ' + c.coverageNote + ' It stops after each passage and asks what you think before showing any notes.';
+      compBtn.hidden = false;
+      setCompanion(true);
+    }
 
     function see(i) {
       var list = others.filter(function (m) { return m.sentence_end === i; });
@@ -583,12 +903,25 @@
       window.addEventListener(name, function () { lastScroll = Date.now(); }, { passive: true });
     });
 
+    if (window.IntersectionObserver && !top.hidden) new IntersectionObserver(function (seen) {
+      wrap.classList.toggle('away', !seen[0].isIntersecting && seen[0].boundingClientRect.top < 0);
+    }).observe(top); else wrap.classList.add('away');
+
     // ---- start ----------------------------------------------------------------
     mine = mine.map(clean).filter(Boolean);
+    grow.hidden = home === 'big' && sentences.length / Math.max(1, langs.length) < 8;   // a passage this short is never worth folding
     setSize(size);
-    setCurrent(typeof saved.at === 'number' && sentences[saved.at] ? saved.at : 0, true);
+    showPlaying(false);
+    var first = typeof saved.at === 'number' && sentences[saved.at] ? saved.at : -1;
+    if (multi) {   // a new visitor starts in the browser's own language when the text has it
+      var own = (navigator.language || '').slice(0, 2).toLowerCase();
+      if (first < 0) first = twin(-1, langs.some(function (l) { return l.id === own; }) ? own : langs[0].id);
+      setLang(langOf(first));
+    }
+    setCurrent(Math.max(first, 0), true);
     Object.keys(notes).forEach(function (i) { if (sentences[i]) sentences[i].el.title = notes[i]; });
     paint();
+    if (data.versedCompanion) fetch(data.versedCompanion).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) { if (c) loadCompanion(c); }).catch(function () { /* the reader works without a companion */ });
     var marksUrl = data.versedMarks || (data.versedInbox ? data.versedInbox + (data.versedInbox.indexOf('?') < 0 ? '?' : '&') + 'book=' + encodeURIComponent(book.book_id || slug || '') : '');
     if (marksUrl) fetch(marksUrl).then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
       others = (Array.isArray(list) ? list : list.marks || []).slice(0, 2000).map(clean).filter(Boolean);
