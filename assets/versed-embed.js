@@ -196,9 +196,22 @@
   }
 
   function livePage(bookId, n, voice) {
-    return fetch(ORIGIN + '/api/page-data?book_id=' + encodeURIComponent(bookId) + '&page_number=' + n + (voice ? '&voice_model_id=' + encodeURIComponent(voice) : ''))
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (payload) { return payload && compactPage(n, payload); });
+    var url = ORIGIN + '/api/page-data?book_id=' + encodeURIComponent(bookId) + '&page_number=' + n + (voice ? '&voice_model_id=' + encodeURIComponent(voice) : '');
+    // A request can fail on the way (a dropped connection, a busy moment). Try again a few times before giving up,
+    // and never read a failed page as the end of the book.
+    function attempt(k) {
+      return fetch(url)
+        .then(function (r) {
+          if (r.status === 404) return null;
+          if (!r.ok) throw new Error(r.status);
+          return r.json();
+        })
+        .catch(function (err) {
+          if (k >= 3) throw err;
+          return new Promise(function (done) { setTimeout(done, 700 * (k + 1)); }).then(function () { return attempt(k + 1); });
+        });
+    }
+    return attempt(0).then(function (payload) { return payload && compactPage(n, payload); });
   }
 
   function loadLive(bookId, opts) {
@@ -342,7 +355,7 @@
     var play = btn('play');
     var back = btn('sq', '‹'); back.setAttribute('aria-label', 'Previous sentence');
     var fwd = btn('sq', '›'); fwd.setAttribute('aria-label', 'Next sentence');
-    var speed = btn('sq hide-s', '1×'); speed.setAttribute('aria-label', 'Reading speed');
+    var speed = btn('sq', '1×'); speed.setAttribute('aria-label', 'Reading speed');
     var grow = btn('sq', ''); grow.setAttribute('aria-label', 'Show more or less of the text');
     var askBtn = two(btn(), 'Ask an AI', 'Ask'); askBtn.setAttribute('aria-expanded', 'false');
     var markBtn = btn(null, 'Mark'); markBtn.setAttribute('aria-label', 'Mark this sentence'); markBtn.setAttribute('aria-expanded', 'false');
@@ -656,8 +669,11 @@
     }
     back.addEventListener('click', function () { step(-1); });
     fwd.addEventListener('click', function () { step(1); });
-    var rates = [1, 1.25, 1.5, 0.85], rate = 0;
-    speed.addEventListener('click', function () { rate = (rate + 1) % rates.length; audio.playbackRate = audio.defaultPlaybackRate = rates[rate]; speed.textContent = rates[rate] + '×'; });
+    var rates = [1, 1.25, 1.5, 1.75, 2, 0.85], rate = 0;
+    function setRate(i) { rate = i; audio.playbackRate = audio.defaultPlaybackRate = rates[rate]; speed.textContent = rates[rate] + '×'; }
+    // The chosen speed is kept in this browser, so the next paper starts at the same speed.
+    try { var kept = rates.indexOf(parseFloat(localStorage.getItem('versed-embed:rate'))); if (kept > 0) setRate(kept); } catch (e) { /* private mode */ }
+    speed.addEventListener('click', function () { setRate((rate + 1) % rates.length); try { localStorage.setItem('versed-embed:rate', rates[rate]); } catch (e) { /* private mode */ } });
     grow.addEventListener('click', function () { setSize(size === 'big' ? (home === 'big' ? 'medium' : home) : 'big'); if (sentences[cur]) follow(sentences[cur]); });
 
     // ---- tapping and highlighting the text ----------------------------------
