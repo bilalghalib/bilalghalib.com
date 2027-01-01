@@ -39,12 +39,12 @@ a:hover { color: var(--red); }
 
 /* Header: the same markup on every page */
 .site-head .wrap { display: flex; align-items: center; gap: 12px 28px; min-height: var(--bar); }
-.site-name { font-family: var(--title); font-weight: 700; font-size: 1.4375rem; text-decoration: none; margin-right: auto; padding-block: 10px; }
+.site-name { font-family: var(--title); font-weight: 700; font-size: 1.4375rem; text-decoration: none; margin-right: auto; padding-block: 10px; white-space: nowrap; }
 .site-nav { display: flex; align-items: center; gap: 4px 26px; }
 .site-nav a { padding-block: 10px; text-decoration-color: transparent; white-space: nowrap; }
 .site-nav a:hover, .site-nav a[aria-current] { text-decoration-color: var(--red); }
 .menu { display: none; font: inherit; font-weight: 700; color: inherit; background: none; border: 0; padding: 10px 0 10px 16px; min-height: 44px; cursor: pointer; }
-@media (max-width: 800px) {
+@media (max-width: 960px) {
   .site-head .wrap { flex-wrap: wrap; }
   .js .menu { display: block; }
   .site-nav { flex-basis: 100%; flex-wrap: wrap; padding-bottom: 16px; }
@@ -186,6 +186,7 @@ main > .section:first-child { padding-top: clamp(28px, 5vw, 64px); }
 .piece { display: grid; gap: 8px; align-content: start; justify-items: start; padding-top: 18px; border-top: 3px solid var(--ink); }
 .piece p { color: var(--muted); }
 .piece code { font: inherit; }
+.piece .cost { color: var(--ink); font-weight: 700; }
 .tools { display: grid; gap: 56px clamp(24px, 3vw, 40px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
 .tools--main { grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); }
 .t-h3.more { margin-top: var(--s-9); margin-bottom: 28px; }

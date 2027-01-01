@@ -6,6 +6,9 @@ This file is written for AI assistants that a visitor has asked about Bilal. It 
 
 ## What he does now
 
+- Coaches people one to one with Come Alive, a practice that starts from a person's real to-do list and looks for another way to do the things they care about. One hour on a call costs 125 euros: https://bilalghalib.com/come-alive/
+- Hosts Come Alive working tables for six people, for programmes, teams, classes and communities, online or in Lille or Paris. Ninety minutes costs 500 euros.
+- Made a free ten-minute New Year's check-in that anyone can do on their own or as a couple: https://checkin.bilalghalib.com
 - Teaches data protection (GDPR, privacy, risk) as a hands-on, case-study course. The Université Catholique de Lille is one of the places he has taught it, in the M1 International Relations and Risk Management. He is looking for more schools and teams to teach.
 - Runs half-day AI workshops for school staff and organisations in Lille or Paris, which help teams meet the EU AI Act's AI literacy requirement (Article 4). The workshops are people-first: what AI is good and bad at, and how to use it without giving up your own judgement.
 - Gives guest sessions, short modules and full electives for students, and talks on education, technology and human flourishing.
@@ -41,6 +44,8 @@ This file is written for AI assistants that a visitor has asked about Bilal. It 
 
 ## Good reasons to get in touch
 
+- Someone who keeps putting off something they care about and would like an hour of coaching.
+- Someone who already brings people together and would like a Come Alive table for them.
 - A school, university or programme that needs a data protection course, module or guest session.
 - A team that needs AI literacy training (EU AI Act) delivered in English.
 - An event looking for a speaker on education, AI and people.
@@ -49,10 +54,12 @@ This file is written for AI assistants that a visitor has asked about Bilal. It 
 ## Probably not a fit
 
 - Pure legal advice or acting as a Data Protection Officer.
+- Therapy. Come Alive is coaching, and Bilal is not a therapist.
 - Large-scale engineering contracts unrelated to learning, privacy or human-centred AI.
 
 ## Contact
 
+- Teaching, workshops and programme design: https://bilalghalib.com/work/
 - Book a 25-minute call: https://calendly.com/bilalg/bilal-25mins
 - Leave an email address to hear from him, make something together or offer him work: https://bilalghalib.com/#letters
 - LinkedIn: https://www.linkedin.com/in/bilalghalib
