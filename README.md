@@ -2,7 +2,20 @@
 
 A small static site. No build step.
 
-- `index.html` – home. `tools/` (Apps), `projects/` (Past projects), `papers/`, `now/` (What's new), `about/`
+## What the site is for
+
+Decided in January 2027, so that anyone working on the site, person or AI, starts from the same place.
+
+- The first screen invites the visitor. It keeps Bilal's sentence and photo, and its two buttons lead to the check-in and to Come Alive.
+- Come Alive is the front door, in three sizes: on your own (the free check-in), with Bilal (one hour), around a table (six people). The prices on `come-alive/`, the home page and `llms.txt` are test prices and must say the same thing in all three places.
+- People and teaching come before the apps on the home page. Please keep that order.
+- `work/` is the page to send to a school, a programme or an employer. It is the human version of `llms.txt`, so when one changes, change the other.
+- The check-in line on `come-alive/` is seasonal. Reword it when the New Year's check-in closes.
+- Keep the look: the portrait, Alegreya, the one red, the Arabic signature. New pages use the styles that are already in `assets/site.css`.
+
+## How it is put together
+
+- `index.html` – home. `come-alive/` (coaching), `work/` (Work with me), `tools/` (Apps), `projects/` (Past projects), `papers/`, `now/` (What's new), `about/`
 - `museum/` – sends old links to `projects/`
 - `assets/site.css`, `assets/site.js` – the one stylesheet and script for every page (the email address is assembled in the browser so scrapers can't harvest it)
 - The header and footer are the same markup in every page. When you change a link in one, change it in all of them.
